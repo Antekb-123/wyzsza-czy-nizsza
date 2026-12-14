@@ -7,11 +7,12 @@ export type Auto = {
   model: string
   wersja: string
   segment: string
-  rok: number
+  rok: number // premiera generacji, a przy „po liftingu” rok liftingu
   moc: number | null // KM
   przyspieszenie: number | null // sekundy 0–100 km/h
   vmax: number | null // km/h
   cena: number | null // PLN
+  cena_zrodlo: string | null // skąd jest cena i z kiedy
   obrazek: string | null // np. "ferrari-f40.webp" – plik w folderze public/auta
   do_sprawdzenia: string[] // nazwy pól, których gra ma na razie nie używać
 }

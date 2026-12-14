@@ -23,7 +23,7 @@ export function KartaAuta({ auto, children, ukryjRok, stan }: Props) {
         <p className="flex justify-between gap-4 text-xl font-semibold niski:text-lg niski:leading-tight duzy:text-2xl">
           <span>{auto.marka}</span>
           {/* Przy pytaniu o rok premiery nie wolno go podpowiadać. */}
-          {!ukryjRok && <span className="tabular-nums">{auto.rok}</span>}
+          {!ukryjRok && !auto.do_sprawdzenia.includes('rok') && <span className="tabular-nums">{auto.rok}</span>}
         </p>
         <h2 className="text-5xl leading-[0.95] font-extrabold niski:text-4xl duzy:text-7xl">{auto.model}</h2>
         <p className="mt-1 text-xl font-semibold niski:text-lg niski:leading-tight duzy:text-2xl">{auto.wersja}</p>
