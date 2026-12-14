@@ -12,6 +12,10 @@ export type Kategoria = {
   formatuj: (wartosc: number) => string
   // Gra unika remisów, a tutaj także par różniących się o mniej niż ten ułamek (0.05 = 5%).
   minRoznica?: number
+  // Różnica między autami (patrz `roznica`): na początku gry co najmniej tyle, po 10 punktach najwyżej tyle.
+  trudnosc: [naPoczatku: number, potem: number]
+  // Jak mierzyć różnicę. Domyślnie ułamek większej wartości: 0.15 = 15%.
+  roznica?: (a: number, b: number) => number
   zakres: [number, number] // typowe minimum i maksimum, od nich zależy czas odliczania
   licznikOd?: number // od ilu startuje animacja odliczania (domyślnie od zera)
 }
@@ -28,6 +32,7 @@ export const KATEGORIE: Kategoria[] = [
     pytanie: (prawe, lewe) => `${prawe} ma więcej czy mniej KM niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest mocniejszy' },
     mniej: { duzy: 'Mniej', maly: 'jest słabszy' },
+    trudnosc: [0.5, 0.15],
     zakres: [20, 1900],
     formatuj: calkowita,
   },
@@ -39,6 +44,7 @@ export const KATEGORIE: Kategoria[] = [
     pytanie: (prawe, lewe) => `${prawe} potrzebuje do setki więcej czy mniej sekund niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'sekund, czyli wolniejszy' },
     mniej: { duzy: 'Mniej', maly: 'sekund, czyli szybszy' },
+    trudnosc: [0.4, 0.15],
     zakres: [2, 16],
     formatuj: (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   },
@@ -50,6 +56,7 @@ export const KATEGORIE: Kategoria[] = [
     pytanie: (prawe, lewe) => `${prawe} ma większą czy mniejszą prędkość maksymalną niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'pojedzie szybciej' },
     mniej: { duzy: 'Mniej', maly: 'pojedzie wolniej' },
+    trudnosc: [0.25, 0.08],
     zakres: [60, 410],
     formatuj: calkowita,
   },
@@ -61,6 +68,7 @@ export const KATEGORIE: Kategoria[] = [
     pytanie: (prawe, lewe) => `${prawe} kosztuje jako nowy więcej czy mniej niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest droższy' },
     mniej: { duzy: 'Mniej', maly: 'jest tańszy' },
+    trudnosc: [0.4, 0.15],
     zakres: [55000, 1400000],
     formatuj: calkowita,
     minRoznica: 0.05,
@@ -73,6 +81,8 @@ export const KATEGORIE: Kategoria[] = [
     pytanie: (prawe, lewe) => `${prawe} zadebiutował później czy wcześniej niż ${lewe}?`,
     wiecej: { duzy: 'Nowszy', maly: 'debiut później' },
     mniej: { duzy: 'Starszy', maly: 'debiut wcześniej' },
+    trudnosc: [15, 5], // w latach, bo 2000 i 2015 różnią się o mniej niż 1%
+    roznica: (a, b) => Math.abs(a - b),
     zakres: [1900, 2026],
     formatuj: String, // bez spacji w środku: 2019, nie 2 019
     licznikOd: 1900,

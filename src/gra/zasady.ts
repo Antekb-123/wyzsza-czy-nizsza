@@ -34,33 +34,54 @@ export function potasuj<T>(lista: T[], losuj: () => number = Math.random): T[] {
   return wynik
 }
 
-/** Czy oba auta mają dane i różnią się na tyle, żeby pytanie było uczciwe. */
-function paraPasuje(a: Auto, b: Auto, k: Kategoria, pilnujRoznicy: boolean): boolean {
+const ILE_ROZGRZEWKI = 10 // po tylu punktach gra osiąga pełną trudność
+
+/** Dozwolona różnica między autami: na początku duża, z każdym punktem mniejsza. */
+export function oknoRoznicy({ trudnosc: [naPoczatku, potem] }: Kategoria, punkty: number): [min: number, max: number] {
+  const postep = Math.min(punkty / ILE_ROZGRZEWKI, 1)
+  // Górna granica schodzi od czterokrotności „łatwej” różnicy do wartości docelowej.
+  return [naPoczatku * (1 - postep), naPoczatku * 4 * (1 - postep) + potem * postep]
+}
+
+const wzgledna = (x: number, y: number) => Math.abs(x - y) / Math.max(x, y)
+
+/** Jak bardzo para odbiega od ideału. Zero = pasuje, null = brak danych. */
+function ocenPare(a: Auto, b: Auto, k: Kategoria, punkty: number | null): number | null {
   const x = wartosc(a, k.id)
   const y = wartosc(b, k.id)
-  if (x === null || y === null) return false
-  return !pilnujRoznicy || (x !== y && Math.abs(x - y) >= (k.minRoznica ?? 0) * Math.max(x, y))
+  if (x === null || y === null) return null
+  if (x === y) return 1e6 // remis to ostateczność
+  if (wzgledna(x, y) < (k.minRoznica ?? 0)) return 1e5
+  if (punkty === null) return 0
+  const [min, max] = oknoRoznicy(k, punkty)
+  const roznica = (k.roznica ?? wzgledna)(x, y)
+  return Math.max(min - roznica, roznica - max, 0) / k.trudnosc[0]
+}
+
+type Opcje = {
+  poprzednia?: Kategoria
+  punkty?: number // podane = trudność rośnie z punktami, brak = dowolne pary
+  losuj?: () => number
 }
 
 /** Dobiera następne auto i kategorię. Null, gdy nie ma już z czego wybierać. */
-function nastepnaRunda(
-  lewe: Auto,
-  talia: Auto[],
-  kategorie: Kategoria[],
-  poprzednia?: Kategoria,
-  losuj?: () => number,
-) {
-  // Najpierw szukamy pary z wyraźną różnicą, a jeśli takiej nie ma, bierzemy dowolną.
-  for (const pilnujRoznicy of [true, false]) {
-    for (const prawe of talia) {
-      const pasujace = kategorie.filter((k) => paraPasuje(lewe, prawe, k, pilnujRoznicy))
-      if (pasujace.length === 0) continue
-      const inne = pasujace.filter((k) => k !== poprzednia) // w Mixie nie pytamy dwa razy z rzędu o to samo
-      const [kategoria] = potasuj(inne.length > 0 ? inne : pasujace, losuj)
-      return { lewe, prawe, kategoria, talia: talia.filter((a) => a !== prawe) }
-    }
+function nastepnaRunda(lewe: Auto, talia: Auto[], kategorie: Kategoria[], { poprzednia, punkty, losuj }: Opcje = {}) {
+  // Bierzemy pierwszą pasującą parę, a gdy żadna nie pasuje idealnie, najbliższą ideału.
+  let najlepsza = Infinity
+  let wybor: { prawe: Auto; kategorie: Kategoria[] } | null = null
+  for (const prawe of talia) {
+    const oceny = kategorie.map((k) => ocenPare(lewe, prawe, k, punkty ?? null) ?? Infinity)
+    const ocena = Math.min(...oceny)
+    if (ocena >= najlepsza) continue
+    najlepsza = ocena
+    wybor = { prawe, kategorie: kategorie.filter((_, i) => oceny[i] === ocena) }
+    if (ocena === 0) break
   }
-  return null
+  if (!wybor) return null
+  const { prawe, kategorie: pasujace } = wybor
+  const inne = pasujace.filter((k) => k !== poprzednia) // w Mixie nie pytamy dwa razy z rzędu o to samo
+  const [kategoria] = potasuj(inne.length > 0 ? inne : pasujace, losuj)
+  return { lewe, prawe, kategoria, talia: talia.filter((a) => a !== prawe) }
 }
 
 const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
@@ -68,7 +89,7 @@ const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
 
 export function nowaGra(auta: Auto[], kategorie: Kategoria[]): Gra {
   const [lewe, ...talia] = potasuj(zDanymi(auta, kategorie))
-  const runda = lewe && nastepnaRunda(lewe, talia, kategorie)
+  const runda = lewe && nastepnaRunda(lewe, talia, kategorie, { punkty: 0 })
   if (!runda) throw new Error('Za mało aut z danymi w tym trybie')
   return { ...runda, kategorie, rundy: null, punkty: 0, faza: 'pytanie', wybor: null, komplet: false }
 }
@@ -78,7 +99,7 @@ export function ulozRundy(auta: Auto[], kategorie: Kategoria[], ile: number, los
   let [lewe, ...talia] = potasuj(zDanymi(auta, kategorie), losuj)
   const rundy: Runda[] = []
   while (rundy.length < ile) {
-    const runda = nastepnaRunda(lewe, talia, kategorie, rundy.at(-1)?.kategoria, losuj)
+    const runda = nastepnaRunda(lewe, talia, kategorie, { poprzednia: rundy.at(-1)?.kategoria, losuj })
     if (!runda) throw new Error('Za mało aut, żeby ułożyć rundy')
     rundy.push({ lewe, prawe: runda.prawe, kategoria: runda.kategoria })
     lewe = runda.prawe
@@ -118,7 +139,7 @@ export function dalej(gra: Gra): Gra {
   if (gra.faza !== 'dobrze') return gra
   const runda = gra.rundy
     ? gra.rundy[gra.punkty]
-    : nastepnaRunda(gra.prawe, gra.talia, gra.kategorie, gra.kategoria)
+    : nastepnaRunda(gra.prawe, gra.talia, gra.kategorie, { poprzednia: gra.kategoria, punkty: gra.punkty })
   if (!runda) return { ...gra, faza: 'koniec', komplet: true }
   return { ...gra, ...runda, faza: 'pytanie', wybor: null }
 }
