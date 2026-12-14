@@ -1,3 +1,4 @@
+import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Tryb } from '../gra/kategorie'
 import { czytajRekord } from '../gra/rekord'
 
@@ -5,7 +6,10 @@ type Props = { tryby: Tryb[]; onWybor: (tryb: Tryb) => void }
 
 export function EkranStartu({ tryby, onWybor }: Props) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+      <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
+        <PrzyciskDzwieku />
+      </div>
       <div>
         <h1 className="text-7xl leading-none font-extrabold niski:text-6xl">
           Wyższa <br />

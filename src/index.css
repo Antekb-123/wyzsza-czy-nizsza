@@ -27,6 +27,7 @@ body {
   color: var(--color-tekst);
   font-weight: 600;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: clip; /* potrząśnięcie nie może przewijać strony w bok */
 }
 
 @layer components {
@@ -67,18 +68,8 @@ body {
   }
 }
 
-/* Przesuwanie kart między rundami: prawa jedzie na lewo, stara wyjeżdża, nowa wjeżdża.
-   Na telefonie karty są jedna nad drugą, więc ruch idzie do góry. */
-:root {
-  --wyjazd: 0 -110%;
-  --wjazd: 0 110%;
-}
-@media (min-width: 640px) {
-  :root {
-    --wyjazd: -110% 0;
-    --wjazd: 110% 0;
-  }
-}
+/* Przesuwanie kart między rundami: stara wyjeżdża w lewo, prawa zajmuje jej miejsce
+   (na telefonie jedzie do góry), a nowa wjeżdża z prawej. */
 ::view-transition-group(.karta) {
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
@@ -91,13 +82,13 @@ body {
 }
 @keyframes wyjazd {
   to {
-    translate: var(--wyjazd);
+    translate: -110% 0;
     opacity: 0;
   }
 }
 @keyframes wjazd {
   from {
-    translate: var(--wjazd);
+    translate: 110% 0;
   }
 }
 
@@ -105,7 +96,32 @@ body {
   animation: wyskok 300ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .wstrzas {
-  animation: wstrzas 400ms ease-out;
+  animation: wstrzas 380ms ease-out;
+}
+.blysk {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  animation: blysk 450ms ease-out;
+}
+.seria {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  pointer-events: none;
+  translate: -50% -50%;
+  padding: 0.75rem 1.75rem 1rem;
+  border-radius: 1.75rem;
+  background: var(--color-tlo);
+  color: var(--color-akcent);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  animation: seria 1100ms both;
 }
 @keyframes wyskok {
   from {
@@ -115,16 +131,45 @@ body {
 @keyframes wstrzas {
   20%,
   60% {
-    translate: -8px 0;
+    translate: -6px 0;
   }
   40%,
   80% {
-    translate: 8px 0;
+    translate: 6px 0;
+  }
+}
+@keyframes blysk {
+  from {
+    opacity: 0.45;
+  }
+}
+@keyframes seria {
+  0% {
+    scale: 0.3;
+    rotate: -12deg;
+    opacity: 0;
+  }
+  22% {
+    scale: 1.15;
+    rotate: 4deg;
+    opacity: 1;
+  }
+  35%,
+  75% {
+    scale: 1;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.25;
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .wyskok,
-  .wstrzas {
+  .wstrzas,
+  .blysk,
+  .seria {
     animation: none;
   }
 }

@@ -4,7 +4,7 @@ import type { Auto } from '../gra/typy'
 
 type Props = { auto: Auto; children: ReactNode; ukryjRok: boolean; stan?: 'dobrze' | 'zle' }
 
-const RAMKA = { dobrze: 'outline-dobrze', zle: 'outline-zle wstrzas' }
+const RAMKA = { dobrze: 'outline-dobrze', zle: 'outline-zle' }
 
 export function KartaAuta({ auto, children, ukryjRok, stan }: Props) {
   return (

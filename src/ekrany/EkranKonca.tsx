@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Konfetti } from '../efekty/Konfetti'
+import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Kategoria, Tryb } from '../gra/kategorie'
 import type { Auto } from '../gra/typy'
 import { kopiuj, tekstWyniku } from '../gra/udostepnij'
@@ -30,7 +32,11 @@ export function EkranKonca({ wynik, onJeszczeRaz, onMenu }: Props) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+      {nowyRekord && <Konfetti />}
+      <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
+        <PrzyciskDzwieku />
+      </div>
       <div>
         <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Znasz wszystkie auta' : 'Koniec gry'}</h1>
         <p className="text-2xl text-przygaszony">{tryb.nazwa}</p>
