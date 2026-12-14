@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+
+/* duzy: = komputer/tablet, niski: = mały telefon albo telefon w poziomie */
+@custom-variant duzy (@media (min-width: 640px) and (min-height: 701px));
+@custom-variant niski (@media (max-height: 700px));
+
+@theme {
+  --font-sans: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-tlo: #101216;
+  --color-tekst: #f4f5f7;
+  --color-przygaszony: #a9afbb;
+  --color-akcent: #ffd23f;
+  --color-dobrze: #4ade80;
+  --color-zle: #ff8a8a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-tlo);
+  color: var(--color-tekst);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .przycisk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.25rem;
+    background: var(--color-akcent);
+    color: var(--color-tlo);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 120ms, opacity 120ms;
+  }
+  .przycisk:hover {
+    background: #ffdc6b;
+  }
+  .przycisk:active {
+    transform: scale(0.97);
+  }
+  .przycisk:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .przycisk:focus-visible {
+    outline: 3px solid var(--color-tekst);
+    outline-offset: 3px;
+  }
+}

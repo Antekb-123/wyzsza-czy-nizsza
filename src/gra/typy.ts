@@ -1,0 +1,21 @@
+// Wartości, które gra może porównywać. Każda to nazwa pola w pliku JSON.
+export type PoleLiczbowe = 'moc' | 'przyspieszenie' | 'vmax' | 'cena' | 'rok'
+
+export type Auto = {
+  id: string
+  marka: string
+  model: string
+  wersja: string
+  segment: string
+  rok: number
+  moc: number | null // KM
+  przyspieszenie: number | null // sekundy 0–100 km/h
+  vmax: number | null // km/h
+  cena: number | null // PLN
+  obrazek: string | null // np. "ferrari-f40.webp" – plik w folderze public/auta
+  do_sprawdzenia: string[] // nazwy pól, których gra ma na razie nie używać
+}
+
+export type Paczka = { id: string; nazwa: string; auta: Auto[] }
+
+export type Odpowiedz = 'wiecej' | 'mniej'
