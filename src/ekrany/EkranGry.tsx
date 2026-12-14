@@ -3,8 +3,9 @@ import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { zPrzejsciem } from '../efekty/ruch'
 import type { Odpowiedz } from '../gra/typy'
-import { czyTrafi, dalej, type Gra, odpowiedz, ujawnij, wartosc } from '../gra/zasady'
+import { czyTrafi, dalej, type Gra, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
+import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
 
 const CO_ILE_SERIA = 5
@@ -24,8 +25,7 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const wynik = faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || faza === 'koniec' ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
-  // Pomyłka kończy grę, więc seria dobrych odpowiedzi to po prostu liczba punktów.
-  const seria = faza === 'dobrze' && punkty % CO_ILE_SERIA === 0
+  const seria = faza === 'dobrze' && gra.seria % CO_ILE_SERIA === 0
 
   useEffect(() => {
     if (faza === 'dobrze') dzwiek.dobrze()
@@ -54,8 +54,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     onOdpowiedz?.(punkty, czyTrafi(gra, wybor))
     setGra((g) => odpowiedz(g, wybor))
   }
-  const pokaz = (liczba: ReactNode) => (
-    <p className="ml-auto text-6xl leading-none font-extrabold tabular-nums niski:text-5xl duzy:text-8xl">
+  const joker = (uzyj: (gra: Gra) => Gra) => {
+    dzwiek.klik()
+    zPrzejsciem(() => setGra(uzyj))
+  }
+  const przedzial = gra.podpowiedz?.map(kategoria.formatuj).join('–')
+  const pokaz = (liczba: ReactNode, rozmiar = 'text-6xl niski:text-5xl duzy:text-8xl') => (
+    <p className={`${rozmiar} ml-auto leading-none font-extrabold tabular-nums`}>
       {liczba} <span className="text-3xl duzy:text-5xl">{kategoria.jednostka}</span>
     </p>
   )
@@ -64,8 +69,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     <>
       {wynik && <div aria-hidden="true" className={`blysk ${wynik === 'dobrze' ? 'bg-[#22c55e]' : 'bg-[#ff1f1f]'}`} />}
       {seria && (
-        <p role="status" aria-label={`Seria ${punkty}`} className="seria">
-          🔥 x{punkty}
+        <p role="status" aria-label={`Seria ${gra.seria}`} className="seria">
+          🔥 x{gra.seria}
+        </p>
+      )}
+      {faza === 'zle' && gra.uratowany && (
+        <p role="status" className="seria text-4xl!">
+          ❤️ Druga szansa!
         </p>
       )}
       <main className={`${wynik === 'zle' ? 'wstrzas' : ''} mx-auto flex h-dvh max-w-6xl flex-col gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>
@@ -91,7 +101,11 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           <KartaAuta auto={prawe} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
             <div className="flex items-end justify-between gap-3">
               {wynik && <p className="wyskok text-3xl leading-none font-bold">{wynik === 'dobrze' ? 'Dobrze!' : 'Pudło!'}</p>}
-              {faza === 'pytanie' && pokaz('?')}
+              {faza === 'pytanie' &&
+                (przedzial
+                  ? // Przedział w milionach jest długi, więc na telefonie dostaje mniejsze litery.
+                    pokaz(przedzial, `wyskok origin-right whitespace-nowrap duzy:text-5xl ${przedzial.length > 16 ? 'text-2xl' : 'text-4xl'}`)
+                  : pokaz('?'))}
               {faza === 'odliczanie' &&
                 pokaz(<Licznik cel={wartoscPrawego} kategoria={kategoria} onKoniec={koniecOdliczania} />)}
               {wynik && pokaz(kategoria.formatuj(wartoscPrawego))}
@@ -103,6 +117,14 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           </KartaAuta>
         </div>
 
+        {gra.jokery && (
+          <PasekJokerow
+            jokery={gra.jokery}
+            aktywne={faza === 'pytanie'}
+            onPodpowiedz={() => joker(uzyjPodpowiedzi)}
+            onPomin={() => joker(pomin)}
+          />
+        )}
         <p className="px-2 text-center text-lg leading-tight font-semibold text-balance">
           {kategoria.pytanie(`${prawe.marka} ${prawe.model}`, `${lewe.marka} ${lewe.model}`)}
         </p>

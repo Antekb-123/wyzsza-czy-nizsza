@@ -15,7 +15,7 @@ export function EkranKategorii({ tryby, onWybor, onMenu }: Props) {
           ‹ Menu
         </button>
         <h1 className="mt-2 text-6xl leading-none font-extrabold">Gra bez końca</h1>
-        <p className="mt-3 text-2xl leading-snug">Wybierz kategorię:</p>
+        <p className="mt-3 text-2xl leading-snug">Im dalej, tym trudniej. Na całą grę masz trzy jokery.</p>
       </div>
       <div className="flex flex-col gap-2.5">
         {tryby.map((tryb) => (

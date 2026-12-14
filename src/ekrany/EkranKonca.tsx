@@ -26,7 +26,7 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Znasz wszystkie auta' : 'Koniec gry'}</h1>
+        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Auta się skończyły' : 'Koniec gry'}</h1>
         <p className="text-2xl text-przygaszony">{tryb.nazwa}</p>
         <p className="wyskok mt-4 origin-left text-9xl leading-none font-extrabold tabular-nums">{punkty}</p>
         <p className={`mt-1 text-2xl ${nowyRekord ? 'text-akcent' : ''}`}>
