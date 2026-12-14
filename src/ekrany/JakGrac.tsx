@@ -15,7 +15,7 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
         <h2 className="mt-10 text-3xl font-extrabold text-akcent niski:mt-6">Jak grać</h2>
         <p className="mt-2 text-2xl leading-snug">
           Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej. Za dobrą odpowiedź
-          dostajesz punkt, a pierwsza pomyłka kończy grę.
+          dostajesz punkt, a pomyłka kończy grę, chyba że uratuje Cię joker.
         </p>
       </div>
       <button type="button" onClick={onDalej} className="przycisk min-h-20 text-3xl font-extrabold">

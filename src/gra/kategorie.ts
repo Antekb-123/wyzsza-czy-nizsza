@@ -102,4 +102,4 @@ export const KATEGORIE: Kategoria[] = [
 ]
 
 // Tryb to lista kategorii, z których gra losuje. Zwykły tryb ma jedną, Mix wszystkie.
-export type Tryb = { id: string; nazwa: string; opis: string; kategorie: Kategoria[] }
+export type Tryb = { id: string; nazwa: string; opis: string; kategorie: Kategoria[]; naCzas?: boolean }

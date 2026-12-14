@@ -12,15 +12,15 @@ function czasOdliczania(cel: number, [min, max]: [number, number]): number {
   return NAJKROCEJ + (NAJDLUZEJ - NAJKROCEJ) * Math.min(Math.max(ulamek, 0), 1)
 }
 
-type Props = { cel: number; kategoria: Kategoria; onKoniec: () => void }
+type Props = { cel: number; kategoria: Kategoria; szybko: boolean; onKoniec: () => void }
 
 /** Liczba, która „nabija się” do celu i zwalnia pod koniec. */
-export function Licznik({ cel, kategoria, onKoniec }: Props) {
+export function Licznik({ cel, kategoria, szybko, onKoniec }: Props) {
   const start = kategoria.licznikOd ?? 0
   const [liczba, setLiczba] = useState(start)
 
   useEffect(() => {
-    const czas = malyRuch() ? 0 : czasOdliczania(cel, kategoria.zakres)
+    const czas = malyRuch() ? 0 : szybko ? 300 : czasOdliczania(cel, kategoria.zakres)
     const poczatek = performance.now()
     let klatka = 0
     const tik = (teraz: number) => {
@@ -35,7 +35,7 @@ export function Licznik({ cel, kategoria, onKoniec }: Props) {
       cancelAnimationFrame(klatka)
       clearTimeout(zegar)
     }
-  }, [cel, start, kategoria, onKoniec])
+  }, [cel, start, kategoria, szybko, onKoniec])
 
   return kategoria.formatuj(kategoria.licznikOd ? Math.round(liczba) : liczba)
 }

@@ -5,9 +5,9 @@ import { ileDni } from '../gra/udostepnij'
 import { Odliczanie } from './Odliczanie'
 import { useZegar } from './useZegar'
 
-type Props = { onDzien: () => void; onBezKonca: () => void }
+type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void }
 
-export function EkranStartu({ onDzien, onBezKonca }: Props) {
+export function EkranStartu({ onDzien, onBezKonca, onNaCzas }: Props) {
   const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
   const dzis = dzienPolski(chwila)
   const proba = czytajProbe(dzis)
@@ -23,7 +23,7 @@ export function EkranStartu({ onDzien, onBezKonca }: Props) {
           Wyższa <br />
           czy niższa
         </h1>
-        <p className="mt-4 text-2xl leading-snug niski:text-xl">Dwa auta, jedno pytanie. Pierwsza pomyłka kończy grę.</p>
+        <p className="mt-4 text-2xl leading-snug niski:text-xl">Dwa auta, jedno pytanie. Które ma więcej?</p>
         {seria > 0 && <p className="mt-4 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>}
       </div>
 
@@ -31,7 +31,7 @@ export function EkranStartu({ onDzien, onBezKonca }: Props) {
         <button
           type="button"
           onClick={onDzien}
-          className={`przycisk min-h-36 flex-col gap-1 px-5 niski:min-h-28 ${proba?.koniec ? 'przycisk-ciemny' : ''}`}
+          className={`przycisk min-h-32 flex-col gap-1 px-5 niski:min-h-24 ${proba?.koniec ? 'przycisk-ciemny' : ''}`}
         >
           <span className="text-4xl leading-none font-extrabold">Wyzwanie dnia</span>
           {proba?.koniec ? (
@@ -49,9 +49,13 @@ export function EkranStartu({ onDzien, onBezKonca }: Props) {
             </span>
           )}
         </button>
-        <button type="button" onClick={onBezKonca} className={`przycisk min-h-36 flex-col gap-1 px-5 niski:min-h-28 ${proba?.koniec ? '' : 'przycisk-ciemny'}`}>
+        <button type="button" onClick={onBezKonca} className={`przycisk min-h-32 flex-col gap-1 px-5 niski:min-h-24 ${proba?.koniec ? '' : 'przycisk-ciemny'}`}>
           <span className="text-4xl leading-none font-extrabold">Gra bez końca</span>
           <span className="text-xl font-semibold">Wybierz kategorię i bij rekord</span>
+        </button>
+        <button type="button" onClick={onNaCzas} className="przycisk przycisk-ciemny min-h-20 flex-col px-5 niski:min-h-16">
+          <span className="text-3xl leading-none font-extrabold">Na czas</span>
+          <span className="text-lg font-semibold">60 sekund, ile zdążysz?</span>
         </button>
       </div>
     </main>

@@ -3,12 +3,15 @@ import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { zPrzejsciem } from '../efekty/ruch'
 import type { Odpowiedz } from '../gra/typy'
-import { czyTrafi, dalej, type Gra, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
+import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
 import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
+import { ZegarGry } from './ZegarGry'
 
 const CO_ILE_SERIA = 5
+export const CZAS_GRY = 60_000
+export const KARA = 5_000
 
 type Props = {
   nowa: () => Gra
@@ -21,11 +24,16 @@ type Props = {
 
 export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: Props) {
   const [gra, setGra] = useState(nowa)
-  const { lewe, prawe, kategoria, punkty, faza } = gra
-  const wynik = faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || faza === 'koniec' ? 'zle' : undefined
+  const [start] = useState(() => Date.now())
+  const { lewe, prawe, kategoria, punkty, faza, naCzas } = gra
+  const wynik =
+    faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
   const seria = faza === 'dobrze' && gra.seria % CO_ILE_SERIA === 0
+
+  // Na czas wszystko dzieje się szybciej, bo zegar nie staje.
+  const ileWyniku = naCzas ? (faza === 'zle' ? 700 : 450) : faza === 'zle' ? 1900 : seria ? 1200 : 900
 
   useEffect(() => {
     if (faza === 'dobrze') dzwiek.dobrze()
@@ -38,9 +46,9 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   // Po odpowiedzi gracz ma chwilę, żeby zobaczyć wartość, potem gra idzie dalej.
   useEffect(() => {
     if (faza !== 'dobrze' && faza !== 'zle') return
-    const zegar = setTimeout(() => zPrzejsciem(() => setGra(dalej)), faza === 'zle' ? 1900 : seria ? 1200 : 900)
+    const zegar = setTimeout(() => zPrzejsciem(() => setGra(dalej)), ileWyniku)
     return () => clearTimeout(zegar)
-  }, [faza, seria])
+  }, [faza, ileWyniku])
 
   const zakoncz = useEffectEvent(() => onKoniec(gra))
   useEffect(() => {
@@ -69,13 +77,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     <>
       {wynik && <div aria-hidden="true" className={`blysk ${wynik === 'dobrze' ? 'bg-[#22c55e]' : 'bg-[#ff1f1f]'}`} />}
       {seria && (
-        <p role="status" aria-label={`Seria ${gra.seria}`} className="seria">
+        <p role="status" aria-label={`Seria ${gra.seria}`} className="seria" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
           🔥 x{gra.seria}
         </p>
       )}
       {faza === 'zle' && gra.uratowany && (
-        <p role="status" className="seria text-4xl!">
-          ❤️ Druga szansa!
+        <p role="status" className="seria text-4xl!" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
+          {naCzas ? `−${KARA / 1000} s` : '❤️ Druga szansa!'}
         </p>
       )}
       <main className={`${wynik === 'zle' ? 'wstrzas' : ''} mx-auto flex h-dvh max-w-6xl flex-col gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>
@@ -97,8 +105,8 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
-          <KartaAuta auto={lewe} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
-          <KartaAuta auto={prawe} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
+          <KartaAuta auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
+          <KartaAuta auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
             <div className="flex items-end justify-between gap-3">
               {wynik && <p className="wyskok text-3xl leading-none font-bold">{wynik === 'dobrze' ? 'Dobrze!' : 'Pudło!'}</p>}
               {faza === 'pytanie' &&
@@ -107,7 +115,7 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
                     pokaz(przedzial, `wyskok origin-right whitespace-nowrap duzy:text-5xl ${przedzial.length > 16 ? 'text-2xl' : 'text-4xl'}`)
                   : pokaz('?'))}
               {faza === 'odliczanie' &&
-                pokaz(<Licznik cel={wartoscPrawego} kategoria={kategoria} onKoniec={koniecOdliczania} />)}
+                pokaz(<Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />)}
               {wynik && pokaz(kategoria.formatuj(wartoscPrawego))}
             </div>
             {/* Wynik dla czytników ekranu, bez odczytywania każdej cyfry odliczania. */}
@@ -117,6 +125,9 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           </KartaAuta>
         </div>
 
+        {naCzas && (
+          <ZegarGry koniec={start + CZAS_GRY - gra.pomylki * KARA} calosc={CZAS_GRY} onKoniec={() => setGra(koniecCzasu)} />
+        )}
         {gra.jokery && (
           <PasekJokerow
             jokery={gra.jokery}

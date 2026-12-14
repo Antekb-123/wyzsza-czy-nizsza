@@ -25,6 +25,9 @@ export type Gra = Runda & {
   jokery: Jokery | null // null = gra bez jokerów (wyzwanie dnia)
   podpowiedz: [min: number, max: number] | null // odsłonięty przedział w tej rundzie
   uratowany: boolean // pomyłka, po której gra toczy się dalej
+  naCzas: boolean // pomyłka nie kończy gry, tylko zabiera sekundy
+  pomylki: number
+  poCzasie: boolean // czas minął, ale ostatnia odpowiedź jeszcze się odsłania
 }
 
 /** Pewna wartość auta albo null, gdy jej brak lub czeka na sprawdzenie. */
@@ -96,12 +99,15 @@ const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
 
 const START = { faza: 'pytanie', wybor: null, komplet: false, podpowiedz: null, uratowany: false } as const
 
-export function nowaGra(auta: Auto[], kategorie: Kategoria[]): Gra {
+const LICZNIKI = { rundy: null, punkty: 0, seria: 0, pomylki: 0, poCzasie: false, naCzas: false, jokery: null }
+
+export function nowaGra(auta: Auto[], kategorie: Kategoria[], naCzas = false): Gra {
   const [lewe, ...talia] = potasuj(zDanymi(auta, kategorie))
-  const runda = lewe && nastepnaRunda(lewe, talia, kategorie, { punkty: 0 })
+  const runda = lewe && nastepnaRunda(lewe, talia, kategorie, { punkty: naCzas ? undefined : 0 })
   if (!runda) throw new Error('Za mało aut z danymi w tym trybie')
-  const jokery = { podpowiedz: true, pomin: true, szansa: true }
-  return { ...START, ...runda, kategorie, rundy: null, punkty: 0, seria: 0, jokery }
+  // Na czas nie ma jokerów ani rosnącej trudności: trudnością jest zegar.
+  const jokery = naCzas ? null : { podpowiedz: true, pomin: true, szansa: true }
+  return { ...LICZNIKI, ...START, ...runda, kategorie, jokery, naCzas }
 }
 
 /** Układa z góry ciąg rund: prawe auto z jednej jest lewym w następnej. */
@@ -120,7 +126,7 @@ export function ulozRundy(auta: Auto[], kategorie: Kategoria[], ile: number, los
 
 /** Gra na ustalonych rundach. Można ją wznowić od zdobytych już punktów. */
 export function graZRund(rundy: Runda[], punkty: number): Gra {
-  return { ...START, ...rundy[punkty], kategorie: [], talia: [], rundy, punkty, seria: punkty, jokery: null }
+  return { ...LICZNIKI, ...START, ...rundy[punkty], kategorie: [], talia: [], rundy, punkty, seria: punkty }
 }
 
 /** Przy remisie każda odpowiedź jest dobra. */
@@ -141,7 +147,7 @@ export function odpowiedz(gra: Gra, wybor: Odpowiedz): Gra {
 export function ujawnij(gra: Gra): Gra {
   if (gra.faza !== 'odliczanie') return gra
   if (czyTrafi(gra, gra.wybor!)) return { ...gra, faza: 'dobrze', punkty: gra.punkty + 1, seria: gra.seria + 1 }
-  const pomylka: Gra = { ...gra, faza: 'zle', seria: 0 }
+  const pomylka: Gra = { ...gra, faza: 'zle', seria: 0, pomylki: gra.pomylki + 1, uratowany: gra.naCzas }
   // Joker „Druga szansa” włącza się sam przy pierwszej pomyłce.
   return gra.jokery?.szansa ? { ...pomylka, uratowany: true, jokery: { ...gra.jokery, szansa: false } } : pomylka
 }
@@ -161,13 +167,21 @@ export function pomin(gra: Gra): Gra {
   return { ...gra, ...runda, podpowiedz: null, jokery: { ...gra.jokery, pomin: false } }
 }
 
+/** Czas minął. Odpowiedź kliknięta przed końcem jeszcze się liczy. */
+export function koniecCzasu(gra: Gra): Gra {
+  return gra.faza === 'pytanie' ? { ...gra, faza: 'koniec' } : { ...gra, poCzasie: true }
+}
+
 /** Po pokazaniu wyniku: następna runda albo koniec gry. */
 export function dalej(gra: Gra): Gra {
   if (gra.faza !== 'dobrze' && gra.faza !== 'zle') return gra
-  if (gra.faza === 'zle' && !gra.uratowany) return { ...gra, faza: 'koniec' }
+  if (gra.poCzasie || (gra.faza === 'zle' && !gra.uratowany)) return { ...gra, faza: 'koniec' }
   const runda = gra.rundy
     ? gra.rundy[gra.punkty]
-    : nastepnaRunda(gra.prawe, gra.talia, gra.kategorie, { poprzednia: gra.kategoria, punkty: gra.punkty })
+    : nastepnaRunda(gra.prawe, gra.talia, gra.kategorie, {
+        poprzednia: gra.kategoria,
+        punkty: gra.naCzas ? undefined : gra.punkty,
+      })
   if (!runda) return { ...gra, faza: 'koniec', komplet: true }
   return { ...gra, ...START, ...runda }
 }

@@ -3,6 +3,7 @@ import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Tryb } from '../gra/kategorie'
 import { tekstWyniku } from '../gra/udostepnij'
 import type { Runda } from '../gra/zasady'
+import { KARA } from './EkranGry'
 import { OstatniaPara } from './OstatniaPara'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
 
@@ -12,13 +13,14 @@ export type Wynik = {
   rekord: number
   nowyRekord: boolean
   komplet: boolean
+  pomylki: number
   para: Runda // ostatnia para, żeby gracz zobaczył, na czym poległ
 }
 
 type Props = { wynik: Wynik; onJeszczeRaz: () => void; onKategorie: () => void; onMenu: () => void }
 
 export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) {
-  const { tryb, punkty, rekord, nowyRekord, komplet, para } = wynik
+  const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para } = wynik
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {nowyRekord && <Konfetti />}
@@ -26,14 +28,20 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Auta się skończyły' : 'Koniec gry'}</h1>
+        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Auta się skończyły' : tryb.naCzas ? 'Koniec czasu' : 'Koniec gry'}</h1>
         <p className="text-2xl text-przygaszony">{tryb.nazwa}</p>
         <p className="wyskok mt-4 origin-left text-9xl leading-none font-extrabold tabular-nums">{punkty}</p>
         <p className={`mt-1 text-2xl ${nowyRekord ? 'text-akcent' : ''}`}>
           {nowyRekord ? 'pkt. To Twój nowy rekord!' : `pkt. Twój rekord: ${rekord}`}
         </p>
 
-        {!komplet && <OstatniaPara {...para} />}
+        {tryb.naCzas ? (
+          <p className="mt-4 text-2xl">
+            {pomylki === 0 ? 'Bez żadnej pomyłki!' : `Pomyłki: ${pomylki} (−${(pomylki * KARA) / 1000} s)`}
+          </p>
+        ) : (
+          !komplet && <OstatniaPara {...para} />
+        )}
       </div>
 
       <div className="flex flex-col gap-3">

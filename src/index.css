@@ -80,6 +80,12 @@ body {
 ::view-transition-new(.karta):only-child {
   animation: wjazd 450ms cubic-bezier(0.3, 0.9, 0.3, 1) both;
 }
+/* W trybie na czas karty jadą szybciej, bo w trakcie przejścia nie da się kliknąć. */
+::view-transition-group(.szybka),
+::view-transition-old(.szybka),
+::view-transition-new(.szybka) {
+  animation-duration: 200ms !important;
+}
 @keyframes wyjazd {
   to {
     translate: -110% 0;

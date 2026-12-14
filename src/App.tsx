@@ -18,7 +18,7 @@ import { graZRund, nowaGra, type Gra, type Runda } from './gra/zasady'
 type Ekran =
   | { typ: 'instrukcja' }
   | { typ: 'start' }
-  | { typ: 'kategorie' }
+  | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
   | { typ: 'graDnia'; data: string; pary: Runda[]; punkty: number }
@@ -47,7 +47,7 @@ export default function App() {
     idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false } : { typ: 'graDnia', data, pary, punkty })
   }
 
-  const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, lewe, prawe, kategoria }: Gra) => {
+  const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, pomylki, lewe, prawe, kategoria }: Gra) => {
     const poprzedni = czytajRekord(tryb.id)
     const nowyRekord = punkty > poprzedni
     if (nowyRekord) {
@@ -55,7 +55,7 @@ export default function App() {
       dzwiek.rekord()
     }
     const rekord = Math.max(punkty, poprzedni)
-    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, para: { lewe, prawe, kategoria } } })
+    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para: { lewe, prawe, kategoria } } })
   }, [])
 
   const tresc = () => {
@@ -63,15 +63,21 @@ export default function App() {
       case 'instrukcja':
         return <JakGrac onDalej={poInstrukcji} />
       case 'start':
-        return <EkranStartu onDzien={otworzDzien} onBezKonca={() => idz({ typ: 'kategorie' })} />
+        return (
+          <EkranStartu
+            onDzien={otworzDzien}
+            onBezKonca={() => idz({ typ: 'kategorie', naCzas: false })}
+            onNaCzas={() => idz({ typ: 'kategorie', naCzas: true })}
+          />
+        )
       case 'kategorie':
-        return <EkranKategorii tryby={tryby} onWybor={(tryb) => idz({ typ: 'gra', tryb })} onMenu={menu} />
+        return <EkranKategorii naCzas={ekran.naCzas} tryby={tryby} onWybor={(tryb) => idz({ typ: 'gra', tryb })} onMenu={menu} />
       case 'gra': {
         const { tryb } = ekran
         const rekord = czytajRekord(tryb.id)
         return (
           <EkranGry
-            nowa={() => nowaGra(auta, tryb.kategorie)}
+            nowa={() => nowaGra(auta, tryb.kategorie, tryb.naCzas)}
             podpis={(punkty) => `rekord ${Math.max(rekord, punkty)}`}
             onKoniec={(gra) => zakoncz(tryb, gra)}
             onMenu={menu}
@@ -84,7 +90,7 @@ export default function App() {
           <EkranKonca
             wynik={wynik}
             onJeszczeRaz={() => idz({ typ: 'gra', tryb: wynik.tryb })}
-            onKategorie={() => idz({ typ: 'kategorie' })}
+            onKategorie={() => idz({ typ: 'kategorie', naCzas: !!wynik.tryb.naCzas })}
             onMenu={menu}
           />
         )

@@ -12,3 +12,6 @@ export function dostepneTryby(auta: Auto[]): Tryb[] {
     ...kategorie.map((k) => ({ id: k.id, nazwa: k.nazwa, opis: k.opis, kategorie: [k] })),
   ]
 }
+
+/** Ten sam tryb, ale na czas. Ma własne id, więc i własny rekord. */
+export const naCzas = (tryb: Tryb): Tryb => ({ ...tryb, id: `czas:${tryb.id}`, nazwa: `Na czas: ${tryb.nazwa}`, naCzas: true })

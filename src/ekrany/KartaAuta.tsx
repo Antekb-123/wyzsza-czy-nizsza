@@ -2,16 +2,16 @@ import type { ReactNode } from 'react'
 import { kolorMarki } from '../dane/kolory'
 import type { Auto } from '../gra/typy'
 
-type Props = { auto: Auto; children: ReactNode; ukryjRok: boolean; stan?: 'dobrze' | 'zle' }
+type Props = { auto: Auto; children: ReactNode; ukryjRok: boolean; szybko: boolean; stan?: 'dobrze' | 'zle' }
 
 const RAMKA = { dobrze: 'outline-dobrze', zle: 'outline-zle' }
 
-export function KartaAuta({ auto, children, ukryjRok, stan }: Props) {
+export function KartaAuta({ auto, children, ukryjRok, szybko, stan }: Props) {
   return (
     <article
       className={`relative isolate flex min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-3xl p-5 niski:p-4 outline-4 -outline-offset-4 duzy:p-8 ${stan ? RAMKA[stan] : 'outline-transparent'}`}
       // Nazwa przejścia pozwala przeglądarce śledzić kartę, gdy zmienia miejsce.
-      style={{ backgroundColor: kolorMarki(auto.marka), viewTransitionName: `auto-${auto.id}`, viewTransitionClass: 'karta' }}
+      style={{ backgroundColor: kolorMarki(auto.marka), viewTransitionName: `auto-${auto.id}`, viewTransitionClass: szybko ? 'karta szybka' : 'karta' }}
     >
       {auto.obrazek && (
         <img
