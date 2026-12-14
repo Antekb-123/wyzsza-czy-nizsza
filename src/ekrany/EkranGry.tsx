@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import type { Tryb } from '../gra/kategorie'
 import type { Auto, Odpowiedz } from '../gra/typy'
-import { dalej, nowaGra, odpowiedz, ujawnij, wartosc } from '../gra/zasady'
+import { dalej, type Gra, nowaGra, odpowiedz, ujawnij, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
 import { Licznik } from './Licznik'
 import { zPrzejsciem } from './ruch'
@@ -11,12 +11,12 @@ type Props = {
   tryb: Tryb
   rekord: number
   onMenu: () => void
-  onKoniec: (tryb: Tryb, punkty: number, komplet: boolean) => void
+  onKoniec: (tryb: Tryb, gra: Gra) => void
 }
 
 export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
   const [gra, setGra] = useState(() => nowaGra(auta, tryb.kategorie))
-  const { lewe, prawe, kategoria, punkty, faza, komplet } = gra
+  const { lewe, prawe, kategoria, punkty, faza } = gra
   const wynik = faza === 'dobrze' ? 'dobrze' : faza === 'zle' || faza === 'koniec' ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
@@ -28,8 +28,8 @@ export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
   }, [faza])
 
   useEffect(() => {
-    if (faza === 'koniec') onKoniec(tryb, punkty, komplet)
-  }, [faza, tryb, punkty, komplet, onKoniec])
+    if (faza === 'koniec') onKoniec(tryb, gra)
+  }, [faza, tryb, gra, onKoniec])
 
   const koniecOdliczania = useCallback(() => setGra(ujawnij), [])
   const wybierz = (wybor: Odpowiedz) => setGra((g) => odpowiedz(g, wybor))

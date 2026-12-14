@@ -10,6 +10,7 @@
 @theme {
   --font-sans: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --color-tlo: #101216;
+  --color-powierzchnia: #262b35;
   --color-tekst: #f4f5f7;
   --color-przygaszony: #a9afbb;
   --color-akcent: #ffd23f;
@@ -44,7 +45,7 @@ body {
     background: #ffdc6b;
   }
   .przycisk-ciemny {
-    background: #262b35;
+    background: var(--color-powierzchnia);
     color: var(--color-tekst);
   }
   .przycisk-ciemny:hover {
