@@ -58,6 +58,12 @@ export const dzwiek = {
       { od: 220, do: 90, czas: 0.4, glosnosc: 0.14, barwa: 'sawtooth' },
       { od: 110, do: 60, czas: 0.45, glosnosc: 0.2 },
     ]),
+  // Z opóźnieniem, żeby nie zlał się z dźwiękiem rekordu.
+  odznaka: () =>
+    zagraj([
+      { od: 784, start: 0.25, czas: 0.15, barwa: 'triangle' },
+      { od: 1175, start: 0.37, czas: 0.4, barwa: 'triangle' },
+    ]),
   rekord: () =>
     zagraj([523, 659, 784, 1047].map((od, i) => ({ od, start: i * 0.11, czas: i === 3 ? 0.6 : 0.18, barwa: 'triangle' }))),
 }

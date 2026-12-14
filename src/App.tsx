@@ -7,18 +7,23 @@ import { EkranKategorii } from './ekrany/EkranKategorii'
 import { EkranKonca, type Wynik } from './ekrany/EkranKonca'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { JakGrac } from './ekrany/JakGrac'
+import { Profil } from './ekrany/Profil'
+import { Toast } from './ekrany/Toast'
 import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
 import { czySymulacja, dzisiaj } from './gra/czas'
 import { czytajProbe, ILE_PAR, paryDnia, zapiszOdpowiedz } from './gra/dzien'
 import { KATEGORIE, type Tryb } from './gra/kategorie'
-import { czytaj, zapisz } from './gra/pamiec'
+import { odblokujNowe, type Odznaka } from './gra/odznaki'
+import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
+import { zanotujGre } from './gra/statystyki'
 import { dostepneTryby } from './gra/tryby'
 import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
 
 type Ekran =
   | { typ: 'instrukcja' }
   | { typ: 'start' }
+  | { typ: 'profil' }
   | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
@@ -30,11 +35,20 @@ const tryby = dostepneTryby(auta)
 
 export default function App() {
   const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
+  const [toasty, setToasty] = useState<Odznaka[]>([]) // pokazujemy po jednym
+  const sprawdzOdznaki = useCallback(() => {
+    const nowe = odblokujNowe()
+    if (nowe.length > 0) setToasty((t) => [...t, ...nowe])
+  }, [])
+
   const idz = (nowy: Ekran) => {
     dzwiek.klik()
     setEkran(nowy)
   }
-  const menu = () => idz({ typ: 'start' })
+  const menu = () => {
+    sprawdzOdznaki() // np. ostatnie brakujące auto w przerwanej grze
+    idz({ typ: 'start' })
+  }
   const poInstrukcji = () => {
     zapisz('zna-zasady', '1')
     menu()
@@ -48,18 +62,21 @@ export default function App() {
     idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false, fakt: losujCiekawostke(widzianeZRund(pary, punkty)) } : { typ: 'graDnia', data, pary, punkty })
   }
 
-  const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, pomylki, lewe, prawe, kategoria, widziane }: Gra) => {
+  const zakoncz = useCallback((tryb: Tryb, gra: Gra) => {
+    const { punkty, komplet, pomylki, lewe, prawe, kategoria, widziane } = gra
     const poprzedni = czytajRekord(tryb.id)
     const nowyRekord = punkty > poprzedni
     if (nowyRekord) {
       zapiszRekord(tryb.id, punkty)
       dzwiek.rekord()
     }
+    zanotujGre(gra)
+    sprawdzOdznaki()
     const rekord = Math.max(punkty, poprzedni)
     const para = { lewe, prawe, kategoria }
     const fakt = losujCiekawostke(widziane)
     setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } })
-  }, [])
+  }, [sprawdzOdznaki])
 
   const tresc = () => {
     switch (ekran.typ) {
@@ -71,6 +88,22 @@ export default function App() {
             onDzien={otworzDzien}
             onBezKonca={() => idz({ typ: 'kategorie', naCzas: false })}
             onNaCzas={() => idz({ typ: 'kategorie', naCzas: true })}
+            onProfil={() => {
+              sprawdzOdznaki()
+              idz({ typ: 'profil' })
+            }}
+          />
+        )
+      case 'profil':
+        return (
+          <Profil
+            tryby={tryby}
+            onReset={() => {
+              usunPostepy()
+              setToasty([])
+              idz({ typ: 'profil' })
+            }}
+            onMenu={menu}
           />
         )
       case 'kategorie':
@@ -109,6 +142,7 @@ export default function App() {
             onOdpowiedz={(przed, dobrze) => zapiszOdpowiedz(data, przed, dobrze)}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
+              sprawdzOdznaki() // grę policzyło już zapiszOdpowiedz
               setEkran({ typ: 'wynikDnia', data, pary, punkty: gra.punkty, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
             }}
             onMenu={menu}
@@ -120,9 +154,15 @@ export default function App() {
     }
   }
 
+  // W trakcie gry powiadomienia czekają, bo zasłoniłyby przyciski odpowiedzi.
+  const wGrze = ekran.typ === 'gra' || ekran.typ === 'graDnia'
+
   return (
     <>
       {tresc()}
+      <div role="status">
+        {toasty[0] && !wGrze && <Toast key={toasty[0].id} odznaka={toasty[0]} onKoniec={() => setToasty((t) => t.slice(1))} />}
+      </div>
       {czySymulacja && (
         <p className="pointer-events-none fixed top-0 left-1/2 z-30 -translate-x-1/2 rounded-b-lg bg-akcent px-2 text-sm font-bold text-tlo">
           TEST: {dzisiaj()}

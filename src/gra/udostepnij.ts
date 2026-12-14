@@ -13,7 +13,7 @@ export const tekstDnia = (data: string, punkty: number, seria: number) =>
   [
     `Wyższa czy niższa – ${krotkaData(data)} 🚗`,
     siatka(punkty),
-    `${punkty}/${ILE_PAR} | seria 🔥 ${ileDni(seria)}`,
+    `${punkty}/${ILE_PAR}${seria > 0 ? ` | seria 🔥 ${ileDni(seria)}` : ''}`,
     link(),
   ].join('\n')
 

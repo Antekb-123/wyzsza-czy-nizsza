@@ -2,6 +2,7 @@ import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { zPrzejsciem } from '../efekty/ruch'
+import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
 import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
@@ -29,6 +30,8 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const wynik =
     faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
+
+  useEffect(() => zanotujAuta([lewe.id, prawe.id]), [lewe.id, prawe.id])
 
   const seria = faza === 'dobrze' && gra.seria % CO_ILE_SERIA === 0
 
@@ -59,7 +62,9 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const wybierz = (wybor: Odpowiedz) => {
     if (faza !== 'pytanie') return
     dzwiek.klik()
-    onOdpowiedz?.(punkty, czyTrafi(gra, wybor))
+    const dobrze = czyTrafi(gra, wybor)
+    zanotujOdpowiedz(prawe.id, dobrze)
+    onOdpowiedz?.(punkty, dobrze)
     setGra((g) => odpowiedz(g, wybor))
   }
   const joker = (uzyj: (gra: Gra) => Gra) => {

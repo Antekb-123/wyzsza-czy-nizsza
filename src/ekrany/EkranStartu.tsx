@@ -5,9 +5,9 @@ import { ileDni } from '../gra/udostepnij'
 import { Odliczanie } from './Odliczanie'
 import { useZegar } from './useZegar'
 
-type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void }
+type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void; onProfil: () => void }
 
-export function EkranStartu({ onDzien, onBezKonca, onNaCzas }: Props) {
+export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil }: Props) {
   const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
   const dzis = dzienPolski(chwila)
   const proba = czytajProbe(dzis)
@@ -15,7 +15,18 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas }: Props) {
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
-      <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
+      <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 flex">
+        <button
+          type="button"
+          onClick={onProfil}
+          aria-label="Profil"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-przygaszony hover:text-tekst"
+        >
+          <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="currentColor" />
+            <path d="M4 20c1-4 4-6 8-6s7 2 8 6" />
+          </svg>
+        </button>
         <PrzyciskDzwieku />
       </div>
       <div>

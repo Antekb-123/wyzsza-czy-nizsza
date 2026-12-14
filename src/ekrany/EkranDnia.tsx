@@ -43,7 +43,7 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
         <p aria-hidden="true" className="mt-2 text-xl leading-tight break-all">
           {siatka(punkty)}
         </p>
-        <p className="mt-2 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>
+        {seria > 0 && <p className="mt-2 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>}
         {!komplet && pary[punkty] && <OstatniaPara {...pary[punkty]} />}
         {fakt && <Ciekawostka {...fakt} />}
       </div>

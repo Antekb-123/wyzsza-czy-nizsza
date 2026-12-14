@@ -1,7 +1,9 @@
 // Wyzwanie dnia: te same pary dla wszystkich, jedna próba, seria dni.
 import { dzienPo } from './czas'
 import type { Kategoria } from './kategorie'
-import { czytaj, zapisz } from './pamiec'
+import { czytajJson, zapisz } from './pamiec'
+import { czytajRekord, zapiszRekord } from './rekord'
+import { zanotujGre, zmienStatystyki } from './statystyki'
 import type { Auto } from './typy'
 import { type Runda, ulozRundy } from './zasady'
 
@@ -24,14 +26,6 @@ export const paryDnia = (data: string, auta: Auto[], kategorie: Kategoria[]): Ru
 
 export type Proba = { data: string; punkty: number; koniec: boolean }
 export type SeriaDni = { dni: number; ostatni: string }
-
-function czytajJson<T>(klucz: string): T | null {
-  try {
-    return JSON.parse(czytaj(klucz) ?? 'null') as T | null
-  } catch {
-    return null
-  }
-}
 
 /** Próba z podanego dnia albo null, jeśli gracz jeszcze nie zaczął. */
 export function czytajProbe(data: string): Proba | null {
@@ -59,5 +53,11 @@ export function zapiszOdpowiedz(data: string, punktyPrzed: number, dobrze: boole
   const punkty = punktyPrzed + (dobrze ? 1 : 0)
   const koniec = !dobrze || punkty === ILE_PAR
   zapisz('dzien', JSON.stringify({ data, punkty, koniec } satisfies Proba))
-  if (koniec) zapisz('seria-dni', JSON.stringify(nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)))
+  if (!koniec) return
+
+  const seria = nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)
+  zapisz('seria-dni', JSON.stringify(seria))
+  zmienStatystyki((s) => ({ najdluzszaSeria: Math.max(s.najdluzszaSeria, seria.dni) }))
+  zanotujGre({ punkty, bezJokera: 0 }) // tu nie ma jokerów, więc ten wynik się nie liczy
+  if (punkty > czytajRekord('dzien')) zapiszRekord('dzien', punkty)
 }

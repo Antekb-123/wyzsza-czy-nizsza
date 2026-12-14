@@ -24,6 +24,7 @@ export type Gra = Runda & {
   komplet: boolean // gracz przeszedł wszystkie auta
   seria: number // dobre odpowiedzi z rzędu
   jokery: Jokery | null // null = gra bez jokerów (wyzwanie dnia)
+  bezJokera: number // punkty zdobyte, zanim gracz zużył pierwszego jokera
   podpowiedz: [min: number, max: number] | null // odsłonięty przedział w tej rundzie
   uratowany: boolean // pomyłka, po której gra toczy się dalej
   naCzas: boolean // pomyłka nie kończy gry, tylko zabiera sekundy
@@ -100,7 +101,16 @@ const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
 
 const START = { faza: 'pytanie', wybor: null, komplet: false, podpowiedz: null, uratowany: false } as const
 
-const LICZNIKI = { rundy: null, punkty: 0, seria: 0, pomylki: 0, poCzasie: false, naCzas: false, jokery: null }
+const LICZNIKI = {
+  rundy: null,
+  punkty: 0,
+  seria: 0,
+  pomylki: 0,
+  bezJokera: 0,
+  poCzasie: false,
+  naCzas: false,
+  jokery: null,
+}
 
 export function nowaGra(auta: Auto[], kategorie: Kategoria[], naCzas = false): Gra {
   const [lewe, ...talia] = potasuj(zDanymi(auta, kategorie))
@@ -153,7 +163,11 @@ export function odpowiedz(gra: Gra, wybor: Odpowiedz): Gra {
 /** Koniec odliczania: sprawdzamy odpowiedź. */
 export function ujawnij(gra: Gra): Gra {
   if (gra.faza !== 'odliczanie') return gra
-  if (czyTrafi(gra, gra.wybor!)) return { ...gra, faza: 'dobrze', punkty: gra.punkty + 1, seria: gra.seria + 1 }
+  if (czyTrafi(gra, gra.wybor!)) {
+    const punkty = gra.punkty + 1
+    const wszystkieJokery = gra.jokery !== null && Object.values(gra.jokery).every(Boolean)
+    return { ...gra, faza: 'dobrze', punkty, seria: gra.seria + 1, bezJokera: wszystkieJokery ? punkty : gra.bezJokera }
+  }
   const pomylka: Gra = { ...gra, faza: 'zle', seria: 0, pomylki: gra.pomylki + 1, uratowany: gra.naCzas }
   // Joker „Druga szansa” włącza się sam przy pierwszej pomyłce.
   return gra.jokery?.szansa ? { ...pomylka, uratowany: true, jokery: { ...gra.jokery, szansa: false } } : pomylka
