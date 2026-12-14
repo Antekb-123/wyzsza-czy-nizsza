@@ -5,6 +5,7 @@ export type Kategoria = {
   nazwa: string
   opis: string // krótko na ekranie startowym
   jednostka: string
+  kolor: string // kolor wartości na karcie; jasny, bo leży na ciemnym dole karty
   pytanie: (prawe: string, lewe: string) => string
   // Napisy na przyciskach: duży i mały pod spodem.
   wiecej: { duzy: string; maly: string }
@@ -36,6 +37,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: 'Moc',
     opis: 'Które auto ma więcej koni?',
     jednostka: 'KM',
+    kolor: '#ff9f1c',
     pytanie: (prawe, lewe) => `${prawe} ma więcej czy mniej KM niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest mocniejszy' },
     mniej: { duzy: 'Mniej', maly: 'jest słabszy' },
@@ -49,6 +51,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: '0–100 km/h',
     opis: 'Uwaga: mniej sekund = szybsze auto',
     jednostka: 's',
+    kolor: '#ffe14d',
     pytanie: (prawe, lewe) => `${prawe} potrzebuje do setki więcej czy mniej sekund niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'sekund, czyli wolniejszy' },
     mniej: { duzy: 'Mniej', maly: 'sekund, czyli szybszy' },
@@ -62,6 +65,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: 'Prędkość maksymalna',
     opis: 'Które auto pojedzie szybciej?',
     jednostka: 'km/h',
+    kolor: '#ff8f88',
     pytanie: (prawe, lewe) => `${prawe} ma większą czy mniejszą prędkość maksymalną niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'pojedzie szybciej' },
     mniej: { duzy: 'Mniej', maly: 'pojedzie wolniej' },
@@ -75,6 +79,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: 'Cena nowego',
     opis: 'Ceny w Polsce, orientacyjnie',
     jednostka: 'zł',
+    kolor: '#4ade80',
     pytanie: (prawe, lewe) => `${prawe} kosztuje jako nowy więcej czy mniej niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest droższy' },
     mniej: { duzy: 'Mniej', maly: 'jest tańszy' },
@@ -89,6 +94,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: 'Rok premiery',
     opis: 'Które auto jest nowsze?',
     jednostka: '',
+    kolor: '#c9b0ff',
     pytanie: (prawe, lewe) => `${prawe} zadebiutował później czy wcześniej niż ${lewe}?`,
     wiecej: { duzy: 'Nowszy', maly: 'debiut później' },
     mniej: { duzy: 'Starszy', maly: 'debiut wcześniej' },
@@ -104,6 +110,7 @@ export const KATEGORIE: Kategoria[] = [
     nazwa: 'Masa auta',
     opis: 'Które auto jest cięższe?',
     jednostka: 'kg',
+    kolor: '#6cc5ff',
     pytanie: (prawe, lewe) => `${prawe} waży więcej czy mniej niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest cięższy' },
     mniej: { duzy: 'Mniej', maly: 'jest lżejszy' },

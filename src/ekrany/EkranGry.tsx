@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useState, type CSSProperties, type ReactNode } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { zPrzejsciem } from '../efekty/ruch'
@@ -72,9 +72,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     zPrzejsciem(() => setGra(uzyj))
   }
   const przedzial = gra.podpowiedz?.map(kategoria.formatuj).join('–')
-  const pokaz = (liczba: ReactNode, rozmiar = 'text-6xl niski:text-5xl duzy:text-8xl') => (
-    <p className={`${rozmiar} ml-auto leading-none font-extrabold tabular-nums`}>
-      {liczba} <span className="text-3xl duzy:text-5xl">{kategoria.jednostka}</span>
+  // `tekst` to najdłuższa wersja napisu: od niej zależy rozmiar, żeby duża cena zmieściła się na karcie.
+  const pokaz = (tekst: string, liczba: ReactNode = tekst, klasa = '') => (
+    <p
+      className={`${klasa} tytul ml-auto text-right leading-[0.85] whitespace-nowrap tabular-nums text-[min(5.25rem,var(--miesci))] niski:text-[min(3.5rem,var(--miesci))] niski:-mt-5 malutki:text-[min(3.25rem,var(--miesci))] duzy:text-[min(9rem,var(--miesci))]`}
+      style={{ color: kategoria.kolor, '--miesci': `${230 / (tekst.length + kategoria.jednostka.length / 2 + 1)}cqw` } as CSSProperties}
+    >
+      {liczba} <span className="text-[0.5em]">{kategoria.jednostka}</span>
     </p>
   )
 
@@ -94,13 +98,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
       <main className={`${wynik === 'zle' ? 'wstrzas' : ''} mx-auto flex h-dvh max-w-6xl flex-col gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 text-xl font-semibold">
           <p className="leading-none whitespace-nowrap">
-            <strong key={punkty} className="wyskok inline-block text-3xl leading-none font-extrabold tabular-nums">
+            <strong key={punkty} className="wyskok inline-block text-3xl leading-none tytul tabular-nums">
               {punkty}
             </strong>
             {zIlu ? `/${zIlu}` : ' pkt'}
             <span className="block text-base leading-tight text-przygaszony tabular-nums">{podpis(punkty)}</span>
           </p>
-          <p className="text-center leading-none font-extrabold text-balance text-akcent">{kategoria.nazwa}</p>
+          <p className="text-center leading-none tytul text-2xl text-balance" style={{ color: kategoria.kolor }}>{kategoria.nazwa}</p>
           <div className="-my-1 -mr-2 flex items-center justify-self-end">
             <button type="button" onClick={onMenu} className="min-h-11 cursor-pointer rounded-xl px-3 text-przygaszony hover:text-tekst">
               Menu
@@ -112,17 +116,13 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
           <KartaAuta auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
           <KartaAuta auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
-            <div className="flex items-end justify-between gap-3">
-              {wynik && <p className="wyskok text-3xl leading-none font-bold">{wynik === 'dobrze' ? 'Dobrze!' : 'Pudło!'}</p>}
-              {faza === 'pytanie' &&
-                (przedzial
-                  ? // Przedział w milionach jest długi, więc na telefonie dostaje mniejsze litery.
-                    pokaz(przedzial, `wyskok origin-right whitespace-nowrap duzy:text-5xl ${przedzial.length > 16 ? 'text-2xl' : 'text-4xl'}`)
-                  : pokaz('?'))}
-              {faza === 'odliczanie' &&
-                pokaz(<Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />)}
-              {wynik && pokaz(kategoria.formatuj(wartoscPrawego))}
-            </div>
+            {faza === 'pytanie' && (przedzial ? pokaz(przedzial, przedzial, 'wyskok origin-right') : pokaz('?'))}
+            {faza === 'odliczanie' &&
+              pokaz(
+                kategoria.formatuj(wartoscPrawego),
+                <Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />,
+              )}
+            {wynik && pokaz(kategoria.formatuj(wartoscPrawego))}
             {/* Wynik dla czytników ekranu, bez odczytywania każdej cyfry odliczania. */}
             <p aria-live="polite" className="sr-only">
               {wynik && `${wynik === 'dobrze' ? 'Dobrze' : 'Pudło'}: ${kategoria.formatuj(wartoscPrawego)} ${kategoria.jednostka}`}
@@ -141,7 +141,7 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
             onPomin={() => joker(pomin)}
           />
         )}
-        <p className="px-2 text-center text-lg leading-tight font-semibold text-balance">
+        <p className="px-2 text-center text-lg leading-tight font-semibold text-balance niski:text-base niski:leading-tight">
           {kategoria.pytanie(`${prawe.marka} ${prawe.model}`, `${lewe.marka} ${lewe.model}`)}
         </p>
         <div className="grid grid-cols-2 gap-3">
@@ -151,12 +151,15 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
               type="button"
               disabled={faza !== 'pytanie'}
               onClick={() => wybierz(wybor)}
-              className={`przycisk min-h-20 flex-col niski:min-h-16 ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
+              className={`przycisk min-h-20 gap-2 text-left max-[350px]:gap-1 niski:min-h-16 ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
             >
-              <span className="text-3xl leading-none font-extrabold">
-                <span aria-hidden="true">{wybor === 'wiecej' ? '▲' : '▼'}</span> {kategoria[wybor].duzy}
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={`size-8 shrink-0 max-[350px]:size-6 duzy:size-9 fill-current ${wybor === 'mniej' ? 'rotate-180' : ''}`}>
+                <path d="M12 2 23 14h-7v8H8v-8H1z" />
+              </svg>
+              <span>
+                <span className="tytul block text-4xl leading-[0.9]">{kategoria[wybor].duzy}</span>
+                <span className="block text-sm leading-tight max-[350px]:text-xs">{kategoria[wybor].maly}</span>
               </span>
-              <span className="text-base font-semibold">{kategoria[wybor].maly}</span>
             </button>
           ))}
         </div>

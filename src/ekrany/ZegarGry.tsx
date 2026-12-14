@@ -31,7 +31,7 @@ export function ZegarGry({ koniec, calosc, onKoniec }: Props) {
           style={{ transform: `scaleX(${Math.min(zostalo / calosc, 1)})`, transition: 'transform 100ms linear' }}
         />
       </div>
-      <p className={`w-16 text-right text-3xl leading-none font-extrabold tabular-nums ${malo ? 'text-zle' : ''}`}>
+      <p className={`w-16 text-right text-3xl leading-none tytul tabular-nums ${malo ? 'text-zle' : ''}`}>
         {Math.ceil(zostalo / 1000)} s
       </p>
     </div>

@@ -9,7 +9,7 @@ export function OstatniaPara({ lewe, prawe, kategoria }: Runda) {
           <dt>
             {auto.marka} {auto.model}
           </dt>
-          <dd className="shrink-0 text-2xl font-extrabold tabular-nums">
+          <dd className="shrink-0 text-2xl tytul tabular-nums">
             {kategoria.formatuj(wartosc(auto, kategoria.id)!)} {kategoria.jednostka}
           </dd>
         </div>

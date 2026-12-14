@@ -30,7 +30,7 @@ export function Profil({ onReset, onMenu }: Props) {
         <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer rounded-xl px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu
         </button>
-        <h1 className="mt-2 text-6xl leading-none font-extrabold">Profil</h1>
+        <h1 className="mt-2 text-6xl leading-none tytul">Profil</h1>
       </div>
 
       <section>
@@ -38,14 +38,14 @@ export function Profil({ onReset, onMenu }: Props) {
           {liczby.map(([nazwa, liczba]) => (
             <div key={nazwa} className="flex flex-col-reverse">
               <dt className="text-lg leading-tight text-przygaszony">{nazwa}</dt>
-              <dd className="text-4xl leading-tight font-extrabold tabular-nums">{liczba}</dd>
+              <dd className="text-4xl leading-tight tytul tabular-nums">{liczba}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-5 text-xl leading-snug">
           {trudne ? (
             <>
-              Najczęściej mylisz się przy: <strong className="font-extrabold text-akcent">{trudne.nazwa}</strong> ({trudne.ile}×)
+              Najczęściej mylisz się przy: <strong className="font-bold text-akcent">{trudne.nazwa}</strong> ({trudne.ile}×)
             </>
           ) : (
             'Nie masz jeszcze żadnej pomyłki.'
@@ -54,7 +54,7 @@ export function Profil({ onReset, onMenu }: Props) {
       </section>
 
       <section>
-        <h2 className="text-3xl font-extrabold">Najlepsze wyniki</h2>
+        <h2 className="text-3xl tytul">Najlepsze wyniki</h2>
         <div className="mt-3">
           <WyborPaczki wybrana={paczka} onWybor={setPaczka} />
         </div>
@@ -70,13 +70,13 @@ export function Profil({ onReset, onMenu }: Props) {
             {dostepneTryby(paczka).map((tryb) => (
               <tr key={tryb.id} className="border-t border-powierzchnia">
                 <th className="py-2 text-left font-semibold">{tryb.nazwa}</th>
-                <td className="py-2 text-right text-2xl font-extrabold">{wynik(tryb.id)}</td>
-                <td className="py-2 text-right text-2xl font-extrabold">{wynik(naCzas(tryb).id)}</td>
+                <td className="py-2 text-right text-2xl tytul">{wynik(tryb.id)}</td>
+                <td className="py-2 text-right text-2xl tytul">{wynik(naCzas(tryb).id)}</td>
               </tr>
             ))}
             <tr className="border-t border-powierzchnia">
               <th className="py-2 text-left font-semibold">Wyzwanie dnia</th>
-              <td colSpan={2} className="py-2 text-right text-2xl font-extrabold">
+              <td colSpan={2} className="py-2 text-right text-2xl tytul">
                 {czytajRekord('dzien') ? `${czytajRekord('dzien')}/${ILE_PAR}` : '–'}
               </td>
             </tr>
@@ -85,7 +85,7 @@ export function Profil({ onReset, onMenu }: Props) {
       </section>
 
       <section>
-        <h2 className="text-3xl font-extrabold">
+        <h2 className="text-3xl tytul">
           Osiągnięcia{' '}
           <span className="text-przygaszony tabular-nums">
             {ODZNAKI.filter((o) => s.odznaki.includes(o.id)).length}/{ODZNAKI.length}
@@ -100,7 +100,7 @@ export function Profil({ onReset, onMenu }: Props) {
                   {o.ikona}
                 </span>
                 <p className="flex-1 text-lg leading-tight">
-                  <strong className="block text-2xl leading-tight font-extrabold">{o.nazwa}</strong>
+                  <strong className="block text-2xl leading-tight tytul">{o.nazwa}</strong>
                   {o.opis}
                   <span className="sr-only">{zdobyta ? ' (zdobyte)' : ' (zablokowane)'}</span>
                 </p>
@@ -127,14 +127,14 @@ export function Profil({ onReset, onMenu }: Props) {
         aria-labelledby="reset-tytul"
         className="m-auto w-[min(24rem,calc(100%-2.5rem))] rounded-3xl bg-powierzchnia p-6 text-tekst backdrop:bg-black/70"
       >
-        <h2 id="reset-tytul" className="text-3xl font-extrabold">
+        <h2 id="reset-tytul" className="text-3xl tytul">
           Skasować postępy?
         </h2>
         <p className="mt-2 text-xl leading-snug">
           Znikną statystyki, rekordy, osiągnięcia i seria dni. Tego nie da się cofnąć. Dzisiejsze wyzwanie dnia zostanie takie, jakie jest.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk min-h-14 text-2xl font-extrabold">
+          <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk min-h-14 text-2xl tytul">
             Zostaw
           </button>
           <button
@@ -143,7 +143,7 @@ export function Profil({ onReset, onMenu }: Props) {
               pytanie.current?.close()
               onReset()
             }}
-            className="przycisk min-h-14 bg-zle! text-2xl font-extrabold"
+            className="przycisk min-h-14 bg-zle! text-2xl tytul"
           >
             Skasuj
           </button>

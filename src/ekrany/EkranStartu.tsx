@@ -30,12 +30,12 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil }: Props) 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-7xl leading-none font-extrabold niski:text-6xl">
+        <h1 className="text-7xl leading-none tytul niski:text-6xl">
           Wyższa <br />
           czy niższa
         </h1>
         <p className="mt-4 text-2xl leading-snug niski:text-xl">Dwa auta, jedno pytanie. Które ma więcej?</p>
-        {seria > 0 && <p className="mt-4 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>}
+        {seria > 0 && <p className="mt-4 text-2xl tytul text-akcent">🔥 Seria: {ileDni(seria)}</p>}
       </div>
 
       <div className="flex flex-col gap-4">
@@ -44,7 +44,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil }: Props) 
           onClick={onDzien}
           className={`przycisk min-h-32 flex-col gap-1 px-5 niski:min-h-24 ${proba?.koniec ? 'przycisk-ciemny' : ''}`}
         >
-          <span className="text-4xl leading-none font-extrabold">Wyzwanie dnia</span>
+          <span className="text-4xl leading-none tytul">Wyzwanie dnia</span>
           {proba?.koniec ? (
             <>
               <span className="text-xl font-bold text-dobrze">
@@ -61,11 +61,11 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil }: Props) 
           )}
         </button>
         <button type="button" onClick={onBezKonca} className={`przycisk min-h-32 flex-col gap-1 px-5 niski:min-h-24 ${proba?.koniec ? '' : 'przycisk-ciemny'}`}>
-          <span className="text-4xl leading-none font-extrabold">Gra bez końca</span>
+          <span className="text-4xl leading-none tytul">Gra bez końca</span>
           <span className="text-xl font-semibold">Wybierz kategorię i bij rekord</span>
         </button>
         <button type="button" onClick={onNaCzas} className="przycisk przycisk-ciemny min-h-20 flex-col px-5 niski:min-h-16">
-          <span className="text-3xl leading-none font-extrabold">Na czas</span>
+          <span className="text-3xl leading-none tytul">Na czas</span>
           <span className="text-lg font-semibold">60 sekund, ile zdążysz?</span>
         </button>
       </div>

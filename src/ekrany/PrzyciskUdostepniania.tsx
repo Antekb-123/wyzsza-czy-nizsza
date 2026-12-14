@@ -28,7 +28,7 @@ export function PrzyciskUdostepniania({ tekst, className = '' }: Props) {
           />
         </label>
       )}
-      <button type="button" onClick={klik} className={`przycisk min-h-16 text-2xl font-extrabold ${className}`}>
+      <button type="button" onClick={klik} className={`przycisk min-h-16 text-2xl tytul ${className}`}>
         <span aria-live="polite">{stan === 'skopiowano' ? 'Skopiowano! Wklej znajomym' : 'Udostępnij wynik'}</span>
       </button>
     </>

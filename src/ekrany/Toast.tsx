@@ -20,7 +20,7 @@ export function Toast({ odznaka, onKoniec }: Props) {
       </span>
       <p className="text-lg leading-tight">
         Nowe osiągnięcie
-        <strong className="block text-2xl leading-tight font-extrabold">{odznaka.nazwa}</strong>
+        <strong className="block text-2xl leading-tight tytul">{odznaka.nazwa}</strong>
         {odznaka.opis}
       </p>
     </div>

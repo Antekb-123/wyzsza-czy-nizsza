@@ -31,9 +31,9 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet! Auta się skończyły' : tryb.naCzas ? 'Koniec czasu' : 'Koniec gry'}</h1>
+        <h1 className="text-4xl tytul">{komplet ? 'Komplet! Auta się skończyły' : tryb.naCzas ? 'Koniec czasu' : 'Koniec gry'}</h1>
         <p className="text-2xl text-przygaszony">{tryb.pelnaNazwa}</p>
-        <p className="wyskok mt-4 origin-left text-9xl leading-none font-extrabold tabular-nums">{punkty}</p>
+        <p className="wyskok mt-4 origin-left text-9xl leading-none tytul tabular-nums">{punkty}</p>
         <p className={`mt-1 text-2xl ${nowyRekord ? 'text-akcent' : ''}`}>
           {nowyRekord ? 'pkt. To Twój nowy rekord!' : `pkt. Twój rekord: ${rekord}`}
         </p>
@@ -49,7 +49,7 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
       </div>
 
       <div className="flex flex-col gap-3">
-        <button type="button" onClick={onJeszczeRaz} className="przycisk min-h-20 text-3xl font-extrabold">
+        <button type="button" onClick={onJeszczeRaz} className="przycisk min-h-20 text-3xl tytul">
           Zagraj jeszcze raz
         </button>
         <PrzyciskUdostepniania tekst={tekstWyniku(punkty, tryb.pelnaNazwa)} className="przycisk-ciemny" />

@@ -9,7 +9,7 @@ export function PasekJokerow({ jokery, aktywne, onPodpowiedz, onPomin }: Props) 
       // Po zużyciu zostaje przekreślony. W trakcie odliczania tylko nie reaguje, żeby nie migał.
       disabled={!dostepny}
       onClick={() => aktywne && onClick()}
-      className={`przycisk przycisk-ciemny min-h-11 px-2.5 text-base sm:text-lg leading-none font-bold whitespace-nowrap ${dostepny ? '' : 'line-through'}`}
+      className={`przycisk przycisk-ciemny min-h-11 px-2.5 text-sm max-[350px]:text-xs sm:text-lg leading-none font-bold whitespace-nowrap ${dostepny ? '' : 'line-through'}`}
     >
       <span aria-hidden="true" className="mr-1.5">
         {ikona}
@@ -23,7 +23,7 @@ export function PasekJokerow({ jokery, aktywne, onPodpowiedz, onPomin }: Props) 
       {przycisk(jokery.podpowiedz, onPodpowiedz, '💡', 'Podpowiedź')}
       {przycisk(jokery.pomin, onPomin, '⏭️', 'Pomiń')}
       {/* To nie przycisk: druga szansa włącza się sama. */}
-      <p className={`px-1 text-base leading-none sm:text-lg font-bold whitespace-nowrap ${jokery.szansa ? '' : 'line-through opacity-40'}`}>
+      <p className={`px-1 text-sm leading-none max-[350px]:text-xs sm:text-lg font-bold whitespace-nowrap ${jokery.szansa ? '' : 'line-through opacity-40'}`}>
         <span aria-hidden="true" className="mr-1.5">
           ❤️
         </span>

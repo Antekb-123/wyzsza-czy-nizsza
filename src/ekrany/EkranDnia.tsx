@@ -34,29 +34,29 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-4xl font-extrabold">{komplet ? 'Komplet!' : 'Wyzwanie dnia'}</h1>
+        <h1 className="text-4xl tytul">{komplet ? 'Komplet!' : 'Wyzwanie dnia'}</h1>
         <p className="text-2xl text-przygaszony">{krotkaData(data)}</p>
-        <p className={`${swiezo ? 'wyskok' : ''} mt-3 origin-left text-9xl leading-none font-extrabold tabular-nums niski:text-8xl`}>
+        <p className={`${swiezo ? 'wyskok' : ''} mt-3 origin-left text-9xl leading-none tytul tabular-nums niski:text-8xl`}>
           {punkty}
           <span className="text-5xl text-przygaszony">/{ILE_PAR}</span>
         </p>
         <p aria-hidden="true" className="mt-2 text-xl leading-tight break-all">
           {siatka(punkty)}
         </p>
-        {seria > 0 && <p className="mt-2 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>}
+        {seria > 0 && <p className="mt-2 text-2xl tytul text-akcent">🔥 Seria: {ileDni(seria)}</p>}
         {!komplet && pary[punkty] && <OstatniaPara {...pary[punkty]} />}
         {fakt && <Ciekawostka {...fakt} />}
       </div>
 
       <div className="flex flex-col gap-3">
         {nowyDzien ? (
-          <button type="button" onClick={onNowe} className="przycisk min-h-20 text-3xl font-extrabold">
+          <button type="button" onClick={onNowe} className="przycisk min-h-20 text-3xl tytul">
             Zagraj nowe wyzwanie
           </button>
         ) : (
           <p className="text-center text-xl">
             Następne wyzwanie za{' '}
-            <strong className="text-3xl font-extrabold">
+            <strong className="text-3xl tytul">
               <Odliczanie chwila={chwila} />
             </strong>
           </p>
