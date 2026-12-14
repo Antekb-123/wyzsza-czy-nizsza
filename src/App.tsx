@@ -7,13 +7,14 @@ import { EkranKategorii } from './ekrany/EkranKategorii'
 import { EkranKonca, type Wynik } from './ekrany/EkranKonca'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { JakGrac } from './ekrany/JakGrac'
+import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
 import { czySymulacja, dzisiaj } from './gra/czas'
 import { czytajProbe, ILE_PAR, paryDnia, zapiszOdpowiedz } from './gra/dzien'
 import { KATEGORIE, type Tryb } from './gra/kategorie'
 import { czytaj, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { dostepneTryby } from './gra/tryby'
-import { graZRund, nowaGra, type Gra, type Runda } from './gra/zasady'
+import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
 
 type Ekran =
   | { typ: 'instrukcja' }
@@ -22,7 +23,7 @@ type Ekran =
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
   | { typ: 'graDnia'; data: string; pary: Runda[]; punkty: number }
-  | { typ: 'wynikDnia'; data: string; pary: Runda[]; punkty: number; swiezo: boolean }
+  | { typ: 'wynikDnia'; data: string; pary: Runda[]; punkty: number; swiezo: boolean; fakt: Fakt | null }
 
 const { auta } = PACZKI[0]
 const tryby = dostepneTryby(auta)
@@ -44,10 +45,10 @@ export default function App() {
     const pary = paryDnia(data, auta, KATEGORIE)
     const proba = czytajProbe(data)
     const punkty = proba?.punkty ?? 0
-    idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false } : { typ: 'graDnia', data, pary, punkty })
+    idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false, fakt: losujCiekawostke(widzianeZRund(pary, punkty)) } : { typ: 'graDnia', data, pary, punkty })
   }
 
-  const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, pomylki, lewe, prawe, kategoria }: Gra) => {
+  const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, pomylki, lewe, prawe, kategoria, widziane }: Gra) => {
     const poprzedni = czytajRekord(tryb.id)
     const nowyRekord = punkty > poprzedni
     if (nowyRekord) {
@@ -55,7 +56,9 @@ export default function App() {
       dzwiek.rekord()
     }
     const rekord = Math.max(punkty, poprzedni)
-    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para: { lewe, prawe, kategoria } } })
+    const para = { lewe, prawe, kategoria }
+    const fakt = losujCiekawostke(widziane)
+    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } })
   }, [])
 
   const tresc = () => {
@@ -106,7 +109,7 @@ export default function App() {
             onOdpowiedz={(przed, dobrze) => zapiszOdpowiedz(data, przed, dobrze)}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
-              setEkran({ typ: 'wynikDnia', data, pary, punkty: gra.punkty, swiezo: true })
+              setEkran({ typ: 'wynikDnia', data, pary, punkty: gra.punkty, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
             }}
             onMenu={menu}
           />

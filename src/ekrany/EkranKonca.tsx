@@ -1,8 +1,10 @@
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import type { Fakt } from '../gra/ciekawostki'
 import type { Tryb } from '../gra/kategorie'
 import { tekstWyniku } from '../gra/udostepnij'
 import type { Runda } from '../gra/zasady'
+import { Ciekawostka } from './Ciekawostka'
 import { KARA } from './EkranGry'
 import { OstatniaPara } from './OstatniaPara'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
@@ -14,13 +16,14 @@ export type Wynik = {
   nowyRekord: boolean
   komplet: boolean
   pomylki: number
+  fakt: Fakt | null
   para: Runda // ostatnia para, żeby gracz zobaczył, na czym poległ
 }
 
 type Props = { wynik: Wynik; onJeszczeRaz: () => void; onKategorie: () => void; onMenu: () => void }
 
 export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) {
-  const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para } = wynik
+  const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } = wynik
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {nowyRekord && <Konfetti />}
@@ -42,6 +45,7 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
         ) : (
           !komplet && <OstatniaPara {...para} />
         )}
+        {fakt && <Ciekawostka {...fakt} />}
       </div>
 
       <div className="flex flex-col gap-3">

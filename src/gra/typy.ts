@@ -15,6 +15,7 @@ export type Auto = {
   cena_zrodlo: string | null // skąd jest cena i z kiedy
   obrazek: string | null // np. "ferrari-f40.webp" – plik w folderze public/auta
   do_sprawdzenia: string[] // nazwy pól, których gra ma na razie nie używać
+  ciekawostka?: string // jedno pewne zdanie, pokazywane po grze; nie ma pewności = nie ma pola
 }
 
 export type Paczka = { id: string; nazwa: string; auta: Auto[] }

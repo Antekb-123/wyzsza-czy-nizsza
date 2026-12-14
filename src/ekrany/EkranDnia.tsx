@@ -1,9 +1,11 @@
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
 import { ileDni, krotkaData, siatka, tekstDnia } from '../gra/udostepnij'
 import type { Runda } from '../gra/zasady'
+import { Ciekawostka } from './Ciekawostka'
 import { Odliczanie } from './Odliczanie'
 import { OstatniaPara } from './OstatniaPara'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
@@ -13,12 +15,13 @@ type Props = {
   data: string
   punkty: number
   pary: Runda[]
+  fakt: Fakt | null
   swiezo: boolean // prosto po grze, a nie przy ponownym zajrzeniu
   onNowe: () => void
   onMenu: () => void
 }
 
-export function EkranDnia({ data, punkty, pary, swiezo, onNowe, onMenu }: Props) {
+export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: Props) {
   const chwila = useZegar()
   const seria = czytajSerie(data)
   const nowyDzien = dzienPolski(chwila) !== data
@@ -42,6 +45,7 @@ export function EkranDnia({ data, punkty, pary, swiezo, onNowe, onMenu }: Props)
         </p>
         <p className="mt-2 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>
         {!komplet && pary[punkty] && <OstatniaPara {...pary[punkty]} />}
+        {fakt && <Ciekawostka {...fakt} />}
       </div>
 
       <div className="flex flex-col gap-3">

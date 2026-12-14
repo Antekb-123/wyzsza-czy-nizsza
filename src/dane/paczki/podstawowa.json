@@ -45,7 +45,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Ten model od 2007 roku produkowano w Polsce, w fabryce w Tychach."
     },
     {
       "id": "fiat-grande-panda",
@@ -75,7 +76,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["moc", "przyspieszenie"]
+      "do_sprawdzenia": ["moc", "przyspieszenie"],
+      "ciekawostka": "Nazwa to po włosku „sześćset” i nawiązuje do Fiata 600 z lat 50."
     },
     {
       "id": "fiat-cinquecento-sporting",
@@ -90,7 +92,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Cinquecento, czyli po włosku „pięćset”, powstawało w Tychach."
     },
     {
       "id": "fiat-multipla",
@@ -105,7 +108,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie", "vmax"]
+      "do_sprawdzenia": ["przyspieszenie", "vmax"],
+      "ciekawostka": "Mieści sześć osób w dwóch rzędach, bo z przodu ma aż trzy fotele."
     },
     {
       "id": "dacia-sandero",
@@ -165,7 +169,8 @@
       "cena": 73500,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
       "obrazek": null,
-      "do_sprawdzenia": ["rok"]
+      "do_sprawdzenia": ["rok"],
+      "ciekawostka": "Do Europy przypływa z fabryki w Chinach."
     },
     {
       "id": "dacia-logan-i",
@@ -180,7 +185,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Zaprojektowano go tak, żeby kosztował około 5000 euro."
     },
     {
       "id": "skoda-fabia-iv",
@@ -270,7 +276,8 @@
       "cena": 160100,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Škoda nazywała swoje auta Superb już w latach 30. XX wieku."
     },
     {
       "id": "skoda-kodiaq-ii",
@@ -285,7 +292,8 @@
       "cena": 182750,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa pochodzi od niedźwiedzia kodiaka z Alaski."
     },
     {
       "id": "skoda-octavia-rs",
@@ -345,7 +353,8 @@
       "cena": 126000,
       "cena_zrodlo": "otomoto.pl, ceny na 2026 (z Ekobonusem 1,5%)",
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Corolla to najlepiej sprzedająca się nazwa modelu w historii motoryzacji."
     },
     {
       "id": "toyota-yaris-cross",
@@ -450,7 +459,8 @@
       "cena": 64500,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Skrót MG pochodzi od Morris Garages, salonu samochodowego z Oksfordu."
     },
     {
       "id": "suzuki-swift",
@@ -480,7 +490,8 @@
       "cena": 101900,
       "cena_zrodlo": "cennik honda.pl z 25.02.2026",
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "W Japonii ten model nazywa się Fit."
     },
     {
       "id": "honda-civic-xi",
@@ -510,7 +521,8 @@
       "cena": 133800,
       "cena_zrodlo": "autokatalog.pl, grudzień 2025",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Miał się nazywać Milano, ale po sprzeciwie włoskiego rządu zmieniono nazwę kilka dni po premierze."
     },
     {
       "id": "mercedes-benz-klasa-c",
@@ -540,7 +552,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Zdobył tytuł Europejskiego Samochodu Roku 1999."
     },
     {
       "id": "daewoo-tico",
@@ -555,7 +568,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie", "vmax", "rok"]
+      "do_sprawdzenia": ["przyspieszenie", "vmax", "rok"],
+      "ciekawostka": "Powstało na bazie Suzuki Alto."
     },
     {
       "id": "daewoo-lanos",
@@ -570,7 +584,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "W Polsce produkowano go na warszawskim Żeraniu, w dawnej fabryce FSO."
     },
     {
       "id": "nissan-leaf-i",
@@ -585,7 +600,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Jako pierwsze auto elektryczne zdobył tytuł Europejskiego Samochodu Roku."
     },
     {
       "id": "bmw-i3",
@@ -600,7 +616,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jego kabinę zbudowano z tworzywa wzmocnionego włóknem węglowym."
     },
     {
       "id": "tesla-model-3",
@@ -615,7 +632,8 @@
       "cena": 244990,
       "cena_zrodlo": "rankomat.pl, 2026",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Miała się nazywać Model E, ale tę nazwę zablokował Ford."
     },
     {
       "id": "tesla-model-y",
@@ -630,7 +648,8 @@
       "cena": 269990,
       "cena_zrodlo": "otomoto.pl, 2026",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W 2023 roku Model Y był najchętniej kupowanym autem na świecie."
     },
     {
       "id": "tesla-model-s",
@@ -645,7 +664,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Nazwa Plaid to żart z filmu „Kosmiczne jaja”, w którym była prędkością większą od światła."
     },
     {
       "id": "fiat-126",
@@ -660,7 +680,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Wszyscy w Polsce mówili na niego „Maluch”, a w 1997 roku stało się to jego oficjalną nazwą."
     },
     {
       "id": "polski-fiat-125p",
@@ -675,7 +696,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "W 1973 roku pod Wrocławiem pobił rekord świata w jeździe na 50 000 km."
     },
     {
       "id": "fso-polonez",
@@ -690,7 +712,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["moc", "vmax"]
+      "do_sprawdzenia": ["moc", "vmax"],
+      "ciekawostka": "Nazwę wybrano w konkursie ogłoszonym przez gazetę „Życie Warszawy”."
     },
     {
       "id": "fso-syrena-105",
@@ -705,7 +728,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W latach 70. Syrenę 105 produkowano już nie w Warszawie, a w Bielsku-Białej."
     },
     {
       "id": "fso-warszawa-m-20",
@@ -720,7 +744,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Była licencyjną wersją radzieckiej Pobiedy."
     },
     {
       "id": "trabant-601",
@@ -735,7 +760,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["moc", "vmax"]
+      "do_sprawdzenia": ["moc", "vmax"],
+      "ciekawostka": "Panele nadwozia zrobiono z duroplastu, czyli żywicy wzmacnianej odpadami bawełny."
     },
     {
       "id": "wartburg-353-w",
@@ -750,7 +776,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["rok"]
+      "do_sprawdzenia": ["rok"],
+      "ciekawostka": "Nazwę dostał po zamku Wartburg w Eisenach, mieście, w którym go produkowano."
     },
     {
       "id": "lada-2101",
@@ -765,7 +792,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["moc"]
+      "do_sprawdzenia": ["moc"],
+      "ciekawostka": "Powstała na bazie Fiata 124."
     },
     {
       "id": "skoda-120-l",
@@ -780,7 +808,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Silnik ma z tyłu, a bagażnik z przodu."
     },
     {
       "id": "volkswagen-garbus",
@@ -795,7 +824,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["rok"]
+      "do_sprawdzenia": ["rok"],
+      "ciekawostka": "Łącznie powstało ponad 21 milionów Garbusów, ostatni w 2003 roku w Meksyku."
     },
     {
       "id": "volkswagen-golf-i-gti",
@@ -810,7 +840,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie", "vmax"]
+      "do_sprawdzenia": ["przyspieszenie", "vmax"],
+      "ciekawostka": "Gałka zmiany biegów miała kształt piłki golfowej."
     },
     {
       "id": "citroen-2cv",
@@ -825,7 +856,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Miał przejechać przez zaorane pole z koszem jajek tak, żeby żadne się nie stłukło."
     },
     {
       "id": "citroen-ds",
@@ -840,7 +872,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W 1962 roku prezydent de Gaulle uciekł takim autem z zamachu, mimo przestrzelonych opon."
     },
     {
       "id": "mini-mini",
@@ -855,7 +888,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Żeby zaoszczędzić miejsce, silnik ustawiono w poprzek, a skrzynię biegów umieszczono pod nim."
     },
     {
       "id": "ford-model-t",
@@ -870,7 +904,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Powstało ponad 15 milionów sztuk tego modelu."
     },
     {
       "id": "mercedes-benz-300-sl",
@@ -885,7 +920,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Drzwi otwierają się do góry, bo przez wysoką ramę zwykłe by się nie zmieściły."
     },
     {
       "id": "mercedes-benz-190-e-evolution-ii",
@@ -900,7 +936,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Zbudowano tylko około 500 sztuk, żeby Mercedes mógł wystawić go w wyścigach DTM."
     },
     {
       "id": "porsche-911-carrera-rs",
@@ -915,7 +952,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jego tylny spoiler nazywany jest „kaczym kuprem”."
     },
     {
       "id": "lamborghini-miura",
@@ -930,7 +968,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Nazwę dostało po słynnej hiszpańskiej hodowli byków do walki."
     },
     {
       "id": "lamborghini-countach",
@@ -945,7 +984,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Nazwa to okrzyk zachwytu w dialekcie z Piemontu."
     },
     {
       "id": "bmw-m1",
@@ -960,7 +1000,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Miało je budować Lamborghini, ale przez kłopoty włoskiej firmy plan upadł."
     },
     {
       "id": "audi-quattro",
@@ -975,7 +1016,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W 1981 roku Michèle Mouton wygrała nim Rajd San Remo jako pierwsza kobieta w historii mistrzostw świata."
     },
     {
       "id": "lancia-delta-hf-integrale",
@@ -990,7 +1032,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Rajdowe Delty dały Lancii sześć tytułów mistrza świata z rzędu."
     },
     {
       "id": "peugeot-205-gti",
@@ -1005,7 +1048,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Rajdowy krewny, 205 T16, zdobył dla Peugeota mistrzostwo świata w 1985 i 1986 roku."
     },
     {
       "id": "ford-sierra-rs-cosworth",
@@ -1035,7 +1079,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Powstało po to, żeby BMW mogło wystawić je w wyścigach aut turystycznych."
     },
     {
       "id": "opel-calibra-turbo",
@@ -1050,7 +1095,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Wyścigowa Calibra z silnikiem V6 wygrała w 1996 roku serię ITC, następczynię DTM."
     },
     {
       "id": "toyota-gr-yaris",
@@ -1065,7 +1111,8 @@
       "cena": 199900,
       "cena_zrodlo": "auto-swiat.pl, rok modelowy 2026",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jej silnik ma tylko trzy cylindry."
     },
     {
       "id": "toyota-gr-supra",
@@ -1080,7 +1127,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Powstała razem z BMW Z4, a silnik ma od BMW."
     },
     {
       "id": "toyota-gt86",
@@ -1095,7 +1143,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Ma bliźniaka: to Subaru BRZ."
     },
     {
       "id": "volkswagen-golf-viii-gti",
@@ -1170,7 +1219,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jako pierwsze seryjne auto na świecie mógł mieć dwusprzęgłową skrzynię DSG."
     },
     {
       "id": "bmw-m2",
@@ -1200,7 +1250,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jego lżejsza odmiana CSL miała dach z włókna węglowego."
     },
     {
       "id": "bmw-m3-e92",
@@ -1230,7 +1281,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Było to pierwsze M5 z silnikiem V8."
     },
     {
       "id": "bmw-m5-e60",
@@ -1245,7 +1297,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To jedyna generacja M5 z silnikiem V10."
     },
     {
       "id": "bmw-m5-g90",
@@ -1260,7 +1313,8 @@
       "cena": 680000,
       "cena_zrodlo": "auto-swiat.pl, cena na start sprzedaży",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To pierwsze M5, które można ładować z gniazdka."
     },
     {
       "id": "bmw-i8",
@@ -1275,7 +1329,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Mimo wyglądu supersamochodu jego silnik spalinowy ma tylko trzy cylindry."
     },
     {
       "id": "bmw-z8",
@@ -1290,7 +1345,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jeździł nim James Bond w filmie „Świat to za mało”."
     },
     {
       "id": "mercedes-amg-a-45-s",
@@ -1305,7 +1361,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W chwili premiery miał najmocniejszy seryjny silnik czterocylindrowy na świecie."
     },
     {
       "id": "mercedes-amg-g-63",
@@ -1320,7 +1377,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Klasa G od początku, czyli od 1979 roku, powstaje w Grazu w Austrii."
     },
     {
       "id": "mercedes-benz-sls-amg",
@@ -1335,7 +1393,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To pierwsze auto, które AMG opracowało samodzielnie od zera."
     },
     {
       "id": "mercedes-benz-slr-mclaren",
@@ -1350,7 +1409,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Budowano go w Anglii, w siedzibie McLarena w Woking."
     },
     {
       "id": "mercedes-amg-gt-black-series",
@@ -1365,7 +1425,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W listopadzie 2020 roku pobił rekord Nürburgringu dla aut seryjnych."
     },
     {
       "id": "mercedes-amg-one",
@@ -1380,7 +1441,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jego silnik pochodzi z bolidu Formuły 1."
     },
     {
       "id": "audi-rs-2-avant",
@@ -1395,7 +1457,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Powstało we współpracy z Porsche i było składane w fabryce tej firmy."
     },
     {
       "id": "audi-rs-5",
@@ -1440,7 +1503,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jeździł nim Tony Stark w filmie „Iron Man”."
     },
     {
       "id": "honda-civic-type-r-ep3",
@@ -1455,7 +1519,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Produkowano go w Anglii, w fabryce Hondy w Swindon."
     },
     {
       "id": "honda-civic-type-r-fk8",
@@ -1470,7 +1535,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "W 2017 roku pobił rekord Nürburgringu dla aut z napędem na przód."
     },
     {
       "id": "honda-s2000",
@@ -1485,7 +1551,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Powstała na 50. urodziny Hondy."
     },
     {
       "id": "honda-nsx",
@@ -1500,7 +1567,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "W dopracowaniu jej prowadzenia pomagał Ayrton Senna."
     },
     {
       "id": "mazda-mx-5",
@@ -1515,7 +1583,8 @@
       "cena": 145300,
       "cena_zrodlo": "autoblog.spidersweb.pl, rok modelowy 2027",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Według Księgi Guinnessa to najlepiej sprzedający się dwumiejscowy roadster w historii."
     },
     {
       "id": "mazda-rx-8",
@@ -1530,7 +1599,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jej silnik nie ma tłoków: zamiast nich obracają się w nim trójkątne wirniki."
     },
     {
       "id": "nissan-gt-r",
@@ -1545,7 +1615,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Każdy jego silnik składał ręcznie jeden mistrz, po japońsku zwany „takumi”."
     },
     {
       "id": "nissan-skyline-gt-r-r34",
@@ -1560,7 +1631,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jeździł nim Brian O’Conner w filmie „Za szybcy, za wściekli”."
     },
     {
       "id": "mitsubishi-lancer-evolution-vi",
@@ -1575,7 +1647,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Tommi Mäkinen zdobył w Lancerach cztery tytuły rajdowego mistrza świata z rzędu."
     },
     {
       "id": "ford-focus-rs",
@@ -1590,7 +1663,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Miał fabryczny tryb do driftu."
     },
     {
       "id": "ford-fiesta-st",
@@ -1605,7 +1679,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Przy spokojnej jeździe potrafi wyłączyć jeden ze swoich trzech cylindrów."
     },
     {
       "id": "ford-mustang-gt",
@@ -1620,7 +1695,8 @@
       "cena": 303500,
       "cena_zrodlo": "auto-swiat.pl, start sprzedaży",
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Pierwszego Mustanga pokazano w 1964 roku na wystawie światowej w Nowym Jorku."
     },
     {
       "id": "hyundai-i30-n",
@@ -1635,7 +1711,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Litera N pochodzi od koreańskiego Namyang i toru Nürburgring, gdzie rozwijano to auto."
     },
     {
       "id": "hyundai-ioniq-5-n",
@@ -1650,7 +1727,8 @@
       "cena": 369900,
       "cena_zrodlo": "motonews.pl",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Choć jest elektryczny, potrafi udawać zmianę biegów i dźwięk silnika spalinowego."
     },
     {
       "id": "kia-stinger-gt",
@@ -1680,7 +1758,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Formentor to nazwa przylądka na Majorce."
     },
     {
       "id": "renault-megane-r-s-trophy-r",
@@ -1695,7 +1774,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W 2019 roku pobiło rekord Nürburgringu dla aut z napędem na przód."
     },
     {
       "id": "alpine-a390",
@@ -1725,7 +1805,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Quadrifoglio to czterolistna koniczyna, którą Alfa Romeo maluje na sportowych autach od 1923 roku."
     },
     {
       "id": "alfa-romeo-4c",
@@ -1740,7 +1821,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Szkielet jej kabiny zrobiono z włókna węglowego."
     },
     {
       "id": "porsche-boxster",
@@ -1755,7 +1837,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa to połączenie słów „boxer” i „roadster”."
     },
     {
       "id": "porsche-macan",
@@ -1770,7 +1853,8 @@
       "cena": 376000,
       "cena_zrodlo": "cennik porsche.com/poland za money.pl/otomoto.pl, 2026",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa pochodzi od indonezyjskiego słowa oznaczającego tygrysa."
     },
     {
       "id": "porsche-taycan-turbo-s",
@@ -1785,7 +1869,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa oznacza mniej więcej „żwawego młodego konia”."
     },
     {
       "id": "porsche-911-carrera",
@@ -1800,7 +1885,8 @@
       "cena": 688000,
       "cena_zrodlo": "konfigurator/cennik porsche.com/poland, rok modelowy 2027",
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Pierwsza 911 miała się nazywać 901, ale sprzeciwił się Peugeot."
     },
     {
       "id": "porsche-911-gt3",
@@ -1845,7 +1931,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "W 1986 roku wygrało Rajd Paryż–Dakar."
     },
     {
       "id": "porsche-carrera-gt",
@@ -1860,7 +1947,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Ma drewnianą gałkę zmiany biegów, która nawiązuje do wyścigowego Porsche 917."
     },
     {
       "id": "porsche-918-spyder",
@@ -1875,7 +1963,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W 2013 roku jako pierwsze seryjne auto przejechało Nürburgring w mniej niż 7 minut."
     },
     {
       "id": "bentley-continental-gt",
@@ -1890,7 +1979,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Był pierwszym Bentleyem opracowanym od zera pod skrzydłami Volkswagena."
     },
     {
       "id": "rolls-royce-phantom-vii",
@@ -1905,7 +1995,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "W tylnych drzwiach ma schowane parasole."
     },
     {
       "id": "lexus-lfa",
@@ -1920,7 +2011,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Przy jego silniku i dźwięku pomagała Yamaha, znana też z instrumentów muzycznych."
     },
     {
       "id": "ferrari-testarossa",
@@ -1935,7 +2027,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa znaczy „czerwona głowa” i pochodzi od czerwonych pokryw silnika."
     },
     {
       "id": "ferrari-f40",
@@ -1950,7 +2043,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To ostatnie Ferrari zatwierdzone osobiście przez Enzo Ferrariego."
     },
     {
       "id": "ferrari-f355",
@@ -1965,7 +2059,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa to zagadka: 3,5 litra pojemności i 5 zaworów na cylinder."
     },
     {
       "id": "ferrari-f50",
@@ -1980,7 +2075,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Zbudowano dokładnie 349 sztuk."
     },
     {
       "id": "ferrari-enzo",
@@ -1995,7 +2091,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Nazwano je imieniem założyciela firmy, Enzo Ferrariego."
     },
     {
       "id": "ferrari-458-italia",
@@ -2010,7 +2107,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Liczba w nazwie to 4,5 litra pojemności i 8 cylindrów."
     },
     {
       "id": "ferrari-laferrari",
@@ -2025,7 +2123,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To pierwsza drogowa hybryda w ofercie Ferrari."
     },
     {
       "id": "ferrari-488-gtb",
@@ -2040,7 +2139,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Liczba 488 to pojemność jednego cylindra w centymetrach sześciennych."
     },
     {
       "id": "ferrari-sf90-stradale",
@@ -2055,7 +2155,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa uczciła 90-lecie wyścigowego zespołu Scuderia Ferrari."
     },
     {
       "id": "ferrari-purosangue",
@@ -2070,7 +2171,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "To pierwsze seryjne Ferrari z czworgiem drzwi."
     },
     {
       "id": "lamborghini-diablo",
@@ -2085,7 +2187,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwę dostało po byku, który zasłynął walką w XIX wieku."
     },
     {
       "id": "lamborghini-murcielago",
@@ -2100,7 +2203,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa to po hiszpańsku „nietoperz”, a nosił ją słynny byk."
     },
     {
       "id": "lamborghini-gallardo",
@@ -2115,7 +2219,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwę dostało po hiszpańskiej rasie byków do walki."
     },
     {
       "id": "lamborghini-aventador",
@@ -2145,7 +2250,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Takim autem włoska policja woziła narządy do przeszczepów."
     },
     {
       "id": "lamborghini-urus",
@@ -2160,7 +2266,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Nazwa pochodzi od tura, wymarłego przodka krów."
     },
     {
       "id": "lamborghini-revuelto",
@@ -2190,7 +2297,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Jego silnik kręci się aż do 10 000 obrotów na minutę."
     },
     {
       "id": "mclaren-f1",
@@ -2205,7 +2313,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Kierowca siedzi na środku, a pasażerowie po obu jego stronach."
     },
     {
       "id": "mclaren-p1",
@@ -2220,7 +2329,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Zbudowano tylko 375 sztuk dla klientów."
     },
     {
       "id": "bugatti-eb110-gt",
@@ -2235,7 +2345,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Nazwa uczciła 110. urodziny Ettore Bugattiego."
     },
     {
       "id": "bugatti-veyron",
@@ -2250,7 +2361,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": []
+      "do_sprawdzenia": [],
+      "ciekawostka": "Żeby się nie przegrzał, ma aż dziesięć chłodnic."
     },
     {
       "id": "bugatti-chiron",
@@ -2265,7 +2377,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Nazwano go na cześć kierowcy wyścigowego Louisa Chirona."
     },
     {
       "id": "bugatti-tourbillon",
@@ -2280,7 +2393,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": ["vmax"],
+      "ciekawostka": "Nazwa pochodzi od mechanizmu w luksusowych zegarkach, a jego zegary zrobili szwajcarscy zegarmistrzowie."
     },
     {
       "id": "rimac-nevera",
@@ -2295,7 +2409,8 @@
       "cena": null,
       "cena_zrodlo": null,
       "obrazek": null,
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"],
+      "ciekawostka": "Nevera to nazwa nagłej burzy nad Adriatykiem."
     }
   ]
 }

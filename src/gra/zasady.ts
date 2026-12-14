@@ -20,6 +20,7 @@ export type Gra = Runda & {
   // dobrze/zle → widać wynik, koniec → ekran końca gry
   faza: 'pytanie' | 'odliczanie' | 'dobrze' | 'zle' | 'koniec'
   wybor: Odpowiedz | null // co gracz kliknął w tej rundzie
+  widziane: Auto[] // wszystkie auta, które pojawiły się w tej grze
   komplet: boolean // gracz przeszedł wszystkie auta
   seria: number // dobre odpowiedzi z rzędu
   jokery: Jokery | null // null = gra bez jokerów (wyzwanie dnia)
@@ -107,7 +108,7 @@ export function nowaGra(auta: Auto[], kategorie: Kategoria[], naCzas = false): G
   if (!runda) throw new Error('Za mało aut z danymi w tym trybie')
   // Na czas nie ma jokerów ani rosnącej trudności: trudnością jest zegar.
   const jokery = naCzas ? null : { podpowiedz: true, pomin: true, szansa: true }
-  return { ...LICZNIKI, ...START, ...runda, kategorie, jokery, naCzas }
+  return { ...LICZNIKI, ...START, ...runda, kategorie, jokery, naCzas, widziane: [lewe, runda.prawe] }
 }
 
 /** Układa z góry ciąg rund: prawe auto z jednej jest lewym w następnej. */
@@ -124,9 +125,15 @@ export function ulozRundy(auta: Auto[], kategorie: Kategoria[], ile: number, los
   return rundy
 }
 
+/** Auta, które gracz zobaczył do tej pory przy ustalonych rundach. */
+export const widzianeZRund = (rundy: Runda[], punkty: number) => [
+  rundy[0].lewe,
+  ...rundy.slice(0, punkty + 1).map((r) => r.prawe),
+]
+
 /** Gra na ustalonych rundach. Można ją wznowić od zdobytych już punktów. */
 export function graZRund(rundy: Runda[], punkty: number): Gra {
-  return { ...LICZNIKI, ...START, ...rundy[punkty], kategorie: [], talia: [], rundy, punkty, seria: punkty }
+  return { ...LICZNIKI, ...START, ...rundy[punkty], kategorie: [], talia: [], rundy, punkty, seria: punkty, widziane: widzianeZRund(rundy, punkty) }
 }
 
 /** Przy remisie każda odpowiedź jest dobra. */
@@ -164,7 +171,7 @@ export function pomin(gra: Gra): Gra {
   if (gra.faza !== 'pytanie' || !gra.jokery?.pomin) return gra
   const runda = nastepnaRunda(gra.lewe, gra.talia, [gra.kategoria], { punkty: gra.punkty })
   if (!runda) return gra // nie ma już na co wymienić
-  return { ...gra, ...runda, podpowiedz: null, jokery: { ...gra.jokery, pomin: false } }
+  return { ...gra, ...runda, widziane: [...gra.widziane, runda.prawe], podpowiedz: null, jokery: { ...gra.jokery, pomin: false } }
 }
 
 /** Czas minął. Odpowiedź kliknięta przed końcem jeszcze się liczy. */
@@ -183,5 +190,5 @@ export function dalej(gra: Gra): Gra {
         punkty: gra.naCzas ? undefined : gra.punkty,
       })
   if (!runda) return { ...gra, faza: 'koniec', komplet: true }
-  return { ...gra, ...START, ...runda }
+  return { ...gra, ...START, ...runda, widziane: [...gra.widziane, runda.prawe] }
 }

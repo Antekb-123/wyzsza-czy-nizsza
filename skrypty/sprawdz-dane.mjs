@@ -25,6 +25,9 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
     if (a.cena !== null && !a.cena_zrodlo) blad(`${nazwa}: cena bez źródła`)
     for (const pole of a.do_sprawdzenia) if (!(pole in POLA)) blad(`${nazwa}: nieznane pole „${pole}” w do_sprawdzenia`)
 
+    if (a.ciekawostka !== undefined && !/^\S.{10,118}\.$/.test(a.ciekawostka))
+      blad(`${nazwa}: ciekawostka ma być jednym krótkim zdaniem z kropką`)
+
     for (const [pole, [min, max]] of Object.entries(POLA)) {
       const w = a[pole]
       if (w === null) continue
@@ -38,6 +41,7 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
 
   for (const pole of Object.keys(POLA))
     console.log(`  ${pole}: ${auta.filter((a) => a[pole] !== null && !a.do_sprawdzenia.includes(pole)).length} aut w grze`)
+  console.log(`  ciekawostka: ${auta.filter((a) => a.ciekawostka).length} aut`)
   console.log(`\nDo sprawdzenia (${doSprawdzenia.length}), gra na razie pomija te wartości:`)
   doSprawdzenia.forEach((d) => console.log('  - ' + d))
 }
