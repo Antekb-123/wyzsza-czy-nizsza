@@ -1,38 +1,50 @@
 import { useCallback, useState } from 'react'
 import { PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
+import { EkranDnia } from './ekrany/EkranDnia'
 import { EkranGry } from './ekrany/EkranGry'
+import { EkranKategorii } from './ekrany/EkranKategorii'
 import { EkranKonca, type Wynik } from './ekrany/EkranKonca'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { JakGrac } from './ekrany/JakGrac'
-import type { Tryb } from './gra/kategorie'
+import { czySymulacja, dzisiaj } from './gra/czas'
+import { czytajProbe, ILE_PAR, paryDnia, zapiszOdpowiedz } from './gra/dzien'
+import { KATEGORIE, type Tryb } from './gra/kategorie'
 import { czytaj, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { dostepneTryby } from './gra/tryby'
-import type { Gra } from './gra/zasady'
+import { graZRund, nowaGra, type Gra, type Runda } from './gra/zasady'
 
 type Ekran =
   | { typ: 'instrukcja' }
   | { typ: 'start' }
+  | { typ: 'kategorie' }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
+  | { typ: 'graDnia'; data: string; pary: Runda[]; punkty: number }
+  | { typ: 'wynikDnia'; data: string; pary: Runda[]; punkty: number; swiezo: boolean }
 
-const paczka = PACZKI[0]
-const tryby = dostepneTryby(paczka.auta)
+const { auta } = PACZKI[0]
+const tryby = dostepneTryby(auta)
 
 export default function App() {
   const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
-  const menu = () => {
+  const idz = (nowy: Ekran) => {
     dzwiek.klik()
-    setEkran({ typ: 'start' })
+    setEkran(nowy)
   }
-  const graj = (tryb: Tryb) => {
-    dzwiek.klik()
-    setEkran({ typ: 'gra', tryb })
-  }
+  const menu = () => idz({ typ: 'start' })
   const poInstrukcji = () => {
     zapisz('zna-zasady', '1')
     menu()
+  }
+
+  const otworzDzien = () => {
+    const data = dzisiaj()
+    const pary = paryDnia(data, auta, KATEGORIE)
+    const proba = czytajProbe(data)
+    const punkty = proba?.punkty ?? 0
+    idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false } : { typ: 'graDnia', data, pary, punkty })
   }
 
   const zakoncz = useCallback((tryb: Tryb, { punkty, komplet, lewe, prawe, kategoria }: Gra) => {
@@ -43,17 +55,70 @@ export default function App() {
       dzwiek.rekord()
     }
     const rekord = Math.max(punkty, poprzedni)
-    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, lewe, prawe, kategoria } })
+    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, para: { lewe, prawe, kategoria } } })
   }, [])
 
-  switch (ekran.typ) {
-    case 'instrukcja':
-      return <JakGrac onDalej={poInstrukcji} />
-    case 'start':
-      return <EkranStartu tryby={tryby} onWybor={graj} />
-    case 'gra':
-      return <EkranGry auta={paczka.auta} tryb={ekran.tryb} rekord={czytajRekord(ekran.tryb.id)} onKoniec={zakoncz} onMenu={menu} />
-    case 'koniec':
-      return <EkranKonca wynik={ekran.wynik} onJeszczeRaz={() => graj(ekran.wynik.tryb)} onMenu={menu} />
+  const tresc = () => {
+    switch (ekran.typ) {
+      case 'instrukcja':
+        return <JakGrac onDalej={poInstrukcji} />
+      case 'start':
+        return <EkranStartu onDzien={otworzDzien} onBezKonca={() => idz({ typ: 'kategorie' })} />
+      case 'kategorie':
+        return <EkranKategorii tryby={tryby} onWybor={(tryb) => idz({ typ: 'gra', tryb })} onMenu={menu} />
+      case 'gra': {
+        const { tryb } = ekran
+        const rekord = czytajRekord(tryb.id)
+        return (
+          <EkranGry
+            nowa={() => nowaGra(auta, tryb.kategorie)}
+            podpis={(punkty) => `rekord ${Math.max(rekord, punkty)}`}
+            onKoniec={(gra) => zakoncz(tryb, gra)}
+            onMenu={menu}
+          />
+        )
+      }
+      case 'koniec': {
+        const { wynik } = ekran
+        return (
+          <EkranKonca
+            wynik={wynik}
+            onJeszczeRaz={() => idz({ typ: 'gra', tryb: wynik.tryb })}
+            onKategorie={() => idz({ typ: 'kategorie' })}
+            onMenu={menu}
+          />
+        )
+      }
+      case 'graDnia': {
+        // Data jest zapamiętana na starcie, więc północ w trakcie gry niczego nie psuje.
+        const { data, pary, punkty } = ekran
+        return (
+          <EkranGry
+            nowa={() => graZRund(pary, punkty)}
+            podpis={() => 'wyzwanie dnia'}
+            zIlu={ILE_PAR}
+            onOdpowiedz={(przed, dobrze) => zapiszOdpowiedz(data, przed, dobrze)}
+            onKoniec={(gra) => {
+              if (gra.komplet) dzwiek.rekord()
+              setEkran({ typ: 'wynikDnia', data, pary, punkty: gra.punkty, swiezo: true })
+            }}
+            onMenu={menu}
+          />
+        )
+      }
+      case 'wynikDnia':
+        return <EkranDnia {...ekran} onNowe={otworzDzien} onMenu={menu} />
+    }
   }
+
+  return (
+    <>
+      {tresc()}
+      {czySymulacja && (
+        <p className="pointer-events-none fixed top-0 left-1/2 z-30 -translate-x-1/2 rounded-b-lg bg-akcent px-2 text-sm font-bold text-tlo">
+          TEST: {dzisiaj()}
+        </p>
+      )}
+    </>
+  )
 }

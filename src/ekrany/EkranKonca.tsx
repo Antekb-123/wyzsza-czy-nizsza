@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
-import type { Kategoria, Tryb } from '../gra/kategorie'
-import type { Auto } from '../gra/typy'
-import { kopiuj, tekstWyniku } from '../gra/udostepnij'
-import { wartosc } from '../gra/zasady'
+import type { Tryb } from '../gra/kategorie'
+import { tekstWyniku } from '../gra/udostepnij'
+import type { Runda } from '../gra/zasady'
+import { OstatniaPara } from './OstatniaPara'
+import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
 
 export type Wynik = {
   tryb: Tryb
@@ -12,25 +12,13 @@ export type Wynik = {
   rekord: number
   nowyRekord: boolean
   komplet: boolean
-  // Ostatnia para, żeby gracz zobaczył, na czym poległ.
-  lewe: Auto
-  prawe: Auto
-  kategoria: Kategoria
+  para: Runda // ostatnia para, żeby gracz zobaczył, na czym poległ
 }
 
-type Props = { wynik: Wynik; onJeszczeRaz: () => void; onMenu: () => void }
+type Props = { wynik: Wynik; onJeszczeRaz: () => void; onKategorie: () => void; onMenu: () => void }
 
-export function EkranKonca({ wynik, onJeszczeRaz, onMenu }: Props) {
-  const { tryb, punkty, rekord, nowyRekord, komplet, lewe, prawe, kategoria } = wynik
-  const [stan, setStan] = useState<'gotowe' | 'skopiowano' | 'recznie'>('gotowe')
-  const tekst = tekstWyniku(punkty, tryb.nazwa, window.location.origin + window.location.pathname)
-
-  const udostepnij = async () => {
-    if (!(await kopiuj(tekst))) return setStan('recznie')
-    setStan('skopiowano')
-    setTimeout(() => setStan('gotowe'), 2500)
-  }
-
+export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) {
+  const { tryb, punkty, rekord, nowyRekord, komplet, para } = wynik
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {nowyRekord && <Konfetti />}
@@ -45,44 +33,22 @@ export function EkranKonca({ wynik, onJeszczeRaz, onMenu }: Props) {
           {nowyRekord ? 'pkt. To Twój nowy rekord!' : `pkt. Twój rekord: ${rekord}`}
         </p>
 
-        {!komplet && (
-          <dl className="mt-6 rounded-2xl bg-powierzchnia px-5 py-3 text-xl">
-            {[lewe, prawe].map((auto) => (
-              <div key={auto.id} className="flex items-baseline justify-between gap-4 py-1">
-                <dt>
-                  {auto.marka} {auto.model}
-                </dt>
-                <dd className="shrink-0 text-2xl font-extrabold tabular-nums">
-                  {kategoria.formatuj(wartosc(auto, kategoria.id)!)} {kategoria.jednostka}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        {!komplet && <OstatniaPara {...para} />}
       </div>
 
       <div className="flex flex-col gap-3">
-        {stan === 'recznie' && (
-          <label className="text-lg">
-            Nie udało się skopiować. Zaznacz i skopiuj tekst:
-            <textarea
-              readOnly
-              rows={3}
-              value={tekst}
-              onFocus={(e) => e.target.select()}
-              className="mt-1 w-full rounded-2xl bg-powierzchnia p-3"
-            />
-          </label>
-        )}
         <button type="button" onClick={onJeszczeRaz} className="przycisk min-h-20 text-3xl font-extrabold">
           Zagraj jeszcze raz
         </button>
-        <button type="button" onClick={udostepnij} className="przycisk przycisk-ciemny min-h-16 text-2xl font-extrabold">
-          <span aria-live="polite">{stan === 'skopiowano' ? 'Skopiowano! Wklej znajomym' : 'Udostępnij wynik'}</span>
-        </button>
-        <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
-          Zmień kategorię
-        </button>
+        <PrzyciskUdostepniania tekst={tekstWyniku(punkty, tryb.nazwa)} className="przycisk-ciemny" />
+        <div className="grid grid-cols-2 gap-3">
+          <button type="button" onClick={onKategorie} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
+            Zmień kategorię
+          </button>
+          <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
+            Menu
+          </button>
+        </div>
       </div>
     </main>
   )

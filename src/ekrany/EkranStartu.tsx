@@ -1,12 +1,20 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
-import type { Tryb } from '../gra/kategorie'
-import { czytajRekord } from '../gra/rekord'
+import { dzienPolski } from '../gra/czas'
+import { czytajProbe, czytajSerie, ILE_PAR } from '../gra/dzien'
+import { ileDni } from '../gra/udostepnij'
+import { Odliczanie } from './Odliczanie'
+import { useZegar } from './useZegar'
 
-type Props = { tryby: Tryb[]; onWybor: (tryb: Tryb) => void }
+type Props = { onDzien: () => void; onBezKonca: () => void }
 
-export function EkranStartu({ tryby, onWybor }: Props) {
+export function EkranStartu({ onDzien, onBezKonca }: Props) {
+  const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
+  const dzis = dzienPolski(chwila)
+  const proba = czytajProbe(dzis)
+  const seria = czytajSerie(dzis)
+
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
         <PrzyciskDzwieku />
       </div>
@@ -15,27 +23,36 @@ export function EkranStartu({ tryby, onWybor }: Props) {
           Wyższa <br />
           czy niższa
         </h1>
-        <p className="mt-4 text-2xl leading-snug niski:text-xl">
-          Dwa auta, jedno pytanie. Pierwsza pomyłka kończy grę. Wybierz kategorię:
-        </p>
+        <p className="mt-4 text-2xl leading-snug niski:text-xl">Dwa auta, jedno pytanie. Pierwsza pomyłka kończy grę.</p>
+        {seria > 0 && <p className="mt-4 text-2xl font-extrabold text-akcent">🔥 Seria: {ileDni(seria)}</p>}
       </div>
-      <div className="flex flex-col gap-2.5">
-        {tryby.map((tryb) => (
-          <button
-            key={tryb.id}
-            type="button"
-            onClick={() => onWybor(tryb)}
-            className={`przycisk min-h-16 justify-between gap-4 px-5 text-left ${tryb.id === 'mix' ? '' : 'przycisk-ciemny'}`}
-          >
-            <span>
-              <span className="block text-2xl leading-tight font-extrabold">{tryb.nazwa}</span>
-              <span className="block text-lg leading-tight font-semibold opacity-80">{tryb.opis}</span>
+
+      <div className="flex flex-col gap-4">
+        <button
+          type="button"
+          onClick={onDzien}
+          className={`przycisk min-h-36 flex-col gap-1 px-5 niski:min-h-28 ${proba?.koniec ? 'przycisk-ciemny' : ''}`}
+        >
+          <span className="text-4xl leading-none font-extrabold">Wyzwanie dnia</span>
+          {proba?.koniec ? (
+            <>
+              <span className="text-xl font-bold text-dobrze">
+                ✓ Zagrane dziś: {proba.punkty}/{ILE_PAR}
+              </span>
+              <span className="text-lg font-semibold text-przygaszony">
+                następne za <Odliczanie chwila={chwila} />
+              </span>
+            </>
+          ) : (
+            <span className="text-xl font-semibold">
+              {proba ? `Dokończ od pary ${proba.punkty + 1} z ${ILE_PAR}` : `${ILE_PAR} par, jedna próba dziennie`}
             </span>
-            <span className="shrink-0 text-right text-lg leading-tight font-semibold">
-              rekord <span className="block text-2xl font-extrabold tabular-nums">{czytajRekord(tryb.id)}</span>
-            </span>
-          </button>
-        ))}
+          )}
+        </button>
+        <button type="button" onClick={onBezKonca} className={`przycisk min-h-36 flex-col gap-1 px-5 niski:min-h-28 ${proba?.koniec ? '' : 'przycisk-ciemny'}`}>
+          <span className="text-4xl leading-none font-extrabold">Gra bez końca</span>
+          <span className="text-xl font-semibold">Wybierz kategorię i bij rekord</span>
+        </button>
       </div>
     </main>
   )

@@ -1,5 +1,8 @@
 // Zapis w przeglądarce. Gdy jest zablokowany (np. tryb prywatny), gra działa dalej, tylko nic nie pamięta.
-const PRZEDROSTEK = 'wyzsza-czy-nizsza:'
+import { czySymulacja } from './czas'
+
+// Testy z udawaną datą mają osobną pamięć, żeby nie psuć prawdziwej serii i rekordów.
+const PRZEDROSTEK = `wyzsza-czy-nizsza:${czySymulacja ? 'test:' : ''}`
 
 export function czytaj(klucz: string): string | null {
   try {

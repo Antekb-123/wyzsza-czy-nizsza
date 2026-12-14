@@ -1,27 +1,27 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { zPrzejsciem } from '../efekty/ruch'
-import type { Tryb } from '../gra/kategorie'
-import type { Auto, Odpowiedz } from '../gra/typy'
-import { dalej, type Gra, nowaGra, odpowiedz, ujawnij, wartosc } from '../gra/zasady'
+import type { Odpowiedz } from '../gra/typy'
+import { czyTrafi, dalej, type Gra, odpowiedz, ujawnij, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
 import { Licznik } from './Licznik'
 
 const CO_ILE_SERIA = 5
 
 type Props = {
-  auta: Auto[]
-  tryb: Tryb
-  rekord: number
+  nowa: () => Gra
+  podpis: (punkty: number) => string // mały napis pod punktami
+  zIlu?: number // gdy gra ma ustaloną liczbę par
+  onOdpowiedz?: (punktyPrzed: number, dobrze: boolean) => void // od razu po kliknięciu
+  onKoniec: (gra: Gra) => void
   onMenu: () => void
-  onKoniec: (tryb: Tryb, gra: Gra) => void
 }
 
-export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
-  const [gra, setGra] = useState(() => nowaGra(auta, tryb.kategorie))
+export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: Props) {
+  const [gra, setGra] = useState(nowa)
   const { lewe, prawe, kategoria, punkty, faza } = gra
-  const wynik = faza === 'dobrze' ? 'dobrze' : faza === 'zle' || faza === 'koniec' ? 'zle' : undefined
+  const wynik = faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || faza === 'koniec' ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
   // Pomyłka kończy grę, więc seria dobrych odpowiedzi to po prostu liczba punktów.
@@ -42,13 +42,16 @@ export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
     return () => clearTimeout(zegar)
   }, [faza, seria])
 
+  const zakoncz = useEffectEvent(() => onKoniec(gra))
   useEffect(() => {
-    if (faza === 'koniec') onKoniec(tryb, gra)
-  }, [faza, tryb, gra, onKoniec])
+    if (faza === 'koniec') zakoncz()
+  }, [faza])
 
   const koniecOdliczania = useCallback(() => setGra(ujawnij), [])
   const wybierz = (wybor: Odpowiedz) => {
+    if (faza !== 'pytanie') return
     dzwiek.klik()
+    onOdpowiedz?.(punkty, czyTrafi(gra, wybor))
     setGra((g) => odpowiedz(g, wybor))
   }
   const pokaz = (liczba: ReactNode) => (
@@ -70,9 +73,9 @@ export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
           <p className="leading-none whitespace-nowrap">
             <strong key={punkty} className="wyskok inline-block text-3xl leading-none font-extrabold tabular-nums">
               {punkty}
-            </strong>{' '}
-            pkt
-            <span className="block text-base leading-tight text-przygaszony tabular-nums">rekord {Math.max(rekord, punkty)}</span>
+            </strong>
+            {zIlu ? `/${zIlu}` : ' pkt'}
+            <span className="block text-base leading-tight text-przygaszony tabular-nums">{podpis(punkty)}</span>
           </p>
           <p className="text-center leading-none font-extrabold text-balance text-akcent">{kategoria.nazwa}</p>
           <div className="-my-1 -mr-2 flex items-center justify-self-end">

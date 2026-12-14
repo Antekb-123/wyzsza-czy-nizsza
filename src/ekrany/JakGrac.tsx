@@ -19,7 +19,7 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
         </p>
       </div>
       <button type="button" onClick={onDalej} className="przycisk min-h-20 text-3xl font-extrabold">
-        Wybierz kategorię
+        Zaczynamy
       </button>
     </main>
   )
