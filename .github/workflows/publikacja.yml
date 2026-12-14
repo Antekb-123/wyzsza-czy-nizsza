@@ -1,0 +1,36 @@
+# Po każdym wysłaniu kodu na GitHuba buduje grę i publikuje ją na GitHub Pages.
+name: Publikacja
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.wdrozenie.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: strona
+        uses: actions/configure-pages@v5
+      - run: npm run sprawdz-dane && npm run build
+        env:
+          ADRES_GRY: ${{ steps.strona.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: wdrozenie
+        uses: actions/deploy-pages@v4
