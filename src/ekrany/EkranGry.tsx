@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
-import { formatuj, type Kategoria } from '../gra/kategorie'
+import type { Tryb } from '../gra/kategorie'
 import type { Auto, Odpowiedz } from '../gra/typy'
 import { dalej, nowaGra, odpowiedz, wartosc } from '../gra/zasady'
 import { KartaAuta } from './KartaAuta'
 
 type Props = {
   auta: Auto[]
-  kategoria: Kategoria
+  tryb: Tryb
   rekord: number
-  onKoniec: (punkty: number, komplet: boolean) => void
+  onMenu: () => void
+  onKoniec: (tryb: Tryb, punkty: number, komplet: boolean) => void
 }
 
-export function EkranGry({ auta, kategoria, rekord, onKoniec }: Props) {
-  const [gra, setGra] = useState(() => nowaGra(auta, kategoria.id))
-  const { lewe, prawe, punkty, faza } = gra
+export function EkranGry({ auta, tryb, rekord, onKoniec, onMenu }: Props) {
+  const [gra, setGra] = useState(() => nowaGra(auta, tryb.kategorie))
+  const { lewe, prawe, kategoria, punkty, faza, komplet } = gra
   const odkryte = faza !== 'pytanie'
 
   // Po odpowiedzi gracz ma chwilę, żeby zobaczyć wartość, potem gra idzie dalej.
@@ -23,12 +24,11 @@ export function EkranGry({ auta, kategoria, rekord, onKoniec }: Props) {
     return () => clearTimeout(zegar)
   }, [faza])
 
-  const komplet = wszystkieDobrze(punkty, auta, kategoria)
   useEffect(() => {
-    if (faza === 'koniec') onKoniec(punkty, komplet)
-  }, [faza, punkty, komplet, onKoniec])
+    if (faza === 'koniec') onKoniec(tryb, punkty, komplet)
+  }, [faza, tryb, punkty, komplet, onKoniec])
 
-  const wybierz = (wybor: Odpowiedz) => setGra((g) => odpowiedz(g, kategoria.id, wybor))
+  const wybierz = (wybor: Odpowiedz) => setGra((g) => odpowiedz(g, wybor))
   const pokaz = (liczba: string) => (
     <p className="ml-auto text-6xl leading-none font-extrabold tabular-nums niski:text-5xl duzy:text-8xl">
       {liczba} <span className="text-3xl duzy:text-5xl">{kategoria.jednostka}</span>
@@ -37,27 +37,31 @@ export function EkranGry({ auta, kategoria, rekord, onKoniec }: Props) {
 
   return (
     <main className="mx-auto flex h-dvh max-w-6xl flex-col gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <div className="flex items-baseline justify-between px-2 text-xl font-semibold">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 text-xl font-semibold">
         <p>
-          Punkty <strong className="text-3xl font-extrabold tabular-nums">{punkty}</strong>
+          <strong className="text-3xl leading-none font-extrabold tabular-nums">{punkty}</strong> pkt{' '}
+          <span className="text-przygaszony">
+            / rekord <span className="tabular-nums">{Math.max(rekord, punkty)}</span>
+          </span>
         </p>
-        <p className="text-przygaszony">
-          Rekord <span className="tabular-nums">{Math.max(rekord, punkty)}</span>
-        </p>
+        <p className="font-extrabold text-akcent">{kategoria.nazwa}</p>
+        <button type="button" onClick={onMenu} className="-my-1 -mr-2 min-h-11 cursor-pointer justify-self-end rounded-xl px-3 text-przygaszony hover:text-tekst">
+          Menu
+        </button>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
-        <KartaAuta auto={lewe}>{pokaz(formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
-        <KartaAuta auto={prawe} stan={faza === 'dobrze' ? 'dobrze' : odkryte ? 'zle' : undefined}>
+        <KartaAuta auto={lewe} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
+        <KartaAuta auto={prawe} ukryjRok={kategoria.id === 'rok'} stan={faza === 'dobrze' ? 'dobrze' : odkryte ? 'zle' : undefined}>
           <div aria-live="polite" className="flex items-end justify-between gap-3">
             {odkryte && <p className="text-3xl leading-none font-bold">{faza === 'dobrze' ? 'Dobrze!' : 'Pudło!'}</p>}
-            {pokaz(odkryte ? formatuj(wartosc(prawe, kategoria.id)!) : '?')}
+            {pokaz(odkryte ? kategoria.formatuj(wartosc(prawe, kategoria.id)!) : '?')}
           </div>
         </KartaAuta>
       </div>
 
       <p className="px-2 text-center text-lg leading-tight font-semibold text-balance">
-        {prawe.marka} {prawe.model} ma więcej czy mniej {kategoria.jednostka} niż {lewe.marka} {lewe.model}?
+        {kategoria.pytanie(`${prawe.marka} ${prawe.model}`, `${lewe.marka} ${lewe.model}`)}
       </p>
       <div className="grid grid-cols-2 gap-3">
         {(['mniej', 'wiecej'] as const).map((wybor) => (
@@ -77,8 +81,4 @@ export function EkranGry({ auta, kategoria, rekord, onKoniec }: Props) {
       </div>
     </main>
   )
-}
-
-function wszystkieDobrze(punkty: number, auta: Auto[], kategoria: Kategoria): boolean {
-  return punkty === auta.filter((a) => wartosc(a, kategoria.id) !== null).length - 1
 }

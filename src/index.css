@@ -43,6 +43,13 @@ body {
   .przycisk:hover {
     background: #ffdc6b;
   }
+  .przycisk-ciemny {
+    background: #262b35;
+    color: var(--color-tekst);
+  }
+  .przycisk-ciemny:hover {
+    background: #323946;
+  }
   .przycisk:active {
     transform: scale(0.97);
   }

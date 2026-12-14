@@ -3,23 +3,73 @@ import type { PoleLiczbowe } from './typy'
 export type Kategoria = {
   id: PoleLiczbowe
   nazwa: string
+  opis: string // krótko na ekranie startowym
   jednostka: string
+  pytanie: (prawe: string, lewe: string) => string
   // Napisy na przyciskach: duży i mały pod spodem.
   wiecej: { duzy: string; maly: string }
   mniej: { duzy: string; maly: string }
+  formatuj: (wartosc: number) => string
+  // Gra unika par, które różnią się o mniej niż ten ułamek (0.05 = 5%).
+  minRoznica?: number
 }
+
+const calkowita = (n: number) => Math.round(n).toLocaleString('pl-PL')
 
 // Nowa kategoria = nowy wpis tutaj.
 export const KATEGORIE: Kategoria[] = [
   {
     id: 'moc',
     nazwa: 'Moc',
+    opis: 'Które auto ma więcej koni?',
     jednostka: 'KM',
+    pytanie: (prawe, lewe) => `${prawe} ma więcej czy mniej KM niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest mocniejszy' },
     mniej: { duzy: 'Mniej', maly: 'jest słabszy' },
+    formatuj: calkowita,
+  },
+  {
+    id: 'przyspieszenie',
+    nazwa: '0–100 km/h',
+    opis: 'Uwaga: mniej sekund = szybsze auto',
+    jednostka: 's',
+    pytanie: (prawe, lewe) => `${prawe} potrzebuje do setki więcej czy mniej sekund niż ${lewe}?`,
+    wiecej: { duzy: 'Więcej', maly: 'sekund, czyli wolniejszy' },
+    mniej: { duzy: 'Mniej', maly: 'sekund, czyli szybszy' },
+    formatuj: (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  },
+  {
+    id: 'vmax',
+    nazwa: 'Prędkość maksymalna',
+    opis: 'Które auto pojedzie szybciej?',
+    jednostka: 'km/h',
+    pytanie: (prawe, lewe) => `${prawe} ma większą czy mniejszą prędkość maksymalną niż ${lewe}?`,
+    wiecej: { duzy: 'Więcej', maly: 'pojedzie szybciej' },
+    mniej: { duzy: 'Mniej', maly: 'pojedzie wolniej' },
+    formatuj: calkowita,
+  },
+  {
+    id: 'cena',
+    nazwa: 'Cena nowego',
+    opis: 'Orientacyjne ceny z polskich cenników',
+    jednostka: 'zł',
+    pytanie: (prawe, lewe) => `${prawe} kosztuje jako nowy więcej czy mniej niż ${lewe}?`,
+    wiecej: { duzy: 'Więcej', maly: 'jest droższy' },
+    mniej: { duzy: 'Mniej', maly: 'jest tańszy' },
+    formatuj: calkowita,
+    minRoznica: 0.05,
+  },
+  {
+    id: 'rok',
+    nazwa: 'Rok premiery',
+    opis: 'Które auto jest nowsze?',
+    jednostka: '',
+    pytanie: (prawe, lewe) => `${prawe} zadebiutował później czy wcześniej niż ${lewe}?`,
+    wiecej: { duzy: 'Nowszy', maly: 'debiut później' },
+    mniej: { duzy: 'Starszy', maly: 'debiut wcześniej' },
+    formatuj: String, // bez spacji w środku: 2019, nie 2 019
   },
 ]
 
-export function formatuj(wartosc: number): string {
-  return wartosc.toLocaleString('pl-PL')
-}
+// Tryb to lista kategorii, z których gra losuje. Zwykły tryb ma jedną, Mix wszystkie.
+export type Tryb = { id: string; nazwa: string; opis: string; kategorie: Kategoria[] }
