@@ -10,8 +10,9 @@ export type Kategoria = {
   wiecej: { duzy: string; maly: string }
   mniej: { duzy: string; maly: string }
   formatuj: (wartosc: number) => string
-  // Gra unika par, które różnią się o mniej niż ten ułamek (0.05 = 5%).
+  // Gra unika remisów, a tutaj także par różniących się o mniej niż ten ułamek (0.05 = 5%).
   minRoznica?: number
+  licznikOd?: number // od ilu startuje animacja odliczania (domyślnie od zera)
 }
 
 const calkowita = (n: number) => Math.round(n).toLocaleString('pl-PL')
@@ -51,7 +52,7 @@ export const KATEGORIE: Kategoria[] = [
   {
     id: 'cena',
     nazwa: 'Cena nowego',
-    opis: 'Orientacyjne ceny z polskich cenników',
+    opis: 'Ceny w Polsce, orientacyjnie',
     jednostka: 'zł',
     pytanie: (prawe, lewe) => `${prawe} kosztuje jako nowy więcej czy mniej niż ${lewe}?`,
     wiecej: { duzy: 'Więcej', maly: 'jest droższy' },
@@ -68,6 +69,7 @@ export const KATEGORIE: Kategoria[] = [
     wiecej: { duzy: 'Nowszy', maly: 'debiut później' },
     mniej: { duzy: 'Starszy', maly: 'debiut wcześniej' },
     formatuj: String, // bez spacji w środku: 2019, nie 2 019
+    licznikOd: 1900,
   },
 ]
 

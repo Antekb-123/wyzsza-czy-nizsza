@@ -9,8 +9,10 @@ export type Gra = {
   prawe: Auto
   talia: Auto[] // auta, które jeszcze czekają na swoją kolej
   punkty: number
-  // pytanie → gracz wybiera, dobrze/zle → widać wynik, koniec → ekran końca gry
-  faza: 'pytanie' | 'dobrze' | 'zle' | 'koniec'
+  // pytanie → gracz wybiera, odliczanie → licznik się kręci,
+  // dobrze/zle → widać wynik, koniec → ekran końca gry
+  faza: 'pytanie' | 'odliczanie' | 'dobrze' | 'zle' | 'koniec'
+  wybor: Odpowiedz | null // co gracz kliknął w tej rundzie
   komplet: boolean // gracz przeszedł wszystkie auta
 }
 
@@ -33,7 +35,7 @@ function paraPasuje(a: Auto, b: Auto, k: Kategoria, pilnujRoznicy: boolean): boo
   const x = wartosc(a, k.id)
   const y = wartosc(b, k.id)
   if (x === null || y === null) return false
-  return !pilnujRoznicy || !k.minRoznica || Math.abs(x - y) >= k.minRoznica * Math.max(x, y)
+  return !pilnujRoznicy || (x !== y && Math.abs(x - y) >= (k.minRoznica ?? 0) * Math.max(x, y))
 }
 
 /** Dobiera następne auto i kategorię. Null, gdy nie ma już z czego wybierać. */
@@ -55,7 +57,7 @@ export function nowaGra(auta: Auto[], kategorie: Kategoria[]): Gra {
   const [lewe, ...talia] = potasuj(auta.filter((a) => kategorie.some((k) => wartosc(a, k.id) !== null)))
   const runda = lewe && nastepnaRunda(lewe, talia, kategorie)
   if (!runda) throw new Error('Za mało aut z danymi w tym trybie')
-  return { ...runda, kategorie, punkty: 0, faza: 'pytanie', komplet: false }
+  return { ...runda, kategorie, punkty: 0, faza: 'pytanie', wybor: null, komplet: false }
 }
 
 /** Przy remisie każda odpowiedź jest dobra. */
@@ -65,8 +67,14 @@ export function czyDobrze(lewa: number, prawa: number, odpowiedz: Odpowiedz): bo
 
 export function odpowiedz(gra: Gra, wybor: Odpowiedz): Gra {
   if (gra.faza !== 'pytanie') return gra // chroni przed podwójnym kliknięciem
+  return { ...gra, faza: 'odliczanie', wybor }
+}
+
+/** Koniec odliczania: sprawdzamy odpowiedź. */
+export function ujawnij(gra: Gra): Gra {
+  if (gra.faza !== 'odliczanie') return gra
   const pole = gra.kategoria.id
-  const dobrze = czyDobrze(wartosc(gra.lewe, pole)!, wartosc(gra.prawe, pole)!, wybor)
+  const dobrze = czyDobrze(wartosc(gra.lewe, pole)!, wartosc(gra.prawe, pole)!, gra.wybor!)
   return dobrze ? { ...gra, faza: 'dobrze', punkty: gra.punkty + 1 } : { ...gra, faza: 'zle' }
 }
 
@@ -76,5 +84,5 @@ export function dalej(gra: Gra): Gra {
   if (gra.faza !== 'dobrze') return gra
   const runda = nastepnaRunda(gra.prawe, gra.talia, gra.kategorie, gra.kategoria)
   if (!runda) return { ...gra, faza: 'koniec', komplet: true }
-  return { ...gra, ...runda, faza: 'pytanie' }
+  return { ...gra, ...runda, faza: 'pytanie', wybor: null }
 }

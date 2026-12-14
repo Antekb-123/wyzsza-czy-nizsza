@@ -57,8 +57,73 @@ body {
     opacity: 0.4;
     cursor: default;
   }
+  .przycisk-wybrany:disabled {
+    opacity: 1;
+  }
   .przycisk:focus-visible {
     outline: 3px solid var(--color-tekst);
     outline-offset: 3px;
+  }
+}
+
+/* Przesuwanie kart między rundami: prawa jedzie na lewo, stara wyjeżdża, nowa wjeżdża.
+   Na telefonie karty są jedna nad drugą, więc ruch idzie do góry. */
+:root {
+  --wyjazd: 0 -110%;
+  --wjazd: 0 110%;
+}
+@media (min-width: 640px) {
+  :root {
+    --wyjazd: -110% 0;
+    --wjazd: 110% 0;
+  }
+}
+::view-transition-group(.karta) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+::view-transition-old(.karta):only-child {
+  animation: wyjazd 350ms ease-in both;
+}
+::view-transition-new(.karta):only-child {
+  animation: wjazd 450ms cubic-bezier(0.3, 0.9, 0.3, 1) both;
+}
+@keyframes wyjazd {
+  to {
+    translate: var(--wyjazd);
+    opacity: 0;
+  }
+}
+@keyframes wjazd {
+  from {
+    translate: var(--wjazd);
+  }
+}
+
+.wyskok {
+  animation: wyskok 300ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.wstrzas {
+  animation: wstrzas 400ms ease-out;
+}
+@keyframes wyskok {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes wstrzas {
+  20%,
+  60% {
+    translate: -8px 0;
+  }
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wyskok,
+  .wstrzas {
+    animation: none;
   }
 }
