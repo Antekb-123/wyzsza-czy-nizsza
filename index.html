@@ -6,6 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#101216" />
     <meta name="description" content="Które auto ma więcej koni? Zgaduj i pobij rekord." />
+
+    <!-- Dodawanie do ekranu głównego na iPhonie. Resztę bierze z manifestu. -->
+    <link rel="apple-touch-icon" href="/ikony/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Wyższa niższa" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Podgląd linku na Messengerze, Discordzie itd. Adres wstawia vite.config.ts. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Wyższa czy niższa" />
+    <meta property="og:title" content="Wyższa czy niższa – gra o autach" />
+    <meta property="og:description" content="Dwa auta, jedno pytanie: które ma więcej? Codziennie nowe wyzwanie, 237 aut od Malucha po Bugatti." />
+    <meta property="og:url" content="%VITE_ADRES%" />
+    <meta property="og:image" content="%VITE_ADRES%podglad.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Polski Fiat 125p ma 60 KM. Ile ma Ferrari F40?" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Wyższa czy niższa</title>
   </head>
   <body>

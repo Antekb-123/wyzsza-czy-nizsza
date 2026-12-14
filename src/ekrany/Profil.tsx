@@ -1,16 +1,18 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { PACZKI } from '../dane/paczki'
 import { dzisiaj } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
-import type { Tryb } from '../gra/kategorie'
 import { ILE_AUT, ileSpotkanych, najtrudniejszeAuto, ODZNAKI } from '../gra/odznaki'
 import { czytajRekord } from '../gra/rekord'
 import { czytajStatystyki } from '../gra/statystyki'
-import { naCzas } from '../gra/tryby'
+import { dostepneTryby, naCzas } from '../gra/tryby'
 import { ileDni } from '../gra/udostepnij'
+import { WyborPaczki } from './WyborPaczki'
 
-type Props = { tryby: Tryb[]; onReset: () => void; onMenu: () => void }
+type Props = { onReset: () => void; onMenu: () => void }
 
-export function Profil({ tryby, onReset, onMenu }: Props) {
+export function Profil({ onReset, onMenu }: Props) {
+  const [paczka, setPaczka] = useState(PACZKI[0])
   const pytanie = useRef<HTMLDialogElement>(null)
   const s = czytajStatystyki()
   const trudne = najtrudniejszeAuto(s)
@@ -53,6 +55,9 @@ export function Profil({ tryby, onReset, onMenu }: Props) {
 
       <section>
         <h2 className="text-3xl font-extrabold">Najlepsze wyniki</h2>
+        <div className="mt-3">
+          <WyborPaczki wybrana={paczka} onWybor={setPaczka} />
+        </div>
         <table className="mt-2 w-full text-xl tabular-nums">
           <thead className="text-lg text-przygaszony">
             <tr>
@@ -62,7 +67,7 @@ export function Profil({ tryby, onReset, onMenu }: Props) {
             </tr>
           </thead>
           <tbody>
-            {tryby.map((tryb) => (
+            {dostepneTryby(paczka).map((tryb) => (
               <tr key={tryb.id} className="border-t border-powierzchnia">
                 <th className="py-2 text-left font-semibold">{tryb.nazwa}</th>
                 <td className="py-2 text-right text-2xl font-extrabold">{wynik(tryb.id)}</td>

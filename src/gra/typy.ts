@@ -1,5 +1,7 @@
 // Wartości, które gra może porównywać. Każda to nazwa pola w pliku JSON.
-export type PoleLiczbowe = 'moc' | 'przyspieszenie' | 'vmax' | 'cena' | 'rok'
+export type PoleLiczbowe = 'moc' | 'przyspieszenie' | 'vmax' | 'cena' | 'rok' | 'masa'
+
+export type IdPaczki = 'wszystkie' | 'ulice' | 'klasyki' | 'super' | 'prl' | 'elektryki'
 
 export type Auto = {
   id: string
@@ -7,10 +9,12 @@ export type Auto = {
   model: string
   wersja: string
   segment: string
+  paczki: IdPaczki[] // w których paczkach tematycznych gra; puste = tylko „Wszystkie”
   rok: number // premiera generacji, a przy „po liftingu” rok liftingu
   moc: number | null // KM
   przyspieszenie: number | null // sekundy 0–100 km/h
   vmax: number | null // km/h
+  masa: number | null // kg, auto gotowe do jazdy, bez pasażerów
   cena: number | null // PLN
   cena_zrodlo: string | null // skąd jest cena i z kiedy
   obrazek: string | null // np. "ferrari-f40.webp" – plik w folderze public/auta
@@ -18,6 +22,6 @@ export type Auto = {
   ciekawostka?: string // jedno pewne zdanie, pokazywane po grze; nie ma pewności = nie ma pola
 }
 
-export type Paczka = { id: string; nazwa: string; auta: Auto[] }
+export type Paczka = { id: IdPaczki; nazwa: string; auta: Auto[] }
 
 export type Odpowiedz = 'wiecej' | 'mniej'

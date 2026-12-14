@@ -1,4 +1,4 @@
-import type { PoleLiczbowe } from './typy'
+import type { Auto, PoleLiczbowe } from './typy'
 
 export type Kategoria = {
   id: PoleLiczbowe
@@ -99,7 +99,29 @@ export const KATEGORIE: Kategoria[] = [
     formatuj: String, // bez spacji w środku: 2019, nie 2 019
     licznikOd: 1900,
   },
+  {
+    id: 'masa',
+    nazwa: 'Masa auta',
+    opis: 'Które auto jest cięższe?',
+    jednostka: 'kg',
+    pytanie: (prawe, lewe) => `${prawe} waży więcej czy mniej niż ${lewe}?`,
+    wiecej: { duzy: 'Więcej', maly: 'jest cięższy' },
+    mniej: { duzy: 'Mniej', maly: 'jest lżejszy' },
+    trudnosc: [0.4, 0.15],
+    przedzial: (n) => przedzial(n, n < 1000 ? 100 : 200),
+    zakres: [450, 2700],
+    formatuj: calkowita,
+    minRoznica: 0.08, // producenci różnie liczą masę, więc małe różnice nic nie znaczą
+  },
 ]
 
 // Tryb to lista kategorii, z których gra losuje. Zwykły tryb ma jedną, Mix wszystkie.
-export type Tryb = { id: string; nazwa: string; opis: string; kategorie: Kategoria[]; naCzas?: boolean }
+export type Tryb = {
+  id: string
+  nazwa: string // krótka, na liście kategorii
+  pelnaNazwa: string // z paczką, na ekranie końca i w udostępnianiu
+  opis: string
+  kategorie: Kategoria[]
+  auta: Auto[]
+  naCzas?: boolean
+}

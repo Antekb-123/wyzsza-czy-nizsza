@@ -1,11 +1,14 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Tryb } from '../gra/kategorie'
+import type { Paczka } from '../gra/typy'
 import { czytajRekord } from '../gra/rekord'
-import { naCzas as wersjaNaCzas } from '../gra/tryby'
+import { dostepneTryby, naCzas as wersjaNaCzas } from '../gra/tryby'
+import { WyborPaczki } from './WyborPaczki'
 
-type Props = { naCzas: boolean; tryby: Tryb[]; onWybor: (tryb: Tryb) => void; onMenu: () => void }
+type Props = { naCzas: boolean; paczka: Paczka; onPaczka: (paczka: Paczka) => void; onWybor: (tryb: Tryb) => void; onMenu: () => void }
 
-export function EkranKategorii({ naCzas, tryby, onWybor, onMenu }: Props) {
+export function EkranKategorii({ naCzas, paczka, onPaczka, onWybor, onMenu }: Props) {
+  const tryby = dostepneTryby(paczka)
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
@@ -21,6 +24,9 @@ export function EkranKategorii({ naCzas, tryby, onWybor, onMenu }: Props) {
             ? 'Masz 60 sekund. Każda pomyłka zabiera 5.'
             : 'Im dalej, tym trudniej. Na całą grę masz trzy jokery.'}
         </p>
+        <div className="mt-5">
+          <WyborPaczki wybrana={paczka} onWybor={onPaczka} />
+        </div>
       </div>
       <div className="flex flex-col gap-2.5">
         {(naCzas ? tryby.map(wersjaNaCzas) : tryby).map((tryb, i) => (

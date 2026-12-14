@@ -1,11 +1,10 @@
-import { PACZKI } from '../dane/paczki'
+import { AUTA, PACZKI } from '../dane/paczki'
 import { ILE_PAR } from './dzien'
-import { KATEGORIE } from './kategorie'
 import { czytajRekord } from './rekord'
 import { czytajStatystyki, type Statystyki, zmienStatystyki } from './statystyki'
+import { dostepneTryby } from './tryby'
 
-const AUTA = PACZKI.flatMap((p) => p.auta)
-const TRYBY = ['mix', ...KATEGORIE.map((k) => k.id)]
+const TRYBY = PACZKI.flatMap((p) => dostepneTryby(p).map((t) => t.id))
 
 const najlepszy = (tryby: string[]) => Math.max(...tryby.map(czytajRekord))
 const naCzas = TRYBY.map((id) => `czas:${id}`)

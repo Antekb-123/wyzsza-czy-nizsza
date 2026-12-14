@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { PACZKI } from './dane/paczki'
+import { AUTA, PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
 import { EkranDnia } from './ekrany/EkranDnia'
 import { EkranGry } from './ekrany/EkranGry'
@@ -17,7 +17,7 @@ import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { zanotujGre } from './gra/statystyki'
-import { dostepneTryby } from './gra/tryby'
+import type { Paczka } from './gra/typy'
 import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
 
 type Ekran =
@@ -30,11 +30,14 @@ type Ekran =
   | { typ: 'graDnia'; data: string; pary: Runda[]; punkty: number }
   | { typ: 'wynikDnia'; data: string; pary: Runda[]; punkty: number; swiezo: boolean; fakt: Fakt | null }
 
-const { auta } = PACZKI[0]
-const tryby = dostepneTryby(auta)
-
 export default function App() {
   const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
+  const [paczka, setPaczka] = useState(() => PACZKI.find((p) => p.id === czytaj('paczka')) ?? PACZKI[0])
+  const wybierzPaczke = (nowa: Paczka) => {
+    dzwiek.klik()
+    zapisz('paczka', nowa.id)
+    setPaczka(nowa)
+  }
   const [toasty, setToasty] = useState<Odznaka[]>([]) // pokazujemy po jednym
   const sprawdzOdznaki = useCallback(() => {
     const nowe = odblokujNowe()
@@ -56,7 +59,7 @@ export default function App() {
 
   const otworzDzien = () => {
     const data = dzisiaj()
-    const pary = paryDnia(data, auta, KATEGORIE)
+    const pary = paryDnia(data, AUTA, KATEGORIE)
     const proba = czytajProbe(data)
     const punkty = proba?.punkty ?? 0
     idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false, fakt: losujCiekawostke(widzianeZRund(pary, punkty)) } : { typ: 'graDnia', data, pary, punkty })
@@ -97,7 +100,6 @@ export default function App() {
       case 'profil':
         return (
           <Profil
-            tryby={tryby}
             onReset={() => {
               usunPostepy()
               setToasty([])
@@ -107,13 +109,21 @@ export default function App() {
           />
         )
       case 'kategorie':
-        return <EkranKategorii naCzas={ekran.naCzas} tryby={tryby} onWybor={(tryb) => idz({ typ: 'gra', tryb })} onMenu={menu} />
+        return (
+          <EkranKategorii
+            naCzas={ekran.naCzas}
+            paczka={paczka}
+            onPaczka={wybierzPaczke}
+            onWybor={(tryb) => idz({ typ: 'gra', tryb })}
+            onMenu={menu}
+          />
+        )
       case 'gra': {
         const { tryb } = ekran
         const rekord = czytajRekord(tryb.id)
         return (
           <EkranGry
-            nowa={() => nowaGra(auta, tryb.kategorie, tryb.naCzas)}
+            nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas)}
             podpis={(punkty) => `rekord ${Math.max(rekord, punkty)}`}
             onKoniec={(gra) => zakoncz(tryb, gra)}
             onMenu={menu}

@@ -1,17 +1,25 @@
 import { KATEGORIE, type Tryb } from './kategorie'
-import type { Auto } from './typy'
+import type { Paczka } from './typy'
 import { wartosc } from './zasady'
 
-const MIN_AUT = 8
+const MIN_AUT = 12
 
-/** Tryby, w które da się zagrać: kategoria z garstką aut się nie pokazuje. */
-export function dostepneTryby(auta: Auto[]): Tryb[] {
+/** Tryby, w które da się zagrać daną paczką: kategoria z garstką aut się nie pokazuje. */
+export function dostepneTryby({ id, nazwa, auta }: Paczka): Tryb[] {
   const kategorie = KATEGORIE.filter((k) => auta.filter((a) => wartosc(a, k.id) !== null).length >= MIN_AUT)
+  const tryb = (t: Pick<Tryb, 'id' | 'nazwa' | 'opis' | 'kategorie'>): Tryb =>
+    // Każda paczka ma osobne rekordy. „Wszystkie” bez przedrostka, żeby zostały stare rekordy.
+    id === 'wszystkie' ? { ...t, auta, pelnaNazwa: t.nazwa } : { ...t, auta, id: `${id}:${t.id}`, pelnaNazwa: `${nazwa}, ${t.nazwa}` }
   return [
-    { id: 'mix', nazwa: 'Mix', opis: 'Co rundę inna kategoria', kategorie },
-    ...kategorie.map((k) => ({ id: k.id, nazwa: k.nazwa, opis: k.opis, kategorie: [k] })),
+    tryb({ id: 'mix', nazwa: 'Mix', opis: 'Co rundę inna kategoria', kategorie }),
+    ...kategorie.map((k) => tryb({ id: k.id, nazwa: k.nazwa, opis: k.opis, kategorie: [k] })),
   ]
 }
 
 /** Ten sam tryb, ale na czas. Ma własne id, więc i własny rekord. */
-export const naCzas = (tryb: Tryb): Tryb => ({ ...tryb, id: `czas:${tryb.id}`, nazwa: `Na czas: ${tryb.nazwa}`, naCzas: true })
+export const naCzas = (tryb: Tryb): Tryb => ({
+  ...tryb,
+  id: `czas:${tryb.id}`,
+  pelnaNazwa: `Na czas: ${tryb.pelnaNazwa}`,
+  naCzas: true,
+})
