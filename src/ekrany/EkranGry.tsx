@@ -114,8 +114,8 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
-          <KartaAuta auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
-          <KartaAuta auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
+          <KartaAuta key={lewe.id} auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
+          <KartaAuta key={prawe.id} auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
             {faza === 'pytanie' && (przedzial ? pokaz(przedzial, przedzial, 'wyskok origin-right') : pokaz('?'))}
             {faza === 'odliczanie' &&
               pokaz(

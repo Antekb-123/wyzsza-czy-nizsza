@@ -1,0 +1,60 @@
+// Krok 2: pobiera zdjęcia wybrane w skrypty/zdjecia.json, zmniejsza je do WebP i dopisuje do aut
+// plik, autora, licencję i link do oryginału. Użycie: npm run pobierz-zdjecia
+//
+// Własny render: wrzuć plik do public/auta i wpisz przy aucie "zdjecie": { "zrodlo": "wlasne", "plik": "nazwa.webp" }.
+// Skrypt nigdy nie nadpisuje zdjęć „wlasne”.
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import sharp from 'sharp'
+import { INFO, opis, pobierz, wolnaLicencja, zapytaj } from './commons.mjs'
+
+const folder = new URL('../src/dane/paczki/', import.meta.url)
+const zdjecia = new URL('../public/auta/', import.meta.url)
+mkdirSync(zdjecia, { recursive: true })
+const wybor = JSON.parse(readFileSync(new URL('./zdjecia.json', import.meta.url), 'utf8'))
+const pliki = readdirSync(folder).map((f) => ({ url: new URL(f, folder), tekst: readFileSync(new URL(f, folder), 'utf8') }))
+const auta = pliki.flatMap((p) => JSON.parse(p.tekst).auta)
+
+// Po 50 tytułów naraz, żeby nie męczyć API.
+const tytuly = [...new Set(auta.map((a) => wybor[a.id]?.plik).filter(Boolean))]
+const info = new Map()
+for (let i = 0; i < tytuly.length; i += 50) {
+  const dane = await zapytaj({ titles: tytuly.slice(i, i + 50).join('|'), iiurlwidth: '1280', ...INFO })
+  for (const s of dane.query.pages) info.set(s.title, opis(s))
+}
+
+const braki = []
+const watpliwe = []
+for (const a of auta) {
+  const nazwa = `${a.marka} ${a.model} (${a.wersja})`
+  if (a.zdjecie?.zrodlo === 'wlasne') continue
+  const { plik: tytul, uwaga } = wybor[a.id] ?? {}
+  const z = tytul && info.get(tytul)
+  if (tytul && !z) console.log(`BŁĄD  ${nazwa}: nie ma pliku ${tytul}`)
+  if (z && !wolnaLicencja(z.licencja)) console.log(`BŁĄD  ${nazwa}: licencja „${z.licencja}” jest niedozwolona`)
+  if (z && !z.autor) console.log(`BŁĄD  ${nazwa}: brak autora`)
+  const plik = `${a.id}.webp`
+  const cel = new URL(plik, zdjecia)
+  let zdjecie = null
+  if (z && z.autor && wolnaLicencja(z.licencja)) {
+    zdjecie = { zrodlo: 'commons', plik, autor: z.autor, licencja: z.licencja, licencjaLink: z.licencjaLink, link: z.link }
+    if (!existsSync(cel) || a.zdjecie?.link !== z.link) {
+      const oryginal = Buffer.from(await (await pobierz(z.miniatura)).arrayBuffer())
+      writeFileSync(cel, await sharp(oryginal).rotate().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 68 }).toBuffer())
+      console.log(nazwa)
+      await new Promise((r) => setTimeout(r, 400))
+    }
+    if (uwaga) watpliwe.push(`- **${nazwa}**: ${uwaga} ([zdjęcie](${z.link}))`)
+  } else {
+    if (existsSync(cel)) rmSync(cel)
+    braki.push(`- **${nazwa}**${uwaga ? `: ${uwaga}` : ''}`)
+  }
+  for (const p of pliki) {
+    p.tekst = p.tekst.replace(new RegExp(`("id": "${a.id}",[\\s\\S]*?"zdjecie": )(null|\\{[^\\n]*\\})`), (_, przed) => przed + JSON.stringify(zdjecie))
+  }
+}
+for (const p of pliki) writeFileSync(p.url, p.tekst)
+writeFileSync(
+  new URL('../ZDJECIA_DO_POPRAWY.md', import.meta.url),
+  `# Zdjęcia do poprawy\n\n## Auta bez zdjęcia (${braki.length})\n\n${braki.join('\n')}\n\n## Zdjęcia wątpliwe (${watpliwe.length})\n\n${watpliwe.join('\n')}\n`,
+)
+console.log(`Ze zdjęciem: ${auta.length - braki.length}, bez zdjęcia: ${braki.length}, wątpliwe: ${watpliwe.length}`)

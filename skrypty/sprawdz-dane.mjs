@@ -1,6 +1,7 @@
 // Uruchom: npm run sprawdz-dane
 // Szuka błędów w paczkach aut i zapisuje wartości czekające na sprawdzenie do pliku DO_SPRAWDZENIA.md.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { wolnaLicencja } from './commons.mjs'
 
 const PACZKI = ['ulice', 'klasyki', 'super', 'prl', 'elektryki']
 const licznik = Object.fromEntries(PACZKI.map((p) => [p, 0]))
@@ -30,6 +31,12 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
     if (a.cena !== null && !a.cena_zrodlo) blad(`${nazwa}: cena bez źródła`)
     for (const pole of a.do_sprawdzenia) if (!(pole in POLA)) blad(`${nazwa}: nieznane pole „${pole}” w do_sprawdzenia`)
 
+    const z = a.zdjecie
+    if (z === undefined) blad(`${nazwa}: brak pola „zdjecie” (może być null)`)
+    if (z && !existsSync(new URL(`../public/auta/${z.plik}`, import.meta.url))) blad(`${nazwa}: nie ma pliku public/auta/${z.plik}`)
+    if (z && !['commons', 'wlasne'].includes(z.zrodlo)) blad(`${nazwa}: zdjecie.zrodlo to „commons” albo „wlasne”`)
+    if (z?.zrodlo === 'commons' && !(z.autor && wolnaLicencja(z.licencja) && z.link.startsWith('https://commons.wikimedia.org/')))
+      blad(`${nazwa}: zdjęcie z Commons musi mieć autora, wolną licencję i link`)
     if (a.ciekawostka !== undefined && !/^\S.{10,118}\.$/.test(a.ciekawostka))
       blad(`${nazwa}: ciekawostka ma być jednym krótkim zdaniem z kropką`)
 
@@ -48,6 +55,7 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
 
   for (const pole of Object.keys(POLA))
     console.log(`  ${pole}: ${auta.filter((a) => a[pole] !== null && !a.do_sprawdzenia.includes(pole)).length} aut w grze`)
+  console.log(`  zdjęcie: ${auta.filter((a) => a.zdjecie).length} aut`)
   console.log(`  ciekawostka: ${auta.filter((a) => a.ciekawostka).length} aut`)
   console.log(`  do sprawdzenia: ${doSprawdzenia.length} aut`)
   lista += `\n## ${plik}\n\n${doSprawdzenia.map((d) => `- [ ] ${d}`).join('\n')}\n`

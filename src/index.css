@@ -57,8 +57,38 @@ body {
       --do: 52%;
     }
   }
-  .przyciemnienie {
-    background: linear-gradient(#0d0f13b8, #0d0f13d9 45%);
+  /* Miękkie przyciemnienie tylko pod napisem, żeby był czytelny nawet na białym zdjęciu, a auto zostało widoczne. */
+  .podklad {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .podklad::before {
+    content: '';
+    position: absolute;
+    /* Rozmycie jest małe, a podkład szeroki, żeby tekst nie wychodził na jego przezroczysty brzeg:
+       nawet na całkiem białym zdjęciu kontrast zostaje powyżej 4,5:1. */
+    inset: -1rem -1.25rem;
+    z-index: -1;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--marka) 18%, #0d0f13);
+    opacity: 0.9;
+    filter: blur(6px);
+  }
+  .podklad-marka::before {
+    background: color-mix(in srgb, var(--marka) 60%, #0d0f13);
+    opacity: 0.8;
+  }
+  .podpis-zdjecia {
+    overflow: hidden;
+    margin: 0.5rem -1rem -1rem;
+    padding: 0.125rem 1.25rem 0.25rem;
+    background: color-mix(in srgb, var(--marka) 25%, #0d0f13);
+    color: #c9ced8;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .przycisk {
     display: flex;

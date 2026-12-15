@@ -9,6 +9,7 @@ import { EkranStartu } from './ekrany/EkranStartu'
 import { JakGrac } from './ekrany/JakGrac'
 import { Profil } from './ekrany/Profil'
 import { Toast } from './ekrany/Toast'
+import { ZrodlaZdjec } from './ekrany/ZrodlaZdjec'
 import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
 import { czySymulacja, dzisiaj } from './gra/czas'
 import { czytajProbe, ILE_PAR, paryDnia, zapiszOdpowiedz } from './gra/dzien'
@@ -24,6 +25,7 @@ type Ekran =
   | { typ: 'instrukcja' }
   | { typ: 'start' }
   | { typ: 'profil' }
+  | { typ: 'zrodla' }
   | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
@@ -95,8 +97,14 @@ export default function App() {
               sprawdzOdznaki()
               idz({ typ: 'profil' })
             }}
+            onZrodla={() => {
+              idz({ typ: 'zrodla' })
+              window.scrollTo(0, 0)
+            }}
           />
         )
+      case 'zrodla':
+        return <ZrodlaZdjec onMenu={menu} />
       case 'profil':
         return (
           <Profil

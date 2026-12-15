@@ -24,6 +24,15 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp}'],
         cleanupOutdatedCaches: true,
+        // Zdjęcia ważą razem kilka megabajtów, więc zapisują się dopiero, gdy gracz je zobaczy.
+        globIgnores: ['auta/**'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/auta\/[^/]+\.webp$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'zdjecia', expiration: { maxEntries: 400 } },
+          },
+        ],
       },
       manifest: {
         id: './',

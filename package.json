@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "sprawdz-dane": "node skrypty/sprawdz-dane.mjs"
+    "sprawdz-dane": "node skrypty/sprawdz-dane.mjs",
+    "pobierz-zdjecia": "node skrypty/pobierz-zdjecia.mjs",
+    "szukaj-zdjec": "node skrypty/szukaj-zdjec.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
@@ -24,6 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "sharp": "^0.35.6",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vite-plugin-pwa": "^2.0.0"

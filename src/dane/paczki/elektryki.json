@@ -16,7 +16,7 @@
       "masa": 1805,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-id-3.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_at_IAA_2019_IMG_0779.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -33,7 +33,7 @@
       "masa": 2124,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-id-4.webp","autor":"John Kalinga","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Volkswagen_ID.4_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -50,7 +50,7 @@
       "masa": 2471,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-id-buzz.webp","autor":"AutobildEs","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2022_Volkswagen_ID._Buzz_front_view.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Jego wygląd nawiązuje do kultowego Volkswagena T1 z lat 50."
     },
@@ -68,7 +68,7 @@
       "masa": 2090,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-enyaq.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Skoda_Enyaq_IMG_4131.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "masa"]
     },
     {
@@ -85,7 +85,7 @@
       "masa": 1685,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-kona-electric.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2020_Hyundai_Kona_Electric_in_Chalk_White,_front_left.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -102,7 +102,7 @@
       "masa": 2020,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-ioniq-6.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_6_Preferred_AWD_Long_Range_in_Nocturne_Grey,_Front_Right,_05-02-2023.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -119,7 +119,7 @@
       "masa": 2185,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"kia-ev6-gt.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Kia_EV6_GT_IMG_8180.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -136,7 +136,7 @@
       "masa": 2648,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"kia-ev9.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Kia_EV9_1X7A2472.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -153,7 +153,7 @@
       "masa": 1737,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"kia-e-niro.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Kia_Niro_EV_IMG_3254.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -170,7 +170,7 @@
       "masa": 1502,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"renault-zoe.webp","autor":"© M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Renault_Zoe_R110_Z.E._50_Experience_(Facelift)_%E2%80%93_f_22112020.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "masa"]
     },
     {
@@ -187,7 +187,7 @@
       "masa": 1449,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"renault-5-e-tech.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_Auto_Zuerich_2024_DSC_6431.jpg"},
       "do_sprawdzenia": ["przyspieszenie"]
     },
     {
@@ -204,7 +204,7 @@
       "masa": 1636,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"renault-megane-e-tech.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Renault_Megane_E-Tech_IAA_2021_1X7A0073.jpg"},
       "do_sprawdzenia": ["masa", "przyspieszenie"]
     },
     {
@@ -221,7 +221,7 @@
       "masa": 1455,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"peugeot-e-208.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Peugeot_e-208_Allure_Genf_2019_1Y7A5132.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -238,7 +238,7 @@
       "masa": 1290,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-500e.webp","autor":"Daniel Przygoda","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Fiat-500-vorne2.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -255,7 +255,7 @@
       "masa": 1514,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-e.webp","autor":"Spielvogel For a gallery of some more of my uploaded pictures you may see: here.","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Honda_e_at_IAA_2019.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Zamiast bocznych lusterek ma kamery i ekrany."
     },
@@ -273,7 +273,7 @@
       "masa": 1365,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mini-cooper-se.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Mini_Hatch_(F56)_Electric_IMG_6080.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -290,7 +290,7 @@
       "masa": 2123,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"polestar-2.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2022_Polestar_2_in_Thunder,_Front_Right,_08-04-2022.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Nazwa marki to po angielsku „Gwiazda Polarna”."
     },
@@ -308,7 +308,7 @@
       "masa": 2215,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-i4-m50.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_i4_M50_1X7A7379.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -325,7 +325,7 @@
       "masa": 2510,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-ix.webp","autor":"Matti Blume","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Automated_valet_parking,_IAA_2021,_Munich_(IAA10456).jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -342,7 +342,7 @@
       "masa": 2640,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-i7.webp","autor":"Damian B Oh","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_G70E_i7_xDrive60_Design_Pure_Excellence_BMW_Individual_Oxide_Grey_(13).jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -359,7 +359,7 @@
       "masa": 2480,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-eqs.webp","autor":"Harvey Bold","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_EQS_450%2B_Exclusive_Luxury_-_107kWh_(332PS)_Electric_-_Obsidian_Black_-_02-2024,_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -376,7 +376,7 @@
       "masa": 2347,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-rs-e-tron-gt.webp","autor":"Ssu","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Audi_e-tron_GT_RS_-_front_left.jpg"},
       "do_sprawdzenia": ["moc", "masa"]
     },
     {
@@ -393,7 +393,7 @@
       "masa": 2133,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"jaguar-i-pace.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Jaguar_I-Pace_EV400_S_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Zdobył tytuł Europejskiego Samochodu Roku 2019."
     },
@@ -411,7 +411,7 @@
       "masa": 1885,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volvo-ex30.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Volvo_EX30_Auto_Zuerich_2023_1X7A0949.jpg"},
       "do_sprawdzenia": []
     }
   ]

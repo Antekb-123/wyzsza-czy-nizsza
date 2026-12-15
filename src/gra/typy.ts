@@ -3,6 +3,11 @@ export type PoleLiczbowe = 'moc' | 'przyspieszenie' | 'vmax' | 'cena' | 'rok' | 
 
 export type IdPaczki = 'wszystkie' | 'ulice' | 'klasyki' | 'super' | 'prl' | 'elektryki'
 
+// `plik` leży w folderze public/auta. Zdjęcie „wlasne” (np. render) nie ma podpisu z licencją.
+export type Zdjecie =
+  | { zrodlo: 'commons'; plik: string; autor: string; licencja: string; licencjaLink: string | null; link: string }
+  | { zrodlo: 'wlasne'; plik: string }
+
 export type Auto = {
   id: string
   marka: string
@@ -17,7 +22,7 @@ export type Auto = {
   masa: number | null // kg, auto gotowe do jazdy, bez pasażerów
   cena: number | null // PLN
   cena_zrodlo: string | null // skąd jest cena i z kiedy
-  obrazek: string | null // np. "ferrari-f40.webp" – plik w folderze public/auta
+  zdjecie: Zdjecie | null
   do_sprawdzenia: string[] // nazwy pól, których gra ma na razie nie używać
   ciekawostka?: string // jedno pewne zdanie, pokazywane po grze; nie ma pewności = nie ma pola
 }

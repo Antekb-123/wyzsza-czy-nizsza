@@ -16,7 +16,7 @@
       "masa": 1055,
       "cena": 54900,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-pandina.webp","autor":"Corvettec6r","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:2026_Fiat_Pandina_1.0_Hybrid_Pop.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -33,7 +33,7 @@
       "masa": 940,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-panda-iii.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2012_Fiat_Panda_Easy_1.2_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -50,7 +50,7 @@
       "masa": 865,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-500.webp","autor":"M 93","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Fiat_500_front-1.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Ten model od 2007 roku produkowano w Polsce, w fabryce w Tychach."
     },
@@ -68,7 +68,7 @@
       "masa": 1235,
       "cena": 79900,
       "cena_zrodlo": "auto-swiat.pl, cena wersji Hybrid na start sprzedaży",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-grande-panda.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Fiat_Grande_Panda_autoMOBIL_T%C3%BCbingen_2025_DSC_2813.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "vmax"]
     },
     {
@@ -85,7 +85,7 @@
       "masa": 735,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-seicento.webp","autor":"PlasticBodyPanels","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:2002_Fiat_Seicento_S_in_Blue,_Front_Right,_08-05-24.jpg"},
       "do_sprawdzenia": ["moc", "przyspieszenie"],
       "ciekawostka": "Nazwa to po włosku „sześćset” i nawiązuje do Fiata 600 z lat 50."
     },
@@ -103,7 +103,7 @@
       "masa": 735,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-cinquecento-sporting.webp","autor":"Tony Harrison from Farnborough, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Auto_Italia_Spring_car_day_Brooklands_May_2010_IMG_9075_(4570871342)_(2).jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Cinquecento, czyli po włosku „pięćset”, powstawało w Tychach."
     },
@@ -121,7 +121,7 @@
       "masa": 1300,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-multipla.webp","autor":"Corvettec6r","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Fiat_Multipla_silver_front.JPG"},
       "do_sprawdzenia": ["przyspieszenie", "vmax"],
       "ciekawostka": "Mieści sześć osób w dwóch rzędach, bo z przodu ma aż trzy fotele."
     },
@@ -139,7 +139,7 @@
       "masa": 1089,
       "cena": 63900,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-sandero.webp","autor":"crash71100","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Dacia_Sandero_III_(France)_front_view.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -156,7 +156,7 @@
       "masa": 1152,
       "cena": 71700,
       "cena_zrodlo": "cennik Dacia Polska 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-sandero-stepway.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Dacia_Sandero_Stepway_Prestige_TCE_1.0_Front_(1).jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -173,7 +173,7 @@
       "masa": 1205,
       "cena": 77900,
       "cena_zrodlo": "otomoto.pl, start sprzedaży rocznika 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-jogger.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Dacia_Jogger_IAA_2021_1X7A0140.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -190,7 +190,7 @@
       "masa": 970,
       "cena": 73500,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-spring.webp","autor":"Ubi-testet","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2021_Dacia_Spring_Electric_(France)_front_view_02.png"},
       "do_sprawdzenia": ["rok"],
       "ciekawostka": "Do Europy przypływa z fabryki w Chinach."
     },
@@ -208,7 +208,7 @@
       "masa": 975,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-logan-i.webp","autor":"RLGNZLZ","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Dacia_Logan_1.6_2007_(front)_(cropped).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Zaprojektowano go tak, żeby kosztował około 5000 euro."
     },
@@ -226,7 +226,7 @@
       "masa": 1119,
       "cena": 71700,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-fabia-iv.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Skoda_Fabia_IV_IMG_5406.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -243,7 +243,7 @@
       "masa": 1192,
       "cena": 89600,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-scala.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Skoda_Scala_SE_TDi_1.6_Front.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -260,7 +260,7 @@
       "masa": 1216,
       "cena": 91700,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-kamiq.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Skoda_Kamiq_Genf_2019_1Y7A5907.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -277,7 +277,7 @@
       "masa": 1315,
       "cena": 113000,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-karoq.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Skoda_Karoq_Edition_TDi_SCR_4X4_2.0_Front.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -294,7 +294,7 @@
       "masa": 1340,
       "cena": 112300,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-octavia-iv.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Skoda_Octavia_SE_First_Edition_TSi_e-TEC_SA_1.0_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -311,7 +311,7 @@
       "masa": 1590,
       "cena": 160100,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-superb-iv.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:%C5%A0koda_Superb_IV_Sportline_IMG_4533.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Škoda nazywała swoje auta Superb już w latach 30. XX wieku."
     },
@@ -329,7 +329,7 @@
       "masa": 1682,
       "cena": 182750,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-kodiaq-ii.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:%C5%A0koda_Kodiaq_II_Auto_Zuerich_2023_1X7A0987.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa pochodzi od niedźwiedzia kodiaka z Alaski."
     },
@@ -347,7 +347,7 @@
       "masa": 1475,
       "cena": 181300,
       "cena_zrodlo": "motonews.pl, cennik 2026/2027",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-octavia-rs.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_IV_Combi_RS_Facelift_IAA_2025_DSC_2337.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -364,7 +364,7 @@
       "masa": 1340,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-octavia-i-rs.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2005_Skoda_Octavia_VRS_1.8_Front.jpg"},
       "do_sprawdzenia": ["rok"]
     },
     {
@@ -381,7 +381,7 @@
       "masa": 1780,
       "cena": 248200,
       "cena_zrodlo": "cennik Škody z 8.12.2026 (cena katalogowa, za autoblog.spidersweb.pl)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-kodiaq-rs.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:%C5%A0koda_Kodiaq_II_RS_DSC_2664.jpg"},
       "do_sprawdzenia": ["vmax", "masa"]
     },
     {
@@ -398,7 +398,7 @@
       "masa": 1370,
       "cena": 126000,
       "cena_zrodlo": "otomoto.pl, ceny na 2026 (z Ekobonusem 1,5%)",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-corolla.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Toyota_Corolla_Hybrid_Hatchback.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Corolla to najlepiej sprzedająca się nazwa modelu w historii motoryzacji."
     },
@@ -416,7 +416,7 @@
       "masa": 1180,
       "cena": 110900,
       "cena_zrodlo": "cena katalogowa 2026, interia.pl",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-yaris-cross.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Cross_Hybrid_(XP210)_1X7A1846.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -433,7 +433,7 @@
       "masa": 1105,
       "cena": 66590,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-polo-vi.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_1.0_Front.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -450,7 +450,7 @@
       "masa": 1070,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-up-gti.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Volkswagen_up!_GTi_1.0_Front.jpg"},
       "do_sprawdzenia": ["rok"]
     },
     {
@@ -467,7 +467,7 @@
       "masa": 929,
       "cena": 72000,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"kia-picanto.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2017_Kia_Picanto_1_1.0_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -484,7 +484,7 @@
       "masa": 921,
       "cena": 69300,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-i10.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Hyundai_i10_(LA)_IMG_2595.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -501,7 +501,7 @@
       "masa": 1151,
       "cena": 71541,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"citroen-c3-iv.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_(4th_generation)_DSC_7961.jpg"},
       "do_sprawdzenia": ["rok"]
     },
     {
@@ -518,7 +518,7 @@
       "masa": 1285,
       "cena": 64500,
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mg-mg3.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:MG_3_(3rd_generation)_GIMS_2024_1X7A2252.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Skrót MG pochodzi od Morris Garages, salonu samochodowego z Oksfordu."
     },
@@ -536,7 +536,7 @@
       "masa": 949,
       "cena": 82100,
       "cena_zrodlo": "auto-swiat.pl, rocznik 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"suzuki-swift.webp","autor":"Tokumeigakarinoaoshima","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Suzuki_SWIFT_XG_2WD_(5BA-ZCDDS-VBGE)_front.jpg"},
       "do_sprawdzenia": ["moc", "masa"]
     },
     {
@@ -553,7 +553,7 @@
       "masa": 1228,
       "cena": 101900,
       "cena_zrodlo": "cennik honda.pl z 25.02.2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-jazz.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Honda_Jazz_SE_i-MMD_CVT_1.5_Front.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "masa"],
       "ciekawostka": "W Japonii ten model nazywa się Fit."
     },
@@ -571,7 +571,7 @@
       "masa": 1517,
       "cena": 152700,
       "cena_zrodlo": "autokatalog.pl, rocznik 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-civic-xi.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_Sport_Touring,_Front_Right,_11-07-2021.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "masa"]
     },
     {
@@ -588,7 +588,7 @@
       "masa": 1305,
       "cena": 133800,
       "cena_zrodlo": "autokatalog.pl, grudzień 2025",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"alfa-romeo-junior.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Junior_Ibrida_DSC_7219.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Miał się nazywać Milano, ale po sprzeciwie włoskiego rządu zmieniono nazwę kilka dni po premierze."
     },
@@ -606,7 +606,7 @@
       "masa": 1650,
       "cena": 199900,
       "cena_zrodlo": "autocentrum.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-klasa-c.webp","autor":"Ethan Llamas","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_W206_C180_Avantgarde_in_Mojave_Silver,_front_right,_07-10-2024.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -623,7 +623,7 @@
       "masa": 1077,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-focus-i.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1998_Ford_Focus_Zetec_1.8_Front.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Zdobył tytuł Europejskiego Samochodu Roku 1999."
     },
@@ -641,7 +641,7 @@
       "masa": 640,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"daewoo-tico.webp","autor":"order_242 from Chile","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Daewoo_Tico_SL_1997_(10581344836).jpg"},
       "do_sprawdzenia": ["przyspieszenie", "vmax", "rok", "masa"],
       "ciekawostka": "Powstało na bazie Suzuki Alto."
     },
@@ -659,7 +659,7 @@
       "masa": 1010,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"daewoo-lanos.webp","autor":"Rudolf Stricker","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Daewoo_Lanos_front_20080110.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "masa"],
       "ciekawostka": "W Polsce produkowano go na warszawskim Żeraniu, w dawnej fabryce FSO."
     },
@@ -677,7 +677,7 @@
       "masa": 1521,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"nissan-leaf-i.webp","autor":"Norbert Aepli, Switzerland (User:Noebu)","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2012-03-07_Motorshow_Geneva_4550.JPG"},
       "do_sprawdzenia": ["przyspieszenie", "masa"],
       "ciekawostka": "Jako pierwsze auto elektryczne zdobył tytuł Europejskiego Samochodu Roku."
     },
@@ -695,7 +695,7 @@
       "masa": 1195,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-i3.webp","autor":"Rutger van der Maar","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:2013_BMW_i3_front.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Jego kabinę zbudowano z tworzywa wzmocnionego włóknem węglowym."
     },
@@ -713,7 +713,7 @@
       "masa": 1851,
       "cena": 244990,
       "cena_zrodlo": "rankomat.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"tesla-model-3.webp","autor":"iMoD Official","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Performance_front_view_04.png"},
       "do_sprawdzenia": [],
       "ciekawostka": "Miała się nazywać Model E, ale tę nazwę zablokował Ford."
     },
@@ -731,7 +731,7 @@
       "masa": 2033,
       "cena": 269990,
       "cena_zrodlo": "otomoto.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"tesla-model-y.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_MYLE_Festival_2025_DSC_9565.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W 2023 roku Model Y był najchętniej kupowanym autem na świecie."
     },
@@ -749,7 +749,7 @@
       "masa": 2162,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"tesla-model-s.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Tesla_Model_S_Plaid_Autofr%C3%BChling_Ulm_IMG_9278_(cropped).jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Nazwa Plaid to żart z filmu „Kosmiczne jaja”, w którym była prędkością większą od światła."
     },
@@ -767,7 +767,7 @@
       "masa": 580,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-126.webp","autor":"Tony Harrison","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:1973_Fiat_126_IMG_7855.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Wszyscy w Polsce mówili na niego „Maluch”, a w 1997 roku stało się to jego oficjalną nazwą."
     },
@@ -785,7 +785,7 @@
       "masa": 970,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"polski-fiat-125p.webp","autor":"SuperTank17","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Polski_Fiat_125p_1500,_produced_between_october_1968_and_may_1973,_in_Krak%C3%B3w_(3).jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "W 1973 roku pod Wrocławiem pobił rekord świata w jeździe na 50 000 km."
     },
@@ -803,7 +803,7 @@
       "masa": 1140,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fso-polonez.webp","autor":"Dawid783","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Classic_Moto_Show_2014_(136).JPG"},
       "do_sprawdzenia": ["moc", "vmax"],
       "ciekawostka": "Nazwę wybrano w konkursie ogłoszonym przez gazetę „Życie Warszawy”."
     },
@@ -821,7 +821,7 @@
       "masa": 950,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fso-syrena-105.webp","autor":"SnajperCB","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Syrena_105.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "W latach 70. Syrenę 105 produkowano już nie w Warszawie, a w Bielsku-Białej."
     },
@@ -839,7 +839,7 @@
       "masa": 1360,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fso-warszawa-m-20.webp","autor":"Travelarz","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:FSO_Warszawa_M-20_(2)_PMS14.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Była licencyjną wersją radzieckiej Pobiedy."
     },
@@ -857,7 +857,7 @@
       "masa": 615,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"trabant-601.webp","autor":"Mick from England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Trabant._East_German_2_Stroke_-_Flickr_-_mick_-_Lumix.jpg"},
       "do_sprawdzenia": ["moc", "vmax"],
       "ciekawostka": "Panele nadwozia zrobiono z duroplastu, czyli żywicy wzmacnianej odpadami bawełny."
     },
@@ -875,7 +875,7 @@
       "masa": 920,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"wartburg-353-w.webp","autor":"Pitak","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Brown_Wartburg_353_(1983)_seen_in_Jas%C5%82o,_Poland_(2).jpg"},
       "do_sprawdzenia": ["rok"],
       "ciekawostka": "Nazwę dostał po zamku Wartburg w Eisenach, mieście, w którym go produkowano."
     },
@@ -893,7 +893,7 @@
       "masa": 955,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lada-2101.webp","autor":"Alexander Porubin","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:%D0%92%D0%90%D0%97-2101.jpg"},
       "do_sprawdzenia": ["moc"],
       "ciekawostka": "Powstała na bazie Fiata 124."
     },
@@ -911,7 +911,7 @@
       "masa": 885,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-120-l.webp","autor":"Fiver, der Hellseher","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:%C5%A0koda_120_LS_(side).jpg"},
       "do_sprawdzenia": ["vmax", "masa"],
       "ciekawostka": "Silnik ma z tyłu, a bagażnik z przodu."
     },
@@ -929,7 +929,7 @@
       "masa": 730,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-garbus.webp","autor":"Alfvanbeem","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:1954_VW_Beetle_AL-60-27_P3.jpg"},
       "do_sprawdzenia": ["rok"],
       "ciekawostka": "Łącznie powstało ponad 21 milionów Garbusów, ostatni w 2003 roku w Meksyku."
     },
@@ -947,7 +947,7 @@
       "masa": 810,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-i-gti.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1979_Volkswagen_Golf_GTi_1.6_Front.jpg"},
       "do_sprawdzenia": ["przyspieszenie", "vmax"],
       "ciekawostka": "Gałka zmiany biegów miała kształt piłki golfowej."
     },
@@ -965,7 +965,7 @@
       "masa": 495,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"citroen-2cv.webp","autor":"先従隗始","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_2CV_Type_A_(22022010215).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Miał przejechać przez zaorane pole z koszem jajek tak, żeby żadne się nie stłukło."
     },
@@ -983,7 +983,7 @@
       "masa": 1215,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"citroen-ds.webp","autor":"Charles01","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Citroen_DS_19_1957.JPG"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "W 1962 roku prezydent de Gaulle uciekł takim autem z zamachu, mimo przestrzelonych opon."
     },
@@ -1001,7 +1001,7 @@
       "masa": 617,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mini-mini.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1959_Morris_Mini-Minor_850cc_Front_(1).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Żeby zaoszczędzić miejsce, silnik ustawiono w poprzek, a skrzynię biegów umieszczono pod nim."
     },
@@ -1019,7 +1019,7 @@
       "masa": 540,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-model-t.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Ford_Model_T_Touring_(1909)_Classic-Gala_2021_1X7A0211.jpg"},
       "do_sprawdzenia": ["vmax", "masa"],
       "ciekawostka": "Powstało ponad 15 milionów sztuk tego modelu."
     },
@@ -1037,7 +1037,7 @@
       "masa": 1295,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-300-sl.webp","autor":"Charles01","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Mercedes_Benz_300SL_gullwing_1954_2993cc.jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Drzwi otwierają się do góry, bo przez wysoką ramę zwykłe by się nie zmieściły."
     },
@@ -1055,7 +1055,7 @@
       "masa": 1340,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-190-e-evolution-ii.webp","autor":"Matti Blume","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Techno_Classica_2018,_Essen_(IMG_9212).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Zbudowano tylko około 500 sztuk, żeby Mercedes mógł wystawić go w wyścigach DTM."
     },
@@ -1073,7 +1073,7 @@
       "masa": 960,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-carrera-rs.webp","autor":"The Car Spy","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Chelsea_Auto_Legends_2012_(7949625434).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jego tylny spoiler nazywany jest „kaczym kuprem”."
     },
@@ -1091,7 +1091,7 @@
       "masa": 1292,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-miura.webp","autor":"Herranderssvensson","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1968_Lamborghini_Miura_P400.jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Nazwę dostało po słynnej hiszpańskiej hodowli byków do walki."
     },
@@ -1109,7 +1109,7 @@
       "masa": 1065,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-countach.webp","autor":"Matthew Lamb","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:FoS20162016_0623_090034AA_(27250796354).jpg"},
       "do_sprawdzenia": ["vmax", "masa"],
       "ciekawostka": "Nazwa to okrzyk zachwytu w dialekcie z Piemontu."
     },
@@ -1127,7 +1127,7 @@
       "masa": 1300,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m1.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_E26_Retro_Classics_2020_IMG_0299.jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Miało je budować Lamborghini, ale przez kłopoty włoskiej firmy plan upadł."
     },
@@ -1145,7 +1145,7 @@
       "masa": 1290,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-quattro.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1984_Audi_Quattro_%22Los_Angeles_Olympics%22_in_Alpine_White,_front_right.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W 1981 roku Michèle Mouton wygrała nim Rajd San Remo jako pierwsza kobieta w historii mistrzostw świata."
     },
@@ -1163,7 +1163,7 @@
       "masa": 1250,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lancia-delta-hf-integrale.webp","autor":"Tony Harrison from Farnborough, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Auto_Italia_Spring_car_day_Brooklands_May_2010_IMG_9170_(4570978542)_(2).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Rajdowe Delty dały Lancii sześć tytułów mistrza świata z rzędu."
     },
@@ -1181,7 +1181,7 @@
       "masa": 910,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"peugeot-205-gti.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1991_Peugeot_205_GTi_1.9_Front.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Rajdowy krewny, 205 T16, zdobył dla Peugeota mistrzostwo świata w 1985 i 1986 roku."
     },
@@ -1199,7 +1199,7 @@
       "masa": 1220,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-sierra-rs-cosworth.webp","autor":"DieselFordMondeo","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1986_Ford_Sierra_RS_Cosworth_-_2.0_(204PS)_petrol_manual_-_2025-05-05,_front_right.jpg"},
       "do_sprawdzenia": ["przyspieszenie"]
     },
     {
@@ -1216,7 +1216,7 @@
       "masa": 1200,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m3-e30.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1988_BMW_M3_in_Greenpoint,_front_right.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Powstało po to, żeby BMW mogło wystawić je w wyścigach aut turystycznych."
     },
@@ -1234,7 +1234,7 @@
       "masa": 1400,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"opel-calibra-turbo.webp","autor":"user:mod1337","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Opel_Calibra_front_20071212.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Wyścigowa Calibra z silnikiem V6 wygrała w 1996 roku serię ITC, następczynię DTM."
     },
@@ -1252,7 +1252,7 @@
       "masa": 1280,
       "cena": 199900,
       "cena_zrodlo": "auto-swiat.pl, rok modelowy 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-gr-yaris.webp","autor":"Sokrates 399","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:GR2VL.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jej silnik ma tylko trzy cylindry."
     },
@@ -1270,7 +1270,7 @@
       "masa": 1495,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-gr-supra.webp","autor":"先従隗始","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Toyota_3BA-DB22-ZTRW_Supra_SZ-R_(21112717351).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Powstała razem z BMW Z4, a silnik ma od BMW."
     },
@@ -1288,7 +1288,7 @@
       "masa": 1240,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-gt86.webp","autor":"NSX-Racer","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:GT86-Seite.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Ma bliźniaka: to Subaru BRZ."
     },
@@ -1306,7 +1306,7 @@
       "masa": 1454,
       "cena": 154490,
       "cena_zrodlo": "autokatalog.pl, lipiec 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-viii-gti.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_GTI_Facelift_DSC_7803.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -1323,7 +1323,7 @@
       "masa": 1548,
       "cena": 179190,
       "cena_zrodlo": "autokatalog.pl, lipiec 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-viii-r.webp","autor":"© M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:VW_Golf_R_(VIII,_Facelift)_%E2%80%93_f_06102025.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -1340,7 +1340,7 @@
       "masa": 1476,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-vii-r.webp","autor":"Gogodance","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Golf_R_mk7_side_view.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -1357,7 +1357,7 @@
       "masa": 1336,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-v-gti.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2005_Volkswagen_Golf_GTi_2.0_Front.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -1374,7 +1374,7 @@
       "masa": 1477,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-iv-r32.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_IV_R32_Classic-Days_2022_IMG_7038.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Jako pierwsze seryjne auto na świecie mógł mieć dwusprzęgłową skrzynię DSG."
     },
@@ -1392,7 +1392,7 @@
       "masa": 1730,
       "cena": 372500,
       "cena_zrodlo": "otomoto.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m2.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_G87_M2_1X7A6662.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -1409,7 +1409,7 @@
       "masa": 1495,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m3-e46.webp","autor":"Damian B Oh","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_E46_M3_Phoenix_Yellow_(1).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jego lżejsza odmiana CSL miała dach z włókna węglowego."
     },
@@ -1427,7 +1427,7 @@
       "masa": 1580,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m3-e92.webp","autor":"IFCAR","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:2009_BMW_M3_coupe.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -1444,7 +1444,7 @@
       "masa": 1795,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m5-e39.webp","autor":"IFCAR","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:01-03_BMW_M5.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Było to pierwsze M5 z silnikiem V8."
     },
@@ -1462,7 +1462,7 @@
       "masa": 1755,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m5-e60.webp","autor":"Bull-Doser","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:2007_BMW_M5.JPG"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "To jedyna generacja M5 z silnikiem V10."
     },
@@ -1480,7 +1480,7 @@
       "masa": 2435,
       "cena": 680000,
       "cena_zrodlo": "auto-swiat.pl, cena na start sprzedaży",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-m5-g90.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:BMW_M5_(G90)_Auto_Zuerich_2024_DSC_6680.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "To pierwsze M5, które można ładować z gniazdka."
     },
@@ -1498,7 +1498,7 @@
       "masa": 1540,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-i8.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2017_BMW_i8_(30412).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Mimo wyglądu supersamochodu jego silnik spalinowy ma tylko trzy cylindry."
     },
@@ -1516,7 +1516,7 @@
       "masa": 1585,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-z8.webp","autor":"Retired electrician","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Moscow_car_show_2026-07-31_2000_BMW_Z8_03.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jeździł nim James Bond w filmie „Świat to za mało”."
     },
@@ -1534,7 +1534,7 @@
       "masa": 1635,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-amg-a-45-s.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2020_Mercedes-AMG_A_45_S_4MATIC%2B_Automatic_2.0_Front.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "W chwili premiery miał najmocniejszy seryjny silnik czterocylindrowy na świecie."
     },
@@ -1552,7 +1552,7 @@
       "masa": 2560,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-amg-g-63.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Mercedes-AMG_G_63_4MATIC_Automatic_4.0_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Klasa G od początku, czyli od 1979 roku, powstaje w Grazu w Austrii."
     },
@@ -1570,7 +1570,7 @@
       "masa": 1620,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-sls-amg.webp","autor":"MrWalkr","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2010_Mercedes-Benz_SLS_AMG_Silver.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "To pierwsze auto, które AMG opracowało samodzielnie od zera."
     },
@@ -1588,7 +1588,7 @@
       "masa": 1768,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-slr-mclaren.webp","autor":"Retired electrician","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Moscow_car_show_2026-07-31_2005_Mercedes_SLR_McLaren_02.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Budowano go w Anglii, w siedzibie McLarena w Woking."
     },
@@ -1606,7 +1606,7 @@
       "masa": 1540,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-amg-gt-black-series.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_Black_Series_1X7A6590.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W listopadzie 2020 roku pobił rekord Nürburgringu dla aut seryjnych."
     },
@@ -1624,7 +1624,7 @@
       "masa": 1695,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mercedes-amg-one.webp","autor":"Matti Blume","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:IAA_2021,_Munich_(IAA10151).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jego silnik pochodzi z bolidu Formuły 1."
     },
@@ -1642,7 +1642,7 @@
       "masa": 1595,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-rs-2-avant.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1994_Audi_RS2_Avant_in_Silver,_front_left.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Powstało we współpracy z Porsche i było składane w fabryce tej firmy."
     },
@@ -1660,7 +1660,7 @@
       "masa": 2355,
       "cena": 510000,
       "cena_zrodlo": "autokatalog.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-rs-5.webp","autor":"© M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Audi_RS_5_Avant_(B10)_%E2%80%93_f_21082026.jpg"},
       "do_sprawdzenia": ["vmax", "masa"]
     },
     {
@@ -1677,7 +1677,7 @@
       "masa": 2075,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-rs-6-avant.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Audi_RS6_Avant_C8_1X7A0305.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -1694,7 +1694,7 @@
       "masa": 1560,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-r8.webp","autor":"ilikewaffles11","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Audi_R8_4.2_FSI_Quattro_(8587423208).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jeździł nim Tony Stark w filmie „Iron Man”."
     },
@@ -1712,7 +1712,7 @@
       "masa": 1204,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-civic-type-r-ep3.webp","autor":"FotoSleuth","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Honda_Civic_Type_R_(41363493012).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Produkowano go w Anglii, w fabryce Hondy w Swindon."
     },
@@ -1730,7 +1730,7 @@
       "masa": 1380,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-civic-type-r-fk8.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_Type-R,_Front_Right,_09-19-2021.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "W 2017 roku pobił rekord Nürburgringu dla aut z napędem na przód."
     },
@@ -1748,7 +1748,7 @@
       "masa": 1260,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-s2000.webp","autor":"Rick Flores from USA","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:15-DSC_1544_(53525467508).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Powstała na 50. urodziny Hondy."
     },
@@ -1766,7 +1766,7 @@
       "masa": 1370,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-nsx.webp","autor":"Rutger van der Maar","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Honda_NSX_(49238098958).jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "W dopracowaniu jej prowadzenia pomagał Ayrton Senna."
     },
@@ -1784,7 +1784,7 @@
       "masa": 975,
       "cena": 145300,
       "cena_zrodlo": "autoblog.spidersweb.pl, rok modelowy 2027",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mazda-mx-5.webp","autor":"Stefan Brending (2eight)","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:2016_Photokina_-_Mazda_-_by_2eight_-_DSC6603.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Według Księgi Guinnessa to najlepiej sprzedający się dwumiejscowy roadster w historii."
     },
@@ -1802,7 +1802,7 @@
       "masa": 1350,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mazda-rx-8.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2004_Mazda_RX-8_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jej silnik nie ma tłoków: zamiast nich obracają się w nim trójkątne wirniki."
     },
@@ -1820,7 +1820,7 @@
       "masa": 1740,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"nissan-gt-r.webp","autor":"Tokumeigakarinoaoshima","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2009_Nissan_GT-R_(CBA-R35)_front.JPG"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Każdy jego silnik składał ręcznie jeden mistrz, po japońsku zwany „takumi”."
     },
@@ -1838,7 +1838,7 @@
       "masa": 1560,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"nissan-skyline-gt-r-r34.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1999_Nissan_Skyline_(R34)_GT-R_IMG_4990.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Jeździł nim Brian O’Conner w filmie „Za szybcy, za wściekli”."
     },
@@ -1856,7 +1856,7 @@
       "masa": 1360,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mitsubishi-lancer-evolution-vi.webp","autor":"Mark van Seeters","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_Evolution_VI_IMG_2077.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Tommi Mäkinen zdobył w Lancerach cztery tytuły rajdowego mistrza świata z rzędu."
     },
@@ -1874,7 +1874,7 @@
       "masa": 1524,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-focus-rs.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2017_Ford_Focus_RS_2.3.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Miał fabryczny tryb do driftu."
     },
@@ -1892,7 +1892,7 @@
       "masa": 1187,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-fiesta-st.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Ford_Fiesta_ST-2_Turbo_1.5_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Przy spokojnej jeździe potrafi wyłączyć jeden ze swoich trzech cylindrów."
     },
@@ -1910,7 +1910,7 @@
       "masa": 1735,
       "cena": 303500,
       "cena_zrodlo": "auto-swiat.pl, start sprzedaży",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-mustang-gt.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_GT_DSC_0731.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Pierwszego Mustanga pokazano w 1964 roku na wystawie światowej w Nowym Jorku."
     },
@@ -1928,7 +1928,7 @@
       "masa": 1429,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-i30-n.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Hyundai_i30_N_Performance_T-GDi_2.0_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Litera N pochodzi od koreańskiego Namyang i toru Nürburgring, gdzie rozwijano to auto."
     },
@@ -1946,7 +1946,7 @@
       "masa": 2200,
       "cena": 369900,
       "cena_zrodlo": "motonews.pl",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-ioniq-5-n.webp","autor":"Ethan Llamas","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2024_Hyundai_Ioniq_5_N_AWD_in_Performance_Blue,_front_right,_06-16-2024.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Choć jest elektryczny, potrafi udawać zmianę biegów i dźwięk silnika spalinowego."
     },
@@ -1964,7 +1964,7 @@
       "masa": 1834,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"kia-stinger-gt.webp","autor":"Kevauto","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Kia_Stinger_GT2_3.3L_AWD_in_Hichroma_red_front_5.23.18.jpg"},
       "do_sprawdzenia": ["przyspieszenie"]
     },
     {
@@ -1981,7 +1981,7 @@
       "masa": 1683,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"cupra-formentor-vz5.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Cupra_Formentor_VZ5_Auto_Zuerich_2021_IMG_0568.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Formentor to nazwa przylądka na Majorce."
     },
@@ -1999,7 +1999,7 @@
       "masa": 1306,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"renault-megane-r-s-trophy-r.webp","autor":"MrWalkr","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Renault_Megane_RS_Trophy-R_FOS19.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W 2019 roku pobiło rekord Nürburgringu dla aut z napędem na przód."
     },
@@ -2017,7 +2017,7 @@
       "masa": 2121,
       "cena": 298900,
       "cena_zrodlo": "otomoto.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"alpine-a390.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Alpine_A390_IMG_4939_(cropped).jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -2034,7 +2034,7 @@
       "masa": 1620,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"alfa-romeo-giulia-quadrifoglio.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2018_Alfa_Romeo_Giulia_Quadrifoglio,_Greenwich,_CT_(front_left).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Quadrifoglio to czterolistna koniczyna, którą Alfa Romeo maluje na sportowych autach od 1923 roku."
     },
@@ -2052,7 +2052,7 @@
       "masa": 920,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"alfa-romeo-4c.webp","autor":"Norbert Aepli, Switzerland (User:Noebu)","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2011-03-04_Autosalon_Genf_1272.JPG"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Szkielet jej kabiny zrobiono z włókna węglowego."
     },
@@ -2070,7 +2070,7 @@
       "masa": 1250,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-boxster.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Porsche_986_(66677).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa to połączenie słów „boxer” i „roadster”."
     },
@@ -2088,7 +2088,7 @@
       "masa": 2220,
       "cena": 376000,
       "cena_zrodlo": "cennik porsche.com/poland za money.pl/otomoto.pl, 2026",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-macan.webp","autor":"JustAnotherCarDesigner","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Porsche_Macan_Turbo_Electric_001.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa pochodzi od indonezyjskiego słowa oznaczającego tygrysa."
     },
@@ -2106,7 +2106,7 @@
       "masa": 2295,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-taycan-turbo-s.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Porsche_Taycan_at_IAA_2019_IMG_0786.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Nazwa oznacza mniej więcej „żwawego młodego konia”."
     },
@@ -2124,7 +2124,7 @@
       "masa": 1520,
       "cena": 688000,
       "cena_zrodlo": "konfigurator/cennik porsche.com/poland, rok modelowy 2027",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-carrera.webp","autor":"Charles from Port Chester, New York","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_(992.2,_2025)_(54872769145).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Pierwsza 911 miała się nazywać 901, ale sprzeciwił się Peugeot."
     },
@@ -2142,7 +2142,7 @@
       "masa": 1479,
       "cena": 1119000,
       "cena_zrodlo": "konfigurator/cennik porsche.com/poland, rok modelowy 2027",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-gt3.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2025_Porsche_992_GT3_with_touring_package_DSC_2719.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -2159,7 +2159,7 @@
       "masa": 1725,
       "cena": 1373000,
       "cena_zrodlo": "konfigurator/cennik porsche.com/poland, rok modelowy 2027",
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-turbo-s.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2025_Porsche_992_Turbo_S_coupes_IAA_2025_DSC_1835.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -2176,7 +2176,7 @@
       "masa": 1450,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-959.webp","autor":"Andrew Basterfield","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Porsche_959_(53048657153).jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "W 1986 roku wygrało Rajd Paryż–Dakar."
     },
@@ -2194,7 +2194,7 @@
       "masa": 1380,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-carrera-gt.webp","autor":"BrokenSphere","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2005_silver_Porsche_Carrerra_GT_front.JPG"},
       "do_sprawdzenia": [],
       "ciekawostka": "Ma drewnianą gałkę zmiany biegów, która nawiązuje do wyścigowego Porsche 917."
     },
@@ -2212,7 +2212,7 @@
       "masa": 1675,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-918-spyder.webp","autor":"Ethan Llamas","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2015_Porsche_918_Spyder,_front_left,_06-08-2024.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W 2013 roku jako pierwsze seryjne auto przejechało Nürburgring w mniej niż 7 minut."
     },
@@ -2230,7 +2230,7 @@
       "masa": 2385,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bentley-continental-gt.webp","autor":"Norbert Aepli, Switzerland (User:Noebu)","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2005-03-04_Motorshow_Geneva_038.JPG"},
       "do_sprawdzenia": [],
       "ciekawostka": "Był pierwszym Bentleyem opracowanym od zera pod skrzydłami Volkswagena."
     },
@@ -2248,7 +2248,7 @@
       "masa": 2560,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"rolls-royce-phantom-vii.webp","autor":"Marcus Quigmire from Florida, USA","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Rolls_Royce_(962897566).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "W tylnych drzwiach ma schowane parasole."
     },
@@ -2266,7 +2266,7 @@
       "masa": 1480,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lexus-lfa.webp","autor":"MrWalkr","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2011_Lexus_LFA_Front.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Przy jego silniku i dźwięku pomagała Yamaha, znana też z instrumentów muzycznych."
     },
@@ -2284,7 +2284,7 @@
       "masa": 1506,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-testarossa.webp","autor":"Michael Price from Houston, USA","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:061_-_Ferrari_Testarossa_-_Flickr_-_Price-Photography.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa znaczy „czerwona głowa” i pochodzi od czerwonych pokryw silnika."
     },
@@ -2302,7 +2302,7 @@
       "masa": 1254,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-f40.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1990_Ferrari_F40_2.9_Front.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "To ostatnie Ferrari zatwierdzone osobiście przez Enzo Ferrariego."
     },
@@ -2320,7 +2320,7 @@
       "masa": 1350,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-f355.webp","autor":"Ed Callow","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Berlinetta.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa to zagadka: 3,5 litra pojemności i 5 zaworów na cylinder."
     },
@@ -2338,7 +2338,7 @@
       "masa": 1230,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-f50.webp","autor":"Alexandre Prévot from Nancy, France","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Ferrari_F50_(8705895157).jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Zbudowano dokładnie 349 sztuk."
     },
@@ -2356,7 +2356,7 @@
       "masa": 1480,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-enzo.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2003_Enzo_Ferrari_at_Greenwich_2018,_front_right.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Nazwano je imieniem założyciela firmy, Enzo Ferrariego."
     },
@@ -2374,7 +2374,7 @@
       "masa": 1565,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-458-italia.webp","autor":"Trans-nyan","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2014_Ferrari_458_Italia_Rosso_Scuderia_front_three_quarter.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Liczba w nazwie to 4,5 litra pojemności i 8 cylindrów."
     },
@@ -2392,7 +2392,7 @@
       "masa": 1585,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-laferrari.webp","autor":"Steven Straiton","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:2013_LaFerrari_reference_model_(29841531416).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "To pierwsza drogowa hybryda w ofercie Ferrari."
     },
@@ -2410,7 +2410,7 @@
       "masa": 1475,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-488-gtb.webp","autor":"Sicnag","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:2016_Ferrari_488_GTB_Berlinetta_(37618606270).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Liczba 488 to pojemność jednego cylindra w centymetrach sześciennych."
     },
@@ -2428,7 +2428,7 @@
       "masa": 1570,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-sf90-stradale.webp","autor":"Dylan Johnson","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Ferrari_SF90_Stradale.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwa uczciła 90-lecie wyścigowego zespołu Scuderia Ferrari."
     },
@@ -2446,7 +2446,7 @@
       "masa": 2170,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-purosangue.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2024_Ferrari_Purosangue_in_Grigio_Titanio,_front_left_(Miller).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "To pierwsze seryjne Ferrari z czworgiem drzwi."
     },
@@ -2464,7 +2464,7 @@
       "masa": 1576,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-diablo.webp","autor":"Mr.choppers","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1991_Lamborghini_Diablo_in_Midnight_Blue_Metallic,_front_left.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwę dostało po byku, który zasłynął walką w XIX wieku."
     },
@@ -2482,7 +2482,7 @@
       "masa": 1841,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-murcielago.webp","autor":"Norbert Aepli, Switzerland (User:Noebu)","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2005-03-04_Motorshow_Geneva_049.JPG"},
       "do_sprawdzenia": [],
       "ciekawostka": "Nazwa to po hiszpańsku „nietoperz”, a nosił ją słynny byk."
     },
@@ -2500,7 +2500,7 @@
       "masa": 1520,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-gallardo.webp","autor":"Trans-nyan","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2006_Lamborghini_Gallardo_Coupe_Red_front_three_quarter.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Nazwę dostało po hiszpańskiej rasie byków do walki."
     },
@@ -2518,7 +2518,7 @@
       "masa": 1575,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-aventador.webp","autor":"Norbert Aepli, Switzerland (User:Noebu)","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2011-03-04_Autosalon_Genf_1230.JPG"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -2535,7 +2535,7 @@
       "masa": 1553,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-huracan.webp","autor":"Edvvc from London, UK","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:2015_Lamborghini_Huracan_LP610-4_(19884965832).jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Takim autem włoska policja woziła narządy do przeszczepów."
     },
@@ -2553,7 +2553,7 @@
       "masa": 2200,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-urus.webp","autor":"Kevauto","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2019_Lamborghini_Urus,_front_7.20.19.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Nazwa pochodzi od tura, wymarłego przodka krów."
     },
@@ -2571,7 +2571,7 @@
       "masa": 1772,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-revuelto.webp","autor":"Calreyn88","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2023_Lamborghini_Revuelto_3.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -2588,7 +2588,7 @@
       "masa": 1690,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lamborghini-temerario.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Lamborghini_Temerario_MYLE_Festival_2025_DSC_9643.jpg"},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Jego silnik kręci się aż do 10 000 obrotów na minutę."
     },
@@ -2606,7 +2606,7 @@
       "masa": 1138,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mclaren-f1.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1995_McLaren_F1_in_Orange_Kandy,_front_right.jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Kierowca siedzi na środku, a pasażerowie po obu jego stronach."
     },
@@ -2624,7 +2624,7 @@
       "masa": 1490,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mclaren-p1.webp","autor":"Chelsea Jay","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2014_McLaren_P1_3.8.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Zbudowano tylko 375 sztuk dla klientów."
     },
@@ -2642,7 +2642,7 @@
       "masa": 1620,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bugatti-eb110-gt.webp","autor":"Mr.choppers","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1993_Bugatti_EB110_GT_in_Grigio_Scuro,_front_left_(Miller).jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Nazwa uczciła 110. urodziny Ettore Bugattiego."
     },
@@ -2660,7 +2660,7 @@
       "masa": 1888,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bugatti-veyron.webp","autor":"Mr.choppers","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2006_Bugatti_Veyron_16.4_in_Dark_Blue_and_Black,_front_right.jpg"},
       "do_sprawdzenia": [],
       "ciekawostka": "Żeby się nie przegrzał, ma aż dziesięć chłodnic."
     },
@@ -2678,7 +2678,7 @@
       "masa": 1996,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bugatti-chiron.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2018_Bugatti_Chiron_in_Exposed_Blue_Carbon,_front_right.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Nazwano go na cześć kierowcy wyścigowego Louisa Chirona."
     },
@@ -2696,7 +2696,7 @@
       "masa": 1995,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bugatti-tourbillon.webp","autor":"Francisco Antunes from Manchester, United Kingdom","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Bugatti_Tourbillon_(53863936597).jpg"},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Nazwa pochodzi od mechanizmu w luksusowych zegarkach, a jego zegary zrobili szwajcarscy zegarmistrzowie."
     },
@@ -2714,7 +2714,7 @@
       "masa": 2300,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"rimac-nevera.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_front_right.jpg"},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Nevera to nazwa nagłej burzy nad Adriatykiem."
     },
@@ -2732,7 +2732,7 @@
       "masa": 1498,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mclaren-artura.webp","autor":"Kevauto","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2023_McLaren_Artura,_front_10.27.23.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -2749,7 +2749,7 @@
       "masa": 1470,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-296-gtb.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2022_Ferrari_296_GTB_1.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -2766,7 +2766,7 @@
       "masa": 1744,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-812-superfast.webp","autor":"Harvey Bold","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2019_Ferrari_812_Superfast_-_6496cc_6.5_(800PS)_Petrol_-_Giallo_Modena_-_01-2025,_Front.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -2783,7 +2783,7 @@
       "masa": 1475,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"maserati-mc20.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2023_Maserati_MC20_in_Digital_Mint,_front_right.jpg"},
       "do_sprawdzenia": ["masa"]
     },
     {
@@ -2800,7 +2800,7 @@
       "masa": 1190,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-iv.webp","autor":"DieselFordMondeo","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1998_Volkswagen_Golf_S_1.4_(Front).jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
     },
     {
@@ -2817,7 +2817,7 @@
       "masa": 1395,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-passat-b5.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2004_Volkswagen_Passat_GLS_TDI_in_Black,_Front_Left,_08-01-2022.jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
     },
     {
@@ -2834,7 +2834,7 @@
       "masa": 1430,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"audi-a4-b6.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2002_Audi_A4_1.8T_Quattro_in_Light_Silver_Metallic,_Front_Right,_05-29-2022.jpg"},
       "do_sprawdzenia": ["vmax"]
     },
     {
@@ -2851,7 +2851,7 @@
       "masa": 1430,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-seria-3-e46.webp","autor":"IFCAR","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:02-05_BMW_325i_sedan.jpg"},
       "do_sprawdzenia": []
     },
     {
@@ -2868,7 +2868,7 @@
       "masa": 1110,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"opel-astra-g.webp","autor":"Mr.choppers","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2002_Opel_Astra_1.6_Comfort_5-door_in_Star_Silver,_front_right.jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
     },
     {
@@ -2885,7 +2885,7 @@
       "masa": 980,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"opel-corsa-c.webp","autor":"StockyPics","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Man_driving_a_car_(22627037394).jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
     },
     {
@@ -2902,7 +2902,7 @@
       "masa": 1070,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-fabia-i.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2001_Skoda_Fabia_Comfort_8V_1.4_Front.jpg"},
       "do_sprawdzenia": ["przyspieszenie"]
     },
     {
@@ -2919,7 +2919,7 @@
       "masa": 820,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-yaris-i.webp","autor":"Mic from Reading - Berkshire, United Kingdom","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Dublin,_Co._Dublin_-_Ireland_(9707706953).jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie"]
     },
     {
@@ -2936,7 +2936,7 @@
       "masa": 950,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"peugeot-206.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2000_Peugeot_206_LX_1.4_Front.jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie"]
     },
     {
@@ -2953,7 +2953,7 @@
       "masa": 1250,
       "cena": null,
       "cena_zrodlo": null,
-      "obrazek": null,
+      "zdjecie": {"zrodlo":"commons","plik":"honda-civic-viii.webp","autor":"M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Honda_Civic_(VIII)_%E2%80%93_Frontansicht,_13._Juni_2011,_Wuppertal.jpg"},
       "do_sprawdzenia": ["vmax", "przyspieszenie"]
     }
   ]
