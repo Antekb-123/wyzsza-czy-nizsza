@@ -4,7 +4,7 @@ import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { Maskotka } from '../swiat/Maskotka'
 import { dzienPolski } from '../gra/czas'
 import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, paryDnia, punktyZ } from '../gra/dzien'
-import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
+import { dlugaData, nazwaDnia } from '../gra/kalendarz'
 import { ileDni } from '../gra/udostepnij'
 import { Neon } from './Neon'
 import { Odliczanie } from './Odliczanie'
@@ -59,7 +59,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, 
       <div className="flex flex-col gap-3 malutki:gap-2">
         <section aria-labelledby="wyscig-dnia" className="ramka-led mx-1 px-4 pt-3 pb-3 text-center malutki:pt-2 malutki:pb-1">
           <h2 id="wyscig-dnia" className="text-5xl leading-none tytul text-akcent niski:text-4xl">
-            {T.ekranStartu.wyscig}{numerWyscigu(dzis)}
+            {T.ekranStartu.wyscigDnia}
           </h2>
           <p className="mt-1 text-lg leading-tight">
             {nazwaDnia(dzis)} <span className="text-przygaszony">· {dlugaData(dzis)}</span>

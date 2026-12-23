@@ -23,7 +23,7 @@ export function ObrazekWyniku({ data, przebieg, seria, onZamknij }: Props) {
     narysujWynik(format, { data, przebieg, seria }).then(
       (blob) => {
         if (!aktualny) return
-        const plik = new File([blob], `wyscig-${numerWyscigu(data)}-${format.replace(':', 'x')}.png`, { type: 'image/png' })
+        const plik = new File([blob], `wyscig-dnia-${numerWyscigu(data)}-${format.replace(':', 'x')}.png`, { type: 'image/png' })
         adres = URL.createObjectURL(blob)
         setGotowy({ format, plik, adres })
       },

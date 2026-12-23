@@ -71,7 +71,7 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onOferta, onMenu }
                   type="button"
                   onClick={() => (zamkniety ? onOferta() : onDzien(data))}
                   title={`${nazwaDnia(data)}, ${stan}`}
-                  aria-label={T.archiwum.wyscig(numerWyscigu(data), dlugaData(data), nazwaDnia(data), stan)}
+                  aria-label={T.archiwum.wyscig(dlugaData(data), nazwaDnia(data), stan)}
                   aria-current={data === dzis ? 'date' : undefined}
                   className={`flex min-h-14 w-full cursor-pointer flex-col items-center pt-1 leading-tight hover:brightness-125 ${koniec ? 'bg-[#14532d]' : 'bg-powierzchnia'} ${data === dzis ? 'outline-2 -outline-offset-2 outline-akcent' : ''}`}
                 >

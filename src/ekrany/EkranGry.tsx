@@ -6,7 +6,7 @@ import { malyRuch, zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
 import { czyPremia, czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, type Przejazd, ujawnij, uzyjPodpowiedzi, wartosc, zaWolno } from '../gra/zasady'
-import { limitCzasu, startPary, zapiszStart } from '../gra/limit'
+import { CZYTANIE, limitCzasu, startPary, zapiszStart } from '../gra/limit'
 import { premieZ } from '../gra/dzien'
 import { szerokoscNapisu } from '../gra/litery'
 import { czyNagrywanie } from '../gra/nagrywanie'
@@ -18,7 +18,7 @@ import { Pauza } from './Pauza'
 import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
 import { Obrotomierz, Wyswietlacz } from './Wyswietlacz'
-import { Swiatla } from './Swiatla'
+import { Swiatla, SwiatlaCzytania } from './Swiatla'
 import { ZegarGry } from './ZegarGry'
 import { T } from '../teksty'
 
@@ -121,11 +121,12 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
     if (faza === 'pytanie') setBieg((b) => b && { ...b, od: b.od + Date.now() - (b.stop ?? Date.now()), stop: null })
   }
 
-  // Czas rusza, gdy karta skończy wjeżdżać, a gracz ją widzi.
+  // Gdy karta skończy wjeżdżać, a gracz ją widzi, ma najpierw chwilę na czytanie. `od` to koniec czytania, czyli start czasu.
   const rusz = useEffectEvent((para: string) => {
-    const od = Date.now()
+    const teraz = Date.now()
+    const od = teraz + CZYTANIE
     if (wyscig) zapiszStart(wyscig, gra.przebieg.length, od)
-    setBieg({ para, od, stop: pauza ? od : null })
+    setBieg({ para, od, stop: pauza ? teraz : null })
   })
   const zapisanyStart = useEffectEvent(() => (wyscig ? startPary(wyscig, gra.przebieg.length) : null))
   useEffect(() => {
@@ -162,6 +163,7 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
   const wybierz = (wybor: Odpowiedz) => {
     if (faza !== 'pytanie' || pauza || odpowiedziana.current === prawe.id) return
     const teraz = Date.now()
+    // Odpowiedź w trakcie czytania liczy się jako natychmiastowa.
     const czas = limit === null ? null : biegPary ? Math.max(0, teraz - biegPary.od) : 0
     if (limit !== null && czas! >= limit) return koniecPary() // kliknięcie spóźnione o ułamek sekundy
     dzwiek.swiatla(krokSwiatel)
@@ -267,7 +269,11 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
 
         <div className={`gra-pytanie ${zLimitem ? 'gra-limit' : ''}`}>
           {zLimitem && <Paliwo od={biegPary?.od ?? null} stop={biegPary?.stop ?? null} limit={limit} onKoniec={koniecPary} />}
-          <Swiatla stan={gra.zaWolno ? 'zle' : faza === 'odliczanie' ? 'start' : (wynik ?? 'zgaszone')} krok={krokSwiatel} />
+          {zLimitem && faza === 'pytanie' ? (
+            <SwiatlaCzytania od={biegPary?.od ?? null} stop={biegPary?.stop ?? null} />
+          ) : (
+            <Swiatla stan={gra.zaWolno ? 'zle' : faza === 'odliczanie' ? 'start' : (wynik ?? 'zgaszone')} krok={krokSwiatel} />
+          )}
           <div className="gra-tresc">
             <h1 className="tytul">
               {prawe.marka} {prawe.model}

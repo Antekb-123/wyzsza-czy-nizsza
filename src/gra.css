@@ -213,6 +213,10 @@
   .swiatla-start i {
     animation: zapal 1ms both;
   }
+  .swiatla-czytanie i:first-child {
+    --swiatlo: #ff3b4e;
+  }
+  .swiatla .swieci,
   .swiatla-dobrze i:last-child,
   .swiatla-zle i:last-child {
     background: var(--swiatlo);

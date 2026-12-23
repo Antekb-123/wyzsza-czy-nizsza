@@ -3,7 +3,7 @@ import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
 import { czyKoniec, czytajSerie, czytajWyscig, dobreZ, ILE_PAR, premieZ, punktyZ, sredniCzas } from '../gra/dzien'
-import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
+import { dlugaData, nazwaDnia } from '../gra/kalendarz'
 import type { Przejazd, Runda } from '../gra/zasady'
 import { Maskotka } from '../swiat/Maskotka'
 import { Ciekawostka } from './Ciekawostka'
@@ -47,7 +47,7 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
         <PrzyciskDzwieku />
       </div>
       <section>
-        <h1 className="pr-10 text-5xl leading-none tytul text-akcent">{T.ekranDnia.wyscig}{numerWyscigu(data)}</h1>
+        <h1 className="pr-10 text-5xl leading-none tytul text-akcent">{T.ekranDnia.wyscigDnia}</h1>
         <p className="mt-1 text-lg leading-tight">
           {nazwaDnia(data)} <span className="text-przygaszony">· {dlugaData(data)}</span>
         </p>
@@ -82,7 +82,7 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
         <UdostepnijWyscig data={data} przebieg={przebieg} seria={archiwum ? 0 : czytajSerie(data)} />
         {dzis !== data && !(dzisiejszy && czyKoniec(dzisiejszy)) ? (
           <button type="button" onClick={onNowe} className="przycisk min-h-16 text-3xl tytul">
-            {T.ekranDnia.jedzWWyscigu}{numerWyscigu(dzis)}
+            {T.ekranDnia.jedzWDzisiejszym}
           </button>
         ) : (
           <p className="text-center text-lg">

@@ -1,6 +1,6 @@
 // Obrazek z wynikiem wyścigu dnia, w tym samym świecie co gra.
 import { dobreZ, ILE_PAR, premieZ } from '../gra/dzien'
-import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
+import { dlugaData, krotkaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import { ileDni, link } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
 import { narysujMalucha, SZER, WYS } from '../swiat/maluch'
@@ -31,7 +31,7 @@ type Wynik = { data: string; przebieg: Przejazd[]; seria: number }
 export async function narysujWynik(format: Format, { data, przebieg, seria }: Wynik): Promise<Blob> {
   const f = FORMATY[format]
   const { p, ctx } = plotno(SZEROKOSC, f.wys)
-  await document.fonts.load('100px "Jersey 25"', 'WyścigŻółćąęńśź#0123')
+  await document.fonts.load('100px "Jersey 25"', 'WyścigŻółćąęńśź#0123456789·')
   ctx.imageSmoothingEnabled = false
 
   // miasto i tor
@@ -80,7 +80,7 @@ export async function narysujWynik(format: Format, { data, przebieg, seria }: Wy
     napis(T.obrazek.czyNizsza, 112, srodek, f.tytul + 125, '#e2fbff', '#0a9fd0')
   }
 
-  napis(T.obrazek.wyscig(numerWyscigu(data)), format === '9:16' ? 110 : 84, srodek, f.wyscig, '#ffd23f')
+  napis(T.obrazek.wyscig(numerWyscigu(data), krotkaData(data)), 84, srodek, f.wyscig, '#ffd23f')
   napis(`${nazwaDnia(data)} · ${dlugaData(data)}`, 46, srodek, f.wyscig + (format === '9:16' ? 80 : 62), '#c3bbea')
   const komplet = dobreZ(przebieg) === ILE_PAR
   const premie = premieZ(przebieg)

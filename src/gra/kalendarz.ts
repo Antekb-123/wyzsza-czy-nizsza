@@ -30,6 +30,9 @@ const DLUGA = new Intl.DateTimeFormat(JEZYK, { weekday: 'long', day: 'numeric', 
 /** Np. „środa, 23 grudnia”. */
 export const dlugaData = (data: string) => DLUGA.format(Date.parse(data))
 
+/** Np. „24.12”. */
+export const krotkaData = (data: string) => `${data.slice(8)}.${data.slice(5, 7)}`
+
 const MIESIAC = new Intl.DateTimeFormat(JEZYK, { month: 'long', year: 'numeric', timeZone: 'UTC' })
 /** Np. „grudzień 2026” dla „2026-12”. */
 export const nazwaMiesiaca = (miesiac: string) => MIESIAC.format(Date.parse(`${miesiac}-01`))

@@ -1,11 +1,12 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
+import { useTeraz } from '../efekty/zegar'
 import { KONCOWKA } from '../gra/limit'
 import { T } from '../teksty'
 import { Wyswietlacz } from './Wyswietlacz'
 
 type Props = {
-  od: number | null // kiedy ruszył czas; null = karta jeszcze wjeżdża
+  od: number | null // kiedy ruszył czas albo ruszy, gdy gracz jeszcze czyta; null = karta wjeżdża
   stop: number | null // kiedy stanął (odpowiedź albo pauza)
   limit: number
   onKoniec: () => void
@@ -13,18 +14,12 @@ type Props = {
 
 /** Wskaźnik paliwa: opróżnia się, dopóki gracz nie odpowie. Liczy od stałej chwili, więc nie spóźnia się w tle. */
 export function Paliwo({ od, stop, limit, onKoniec }: Props) {
-  const [teraz, setTeraz] = useState(() => Date.now())
   const biegnie = od !== null && stop === null
+  const teraz = useTeraz(biegnie)
   const zostalo = od === null ? limit : Math.min(limit, Math.max(0, od + limit - (stop ?? Math.max(teraz, od))))
   const sekundy = Math.ceil(zostalo / 1000)
   const malo = zostalo <= KONCOWKA
   const pusto = biegnie && zostalo === 0
-
-  useEffect(() => {
-    if (!biegnie) return
-    const zegar = setInterval(() => setTeraz(Date.now()), 100)
-    return () => clearInterval(zegar)
-  }, [biegnie])
 
   const zakoncz = useEffectEvent(onKoniec)
   useEffect(() => {

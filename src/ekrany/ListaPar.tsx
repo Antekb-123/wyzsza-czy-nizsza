@@ -59,7 +59,7 @@ export function ListaPar({ pary, przebieg }: Props) {
                     {jazda.wybor === null ? (
                       <strong className="ml-2 whitespace-nowrap text-akcent">{T.limit.zaWolno}</strong>
                     ) : (
-                      jazda.czas !== undefined && <span className="ml-2 whitespace-nowrap">{naSekundy(jazda.czas)}</span>
+                      jazda.czas !== undefined && <span className="ml-2 whitespace-nowrap">{jazda.czas === 0 ? T.limit.przedZielonym : naSekundy(jazda.czas)}</span>
                     )}
                     {czyPremia(jazda) && <strong className="ml-2 whitespace-nowrap text-[#6fdcff]">{T.limit.premia}</strong>}
                   </span>
