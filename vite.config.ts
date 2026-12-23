@@ -30,7 +30,7 @@ export default defineConfig({
         globIgnores: ['auta/**'],
         runtimeCaching: [
           {
-            urlPattern: /\/auta\/[^/]+\.webp$/,
+            urlPattern: /\/auta\/(duze\/)?[^/]+\.webp$/,
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'zdjecia', expiration: { maxEntries: 400 } },
           },

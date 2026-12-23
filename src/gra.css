@@ -188,16 +188,19 @@
   }
   .karta-foto {
     position: relative;
-    flex: 0 0 64%;
+    flex: 0 0 68%;
     overflow: hidden;
-    background: linear-gradient(168deg, var(--marka), color-mix(in srgb, var(--marka) 40%, var(--karta)));
+    background: color-mix(in srgb, var(--marka) 35%, var(--karta));
   }
-  /* Dół zdjęcia płynnie przechodzi w tło karty. */
+  .karta-foto:has(.kadr) {
+    background: var(--karta);
+  }
+  /* Jedyny efekt na zdjęciu: cienki gradient na samym dole, przechodzący w tło karty. */
   .karta-foto::after {
     content: '';
     position: absolute;
     inset: auto 0 -1px;
-    height: 24%;
+    height: 14%;
     background: linear-gradient(transparent, var(--karta));
     pointer-events: none;
   }
@@ -232,7 +235,7 @@
     color: var(--color-tlo);
   }
   .karta-dane {
-    --liczba: min(56 * var(--s), 34cqh, 50cqw / var(--szer-wartosci));
+    --liczba: min(56 * var(--s), 26cqh, 50cqw / var(--szer-wartosci));
     display: flex;
     flex: 1;
     align-items: center;
@@ -252,7 +255,7 @@
   }
   /* Nazwa dostaje całe miejsce, które zostaje obok wartości. */
   .karta-model {
-    font-size: min(44 * var(--s), 22cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+    font-size: min(44 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
     line-height: 0.95;
     white-space: nowrap;
   }
@@ -310,7 +313,7 @@
     .gra .karta-auta {
       height: auto;
       max-height: 100%;
-      aspect-ratio: 1 / 1.05;
+      aspect-ratio: 1 / 0.86;
     }
     .gra-pytanie {
       flex-direction: column;
@@ -346,10 +349,10 @@
       font-size: max(13px, 18 * var(--s));
     }
     .karta-dane {
-      --liczba: min(84 * var(--s), 30cqh, 50cqw / var(--szer-wartosci));
+      --liczba: min(84 * var(--s), 24cqh, 50cqw / var(--szer-wartosci));
     }
     .karta-model {
-      font-size: min(58 * var(--s), 22cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+      font-size: min(58 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
     }
     .karta-marka {
       font-size: max(10px, 15 * var(--s));
@@ -404,36 +407,18 @@
     inset: 0;
     overflow: hidden;
   }
-  .kadr-tlo {
-    position: absolute;
-    inset: -8%;
-    width: 116%;
-    max-width: none;
-    height: 116%;
-    object-fit: cover;
-    filter: blur(16px) brightness(0.6);
-  }
   .kadr-zdjecie {
     /* Szerokość, przy której okno 16:9 mieści się w ramce… */
     --okno: calc(min(100cqw, 100cqh * 16 / 9) * var(--zoom));
-    /* …i najwyżej 6% więcej (tyle ma zapas wokół auta), jeśli dzięki temu zdjęcie wypełni całą ramkę. */
-    --w: max(var(--okno), min(max(100cqw, 100cqh * var(--proporcje)), var(--okno) * 1.06));
+    /* …i najwyżej 20% więcej, żeby zdjęcie wypełniło całą ramkę. Dalej już ucinałoby auto,
+       więc wtedy po bokach zostaje gładkie tło karty. */
+    --w: max(var(--okno), min(max(100cqw, 100cqh * var(--proporcje)), var(--okno) * 1.2));
     --h: calc(var(--w) / var(--proporcje));
-    --lewo: clamp(min(0px, 100cqw - var(--w)), 50cqw - var(--w) * var(--kx), max(0px, 100cqw - var(--w)));
-    --gora: clamp(min(0px, 100cqh - var(--h)), 50cqh - var(--h) * var(--ky), max(0px, 100cqh - var(--h)));
-    /* Brzeg zdjęcia rozpływa się tylko tam, gdzie widać go w ramce. */
-    --zl: clamp(0px, var(--lewo) * 99, var(--w) * 0.08);
-    --zp: clamp(0px, (100cqw - var(--w) - var(--lewo)) * 99, var(--w) * 0.08);
-    --zg: clamp(0px, var(--gora) * 99, var(--h) * 0.12);
-    --zd: clamp(0px, (100cqh - var(--h) - var(--gora)) * 99, var(--h) * 0.12);
     position: absolute;
-    top: var(--gora);
-    left: var(--lewo);
+    top: clamp(min(0px, 100cqh - var(--h)), 50cqh - var(--h) * var(--ky), max(0px, 100cqh - var(--h)));
+    left: clamp(min(0px, 100cqw - var(--w)), 50cqw - var(--w) * var(--kx), max(0px, 100cqw - var(--w)));
     width: var(--w);
     max-width: none;
     height: var(--h);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--zl), #000 calc(100% - var(--zp)), transparent),
-      linear-gradient(transparent, #000 var(--zg), #000 calc(100% - var(--zd)), transparent);
-    mask-composite: intersect;
   }
 }

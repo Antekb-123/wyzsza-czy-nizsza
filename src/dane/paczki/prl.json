@@ -16,7 +16,7 @@
       "masa": 950,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fso-syrena-100.webp","autor":"Dawid Skwarczeński","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Classic_Moto_Show_2015_111.jpg","proporcje":1.333,"do_wymiany":"słupki z łańcuchem zasłaniają koło"},
+      "zdjecie": {"zrodlo":"commons","plik":"fso-syrena-100.webp","autor":"Dawid Skwarczeński","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Classic_Moto_Show_2015_111.jpg","proporcje":1.333,"szerokosc":1600,"do_wymiany":"słupki z łańcuchem zasłaniają koło"},
       "kadr": {"x": 48.7, "y": 53.6, "zoom": 0.77, "niepewny": true},
       "do_sprawdzenia": ["vmax", "masa"]
     },
@@ -34,7 +34,7 @@
       "masa": 950,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fso-syrena-104.webp","autor":"Cezary Piwowarski","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Syrena_104.JPG","proporcje":1.538},
+      "zdjecie": {"zrodlo":"commons","plik":"fso-syrena-104.webp","autor":"Cezary Piwowarski","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Syrena_104.JPG","proporcje":1.538,"szerokosc":1600},
       "kadr": {"x": 51.4, "y": 48.6, "zoom": 0.99},
       "do_sprawdzenia": ["vmax", "masa"]
     },
@@ -52,7 +52,7 @@
       "masa": 1365,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fso-warszawa-223.webp","autor":"Pitak","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:FSO_Warszawa_223_Jaslo1.JPG","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"fso-warszawa-223.webp","autor":"Pitak","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:FSO_Warszawa_223_Jaslo1.JPG","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 52, "y": 51.5, "zoom": 0.99, "niepewny": true},
       "do_sprawdzenia": ["vmax"]
     },
@@ -70,7 +70,7 @@
       "masa": 1490,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"nysa-522.webp","autor":"Dwxn","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Krakowskie_Klasyki_Noc%C4%85_-_rozpocz%C4%99cie_sezonu_2023_20230525_192256_19.jpg","proporcje":1.774},
+      "zdjecie": {"zrodlo":"commons","plik":"nysa-522.webp","autor":"Dwxn","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Krakowskie_Klasyki_Noc%C4%85_-_rozpocz%C4%99cie_sezonu_2023_20230525_192256_19.jpg","proporcje":1.776,"szerokosc":1600},
       "kadr": {"x": 46.8, "y": 57.3, "zoom": 1.17, "niepewny": true},
       "do_sprawdzenia": ["vmax", "masa", "rok"]
     },
@@ -88,7 +88,7 @@
       "masa": 1350,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fsc-zuk.webp","autor":"Jakub \"Flyz1\" Maciejewski","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:FSC_%C5%BBuk_A-03_-_Muzeum_w_Nieborowie.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"fsc-zuk.webp","autor":"Jakub \"Flyz1\" Maciejewski","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:FSC_%C5%BBuk_A-03_-_Muzeum_w_Nieborowie.jpg","proporcje":1.502,"szerokosc":1600},
       "kadr": {"x": 49.5, "y": 54.5, "zoom": 1.1, "niepewny": true},
       "do_sprawdzenia": ["vmax", "masa", "rok", "moc"]
     },
@@ -106,7 +106,7 @@
       "masa": 472,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"mikrus-mr-300.webp","autor":"Kerim44","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Muzeum_techniki_sn_(5).jpg","proporcje":1.507},
+      "zdjecie": {"zrodlo":"commons","plik":"mikrus-mr-300.webp","autor":"Kerim44","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Muzeum_techniki_sn_(5).jpg","proporcje":1.505,"szerokosc":1600},
       "kadr": {"x": 50.6, "y": 47.9, "zoom": 0.91, "niepewny": true},
       "do_sprawdzenia": [],
       "ciekawostka": "Zbudowano tylko około 1700 sztuk tego polskiego mikrosamochodu."
@@ -125,7 +125,7 @@
       "masa": 620,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"trabant-p50.webp","autor":"Rene Schwietzke from Jena, Germany","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:34._DKW-Treffen_in_Garitz_2010_-_Flickr_-_ReneS.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"trabant-p50.webp","autor":"Rene Schwietzke from Jena, Germany","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:34._DKW-Treffen_in_Garitz_2010_-_Flickr_-_ReneS.jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 48.4, "y": 50.3, "zoom": 1.07},
       "do_sprawdzenia": [],
       "ciekawostka": "Nazwę Trabant, czyli „satelita”, wybrano w czasach lotu pierwszego Sputnika."
@@ -144,7 +144,7 @@
       "masa": 960,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"wartburg-311.webp","autor":"Torsten Maue","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1._Magdeburger_Oldtimertag_(5743550733).jpg","proporcje":1.493},
+      "zdjecie": {"zrodlo":"commons","plik":"wartburg-311.webp","autor":"Torsten Maue","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1._Magdeburger_Oldtimertag_(5743550733).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 49.8, "y": 48.7, "zoom": 1.17},
       "do_sprawdzenia": ["moc", "vmax"]
     },
@@ -162,7 +162,7 @@
       "masa": 900,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"wartburg-1-3.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1990_Wartburg_1.3_Front.jpg","proporcje":1.891,"do_wymiany":"stojak zasłania tylne koło, plakat na szybie"},
+      "zdjecie": {"zrodlo":"commons","plik":"wartburg-1-3.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1990_Wartburg_1.3_Front.jpg","proporcje":1.893,"szerokosc":1600,"do_wymiany":"stojak zasłania tylne koło, plakat na szybie"},
       "kadr": {"x": 50.4, "y": 50.9, "zoom": 1.03, "niepewny": true},
       "do_sprawdzenia": ["vmax"]
     },
@@ -180,7 +180,7 @@
       "masa": 755,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"skoda-1000-mb.webp","autor":"János Tamás","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Blue_%C5%A0koda_1000_MB_at_the_Szocialista_J%C3%A1m%C5%B1ipar_Gy%C3%B6ngyszemei_2008.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-1000-mb.webp","autor":"János Tamás","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Blue_%C5%A0koda_1000_MB_at_the_Szocialista_J%C3%A1m%C5%B1ipar_Gy%C3%B6ngyszemei_2008.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 49.2, "y": 53.3, "zoom": 1.11},
       "do_sprawdzenia": ["masa"],
       "ciekawostka": "Litery MB pochodzą od miasta Mladá Boleslav, w którym ją produkowano."
@@ -199,7 +199,7 @@
       "masa": 805,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"skoda-100.webp","autor":"Harold","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_%C5%A0koda_100.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-100.webp","autor":"Harold","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_%C5%A0koda_100.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 50.4, "y": 47.5, "zoom": 0.85},
       "do_sprawdzenia": ["moc", "vmax", "masa"]
     },
@@ -217,7 +217,7 @@
       "masa": 855,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"skoda-105.webp","autor":"Ludek","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Skoda_105_L_front.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-105.webp","autor":"Ludek","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Skoda_105_L_front.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 51.1, "y": 46.4, "zoom": 0.9},
       "do_sprawdzenia": ["vmax", "masa"]
     },
@@ -235,7 +235,7 @@
       "masa": 840,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"skoda-favorit.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1993_Skoda_Favorit_LXi_Plus_1.3_Front.jpg","proporcje":1.747},
+      "zdjecie": {"zrodlo":"commons","plik":"skoda-favorit.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1993_Skoda_Favorit_LXi_Plus_1.3_Front.jpg","proporcje":1.747,"szerokosc":1600},
       "kadr": {"x": 50.3, "y": 51.3, "zoom": 1.02},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Jej nadwozie narysowało włoskie studio Bertone."
@@ -254,7 +254,7 @@
       "masa": 900,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"dacia-1300.webp","autor":"Gwafton","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Dacia_1300_1977_Bulldogtreffen_2012.JPG","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"dacia-1300.webp","autor":"Gwafton","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Dacia_1300_1977_Bulldogtreffen_2012.JPG","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 44.9, "y": 51.3, "zoom": 1.02},
       "do_sprawdzenia": [],
       "ciekawostka": "Była licencyjną wersją Renault 12."
@@ -273,7 +273,7 @@
       "masa": 640,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"zastava-750.webp","autor":"Mark Ahsmann","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:20130603_Split_071.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"zastava-750.webp","autor":"Mark Ahsmann","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:20130603_Split_071.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 49.6, "y": 47.9, "zoom": 0.78},
       "do_sprawdzenia": ["moc", "vmax", "masa"],
       "ciekawostka": "Była licencyjną wersją Fiata 600."
@@ -292,7 +292,7 @@
       "masa": 835,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"zastava-1100.webp","autor":"Starie","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Zastava_101_Confort_-20071006.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"zastava-1100.webp","autor":"Starie","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Zastava_101_Confort_-20071006.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 50.8, "zoom": 0.81},
       "do_sprawdzenia": ["vmax", "masa"],
       "ciekawostka": "Powstała na bazie Fiata 128."
@@ -311,7 +311,7 @@
       "masa": 990,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"moskwicz-408.webp","autor":"Torsten Maue","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:OMMMA_2011_Impressionen_(6108847875).jpg","proporcje":1.493},
+      "zdjecie": {"zrodlo":"commons","plik":"moskwicz-408.webp","autor":"Torsten Maue","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:OMMMA_2011_Impressionen_(6108847875).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 51, "zoom": 1.04},
       "do_sprawdzenia": ["masa"]
     },
@@ -329,7 +329,7 @@
       "masa": 1045,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"moskwicz-412.webp","autor":"Dmitry Makeev","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Moskvitch-412_izh_in_Elektrostal._img_01.jpg","proporcje":1.455},
+      "zdjecie": {"zrodlo":"commons","plik":"moskwicz-412.webp","autor":"Dmitry Makeev","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Moskvitch-412_izh_in_Elektrostal._img_01.jpg","proporcje":1.455,"szerokosc":1200},
       "kadr": {"x": 49.8, "y": 51.8, "zoom": 0.89},
       "do_sprawdzenia": ["vmax"]
     },
@@ -347,7 +347,7 @@
       "masa": 780,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"zaporozec-968.webp","autor":"Schreibschaf","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:ZAZ_968.jpg","proporcje":1.493},
+      "zdjecie": {"zrodlo":"commons","plik":"zaporozec-968.webp","autor":"Schreibschaf","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:ZAZ_968.jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 50.3, "y": 52.4, "zoom": 1.1},
       "do_sprawdzenia": [],
       "ciekawostka": "Silnik V4 chłodzony powietrzem miał z tyłu."
@@ -366,7 +366,7 @@
       "masa": 1460,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"wolga-21.webp","autor":"ilikewaffles11","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Gaz_M21_Volga_(17747592445).jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"wolga-21.webp","autor":"ilikewaffles11","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Gaz_M21_Volga_(17747592445).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 48.4, "y": 46.8, "zoom": 1.1},
       "do_sprawdzenia": ["vmax", "masa"]
     },
@@ -384,7 +384,7 @@
       "masa": 1420,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"wolga-24.webp","autor":"Владислав 501","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:AB-DV-98.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"wolga-24.webp","autor":"Владислав 501","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:AB-DV-98.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 49.4, "y": 56.9, "zoom": 1.06},
       "do_sprawdzenia": ["vmax", "masa", "moc"]
     },
@@ -402,7 +402,7 @@
       "masa": 1150,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"lada-niva.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1983_Lada_Niva_in_Orange,_front_left_(Brooklyn).jpg","proporcje":1.481},
+      "zdjecie": {"zrodlo":"commons","plik":"lada-niva.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1983_Lada_Niva_in_Orange,_front_left_(Brooklyn).jpg","proporcje":1.481,"szerokosc":1600},
       "kadr": {"x": 51.3, "y": 52, "zoom": 0.99, "niepewny": true},
       "do_sprawdzenia": []
     },
@@ -420,7 +420,7 @@
       "masa": 900,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"lada-samara.webp","autor":"MrMoskvichok","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:1987_VAZ-2108_Olympic_red_front.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"lada-samara.webp","autor":"MrMoskvichok","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:1987_VAZ-2108_Olympic_red_front.jpg","proporcje":1.333,"szerokosc":1600,"do_wymiany":"nieostre, choć plik jest duży"},
       "kadr": {"x": 53, "y": 51.6, "zoom": 1.11},
       "do_sprawdzenia": ["masa"]
     },
@@ -438,7 +438,7 @@
       "masa": 1030,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"lada-2107.webp","autor":"Throwawayacc222","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2012_VAZ_210740_silver_front.jpg","proporcje":1.597},
+      "zdjecie": {"zrodlo":"commons","plik":"lada-2107.webp","autor":"Throwawayacc222","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2012_VAZ_210740_silver_front.jpg","proporcje":1.595,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 49.1, "zoom": 0.93},
       "do_sprawdzenia": ["vmax", "masa"]
     },
@@ -456,7 +456,7 @@
       "masa": 1690,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"tatra-613.webp","autor":"dave_7","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1976TatraT-613.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"tatra-613.webp","autor":"dave_7","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1976TatraT-613.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 50.4, "y": 52.8, "zoom": 1.02},
       "do_sprawdzenia": [],
       "ciekawostka": "Jej nadwozie zaprojektowało włoskie studio Vignale."
@@ -475,7 +475,7 @@
       "masa": 1525,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"gaz-69.webp","autor":"Glunggenbauer","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:IMFT_6_2015_329.jpeg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"gaz-69.webp","autor":"Glunggenbauer","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:IMFT_6_2015_329.jpeg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 47, "y": 55, "zoom": 1.12, "niepewny": true},
       "do_sprawdzenia": ["masa"]
     }

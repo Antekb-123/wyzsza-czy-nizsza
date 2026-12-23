@@ -5,7 +5,8 @@ export type IdPaczki = 'wszystkie' | 'ulice' | 'klasyki' | 'super' | 'prl' | 'el
 
 // `plik` leży w folderze public/auta. Zdjęcie „wlasne” (np. render) nie ma podpisu z licencją.
 // `proporcje` = szerokość / wysokość, `do_wymiany` = co jest nie tak ze zdjęciem.
-type Plik = { plik: string; proporcje?: number; do_wymiany?: string }
+// `szerokosc` = szerokość większej wersji z folderu public/auta/duze (brak = jest tylko jedna wersja).
+type Plik = { plik: string; proporcje?: number; szerokosc?: number; do_wymiany?: string }
 export type Zdjecie = Plik &
   ({ zrodlo: 'commons'; autor: string; licencja: string; licencjaLink: string | null; link: string } | { zrodlo: 'wlasne' })
 

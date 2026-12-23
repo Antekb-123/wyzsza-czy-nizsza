@@ -217,8 +217,8 @@ export function Kadrowanie() {
             </div>
             <div className="flex flex-col gap-3">
               {[
-                ['Na telefonie', 2.5],
-                ['Na komputerze', 1.54],
+                ['Na telefonie', 2.2],
+                ['Na komputerze', 1.71],
               ].map(([nazwa, ksztalt]) => (
                 <figure key={nazwa}>
                   <figcaption className="mb-1 text-przygaszony">{nazwa}</figcaption>

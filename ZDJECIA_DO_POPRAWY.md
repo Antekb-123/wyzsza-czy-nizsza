@@ -4,9 +4,9 @@
 
 
 
-## Zdjęcia do wymiany (11)
+## Zdjęcia do wymiany (12)
 
-- **Ferrari 250 GTO (3.0 V12)**: zdjęcie z wyścigu, drugie auto tuż obok i numery startowe ([zdjęcie](https://commons.wikimedia.org/wiki/File:Goodwood_Revival_2012_-_Ferrari_250_GTO%60s_(7991993945).jpg))
+- **Ferrari 250 GTO (3.0 V12)**: mały plik (864 px), nieostre; do tego wyścig, drugie auto tuż obok i numery startowe ([zdjęcie](https://commons.wikimedia.org/wiki/File:Goodwood_Revival_2012_-_Ferrari_250_GTO%60s_(7991993945).jpg))
 - **Škoda Octavia RS (2.0 TSI po liftingu)**: na zdjęciu jest kombi ([zdjęcie](https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_IV_Combi_RS_Facelift_IAA_2025_DSC_2337.jpg))
 - **Mercedes-Benz Klasa C (C 200 sedan po liftingu)**: wersja sprzed liftingu 2026 ([zdjęcie](https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_W206_C180_Avantgarde_in_Mojave_Silver,_front_right,_07-10-2024.jpg))
 - **Toyota GR Supra (3.0)**: wersja SZ-R 2.0 zamiast 3.0 ([zdjęcie](https://commons.wikimedia.org/wiki/File:Toyota_3BA-DB22-ZTRW_Supra_SZ-R_(21112717351).jpg))
@@ -17,7 +17,12 @@
 - **Bugatti Tourbillon (8.3 V16 hybryda)**: przód auta jest ucięty ([zdjęcie](https://commons.wikimedia.org/wiki/File:Bugatti_Tourbillon_(53863936597).jpg))
 - **FSO Syrena 100 (0.7 dwusuw)**: słupki z łańcuchem zasłaniają koło ([zdjęcie](https://commons.wikimedia.org/wiki/File:Classic_Moto_Show_2015_111.jpg))
 - **Wartburg 1.3 (czterosuw)**: stojak zasłania tylne koło, plakat na szybie ([zdjęcie](https://commons.wikimedia.org/wiki/File:1990_Wartburg_1.3_Front.jpg))
+- **Łada Samara (1.3)**: nieostre, choć plik jest duży ([zdjęcie](https://commons.wikimedia.org/wiki/File:1987_VAZ-2108_Olympic_red_front.jpg))
 
-## Zdjęcia wątpliwe (0)
+## Zdjęcia wątpliwe (5)
 
-
+- **Fiat 500 (1.2)**: słaba jakość: trochę miękkie ([zdjęcie](https://commons.wikimedia.org/wiki/File:Fiat_500_front-1.jpg))
+- **Daewoo Lanos (1.5 8V)**: słaba jakość: trochę miękkie, najmniejszy plik po 250 GTO (1476 px) ([zdjęcie](https://commons.wikimedia.org/wiki/File:Daewoo_Lanos_front_20080110.jpg))
+- **BMW M5 E39 (4.9 V8)**: słaba jakość: trochę miękkie, widać szum ([zdjęcie](https://commons.wikimedia.org/wiki/File:01-03_BMW_M5.jpg))
+- **Ferrari F355 (3.5 V8)**: słaba jakość: przepalone i sztucznie wyostrzone ([zdjęcie](https://commons.wikimedia.org/wiki/File:Berlinetta.jpg))
+- **Lamborghini Huracán (5.2 V10)**: słaba jakość: trochę miękkie ([zdjęcie](https://commons.wikimedia.org/wiki/File:2015_Lamborghini_Huracan_LP610-4_(19884965832).jpg))

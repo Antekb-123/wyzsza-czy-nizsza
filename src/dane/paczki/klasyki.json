@@ -16,7 +16,7 @@
       "masa": 1315,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"jaguar-e-type.webp","autor":"Andrew Basterfield","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:1963_JAGUAR_E-TYPE_SERIES_1_(36693783345).jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"jaguar-e-type.webp","autor":"Andrew Basterfield","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:1963_JAGUAR_E-TYPE_SERIES_1_(36693783345).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 50.4, "y": 50.7, "zoom": 1.15},
       "do_sprawdzenia": ["przyspieszenie"]
     },
@@ -34,7 +34,7 @@
       "masa": 880,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"ferrari-250-gto.webp","autor":"PSParrot from England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Goodwood_Revival_2012_-_Ferrari_250_GTO%60s_(7991993945).jpg","proporcje":1.563,"do_wymiany":"zdjęcie z wyścigu, drugie auto tuż obok i numery startowe"},
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-250-gto.webp","autor":"PSParrot from England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Goodwood_Revival_2012_-_Ferrari_250_GTO%60s_(7991993945).jpg","proporcje":1.562,"szerokosc":864,"do_wymiany":"mały plik (864 px), nieostre; do tego wyścig, drugie auto tuż obok i numery startowe"},
       "kadr": {"x": 37.5, "y": 65.5, "zoom": 1.37, "niepewny": true},
       "do_sprawdzenia": ["vmax", "masa"],
       "ciekawostka": "Powstało tylko 36 sztuk i dziś to jedno z najdroższych aut świata."
@@ -53,7 +53,7 @@
       "masa": 1080,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"dino-246-gt.webp","autor":"No machine-readable author provided. Luc106 assumed (based on copyright claims).","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Dino_246-GT_Front_(cropped).jpg","proporcje":1.839},
+      "zdjecie": {"zrodlo":"commons","plik":"dino-246-gt.webp","autor":"No machine-readable author provided. Luc106 assumed (based on copyright claims).","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Dino_246-GT_Front_(cropped).jpg","proporcje":1.839,"szerokosc":1600},
       "kadr": {"x": 50.5, "y": 49.4, "zoom": 0.97},
       "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"],
       "ciekawostka": "Nazwa upamiętnia Alfredo „Dino” Ferrariego, zmarłego młodo syna Enzo."
@@ -72,7 +72,7 @@
       "masa": 1080,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"bmw-2002-turbo.webp","autor":"Spurzem - Lothar Spurzem","licencja":"CC BY-SA 2.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:BMW_2002_Turbo_(2008-06-28)_ret.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-2002-turbo.webp","autor":"Spurzem - Lothar Spurzem","licencja":"CC BY-SA 2.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:BMW_2002_Turbo_(2008-06-28)_ret.jpg","proporcje":1.501,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 51.1, "zoom": 1.04},
       "do_sprawdzenia": ["przyspieszenie", "masa"]
     },
@@ -90,7 +90,7 @@
       "masa": 850,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"porsche-356-a.webp","autor":"Lothar Spurzem (Spurzem)","licencja":"CC BY-SA 2.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Porsche_356_A_Convertible_1600_S,_Bj._1958-_2006-07-16.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-356-a.webp","autor":"Lothar Spurzem (Spurzem)","licencja":"CC BY-SA 2.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Porsche_356_A_Convertible_1600_S,_Bj._1958-_2006-07-16.jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 52.7, "y": 58.1, "zoom": 1.32},
       "do_sprawdzenia": ["vmax"]
     },
@@ -108,7 +108,7 @@
       "masa": 1140,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-turbo-930.webp","autor":"Sicnag","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1976_Porsche_911_Turbo_Carrera_(42871386680).jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"porsche-911-turbo-930.webp","autor":"Sicnag","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1976_Porsche_911_Turbo_Carrera_(42871386680).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 52.9, "y": 49.7, "zoom": 1.21},
       "do_sprawdzenia": ["przyspieszenie", "masa"]
     },
@@ -126,7 +126,7 @@
       "masa": 1120,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"toyota-2000gt.webp","autor":"Karrmann","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Eyes_on_Design_016.jpg","proporcje":1.814},
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-2000gt.webp","autor":"Karrmann","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Eyes_on_Design_016.jpg","proporcje":1.812,"szerokosc":1600},
       "kadr": {"x": 49.8, "y": 51.6, "zoom": 0.98},
       "do_sprawdzenia": ["vmax", "przyspieszenie"],
       "ciekawostka": "Jej otwarta wersja zagrała w filmie o Bondzie „Żyje się tylko dwa razy”."
@@ -145,7 +145,7 @@
       "masa": 1044,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"datsun-240z.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1972_Datsun_240Z_in_Pagoda_Red,_Front_Left,_06-17-2022.jpg","proporcje":1.932},
+      "zdjecie": {"zrodlo":"commons","plik":"datsun-240z.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1972_Datsun_240Z_in_Pagoda_Red,_Front_Left,_06-17-2022.jpg","proporcje":1.93,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 55.4, "zoom": 0.97},
       "do_sprawdzenia": ["vmax"]
     },
@@ -163,7 +163,7 @@
       "masa": 970,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"renault-5-turbo.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1981_Renault_5_Turbo.jpg","proporcje":1.493},
+      "zdjecie": {"zrodlo":"commons","plik":"renault-5-turbo.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1981_Renault_5_Turbo.jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 49.7, "y": 52.5, "zoom": 1.04},
       "do_sprawdzenia": []
     },
@@ -181,7 +181,7 @@
       "masa": 706,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"alpine-a110.webp","autor":"Berthold Werner","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Alpine_Renault_berlinette_BW_1.JPG","proporcje":1.498},
+      "zdjecie": {"zrodlo":"commons","plik":"alpine-a110.webp","autor":"Berthold Werner","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Alpine_Renault_berlinette_BW_1.JPG","proporcje":1.498,"szerokosc":1600},
       "kadr": {"x": 48.6, "y": 44.1, "zoom": 1.19},
       "do_sprawdzenia": ["moc", "vmax"]
     },
@@ -199,7 +199,7 @@
       "masa": 980,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"lancia-stratos.webp","autor":"Guywelch2000","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:1977_Lancia_Stratos_HF_Petersen_Museum_June_2026.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"lancia-stratos.webp","autor":"Guywelch2000","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:1977_Lancia_Stratos_HF_Petersen_Museum_June_2026.jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 50.3, "y": 53.6, "zoom": 1.12},
       "do_sprawdzenia": [],
       "ciekawostka": "Zdobyła rajdowe mistrzostwo świata trzy razy z rzędu, w latach 1974–1976."
@@ -218,7 +218,7 @@
       "masa": 1230,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"delorean-dmc-12.webp","autor":"LSDSL","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Delorean_dmc12_front.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"delorean-dmc-12.webp","autor":"LSDSL","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Delorean_dmc12_front.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 48.1, "y": 42.2, "zoom": 1.09},
       "do_sprawdzenia": ["vmax"],
       "ciekawostka": "Zagrał wehikuł czasu w filmie „Powrót do przyszłości”."
@@ -237,7 +237,7 @@
       "masa": 1502,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"aston-martin-db5.webp","autor":"Alexandre Prévot from Nancy, France","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5.jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"aston-martin-db5.webp","autor":"Alexandre Prévot from Nancy, France","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 56.9, "zoom": 1.1},
       "do_sprawdzenia": ["przyspieszenie"],
       "ciekawostka": "Jeździł nim James Bond w filmie „Goldfinger”."
@@ -256,7 +256,7 @@
       "masa": 499,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fiat-nuova-500.webp","autor":"DILIN","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Fiat_500_yellow.jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-nuova-500.webp","autor":"DILIN","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Fiat_500_yellow.jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 52.9, "y": 57.8, "zoom": 1.34},
       "do_sprawdzenia": ["vmax"]
     },
@@ -274,7 +274,7 @@
       "masa": 585,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"fiat-600.webp","autor":"_morgado","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Castelo_Branco_Classic_Auto_DSC_2640_(16912634733).jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-600.webp","autor":"_morgado","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Castelo_Branco_Classic_Auto_DSC_2640_(16912634733).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 49.5, "y": 54.7, "zoom": 1.12, "niepewny": true},
       "do_sprawdzenia": []
     },
@@ -292,7 +292,7 @@
       "masa": 1724,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"range-rover.webp","autor":"allen watkin from London, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Range_Rover_(1241369888).jpg","proporcje":1.493},
+      "zdjecie": {"zrodlo":"commons","plik":"range-rover.webp","autor":"allen watkin from London, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Range_Rover_(1241369888).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 51.2, "y": 49.9, "zoom": 0.85},
       "do_sprawdzenia": ["moc", "vmax", "masa"]
     },
@@ -310,7 +310,7 @@
       "masa": 1160,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"ferrari-288-gto.webp","autor":"Charles from Port Chester, New York","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Ferrari_288_GTO_(1985)_(52454701314).jpg","proporcje":1.501},
+      "zdjecie": {"zrodlo":"commons","plik":"ferrari-288-gto.webp","autor":"Charles from Port Chester, New York","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Ferrari_288_GTO_(1985)_(52454701314).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 51.1, "y": 51.5, "zoom": 1.22},
       "do_sprawdzenia": ["przyspieszenie"]
     },
@@ -328,7 +328,7 @@
       "masa": 1330,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"bmw-507.webp","autor":"Chelsea Jay","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1958_BMW_507_3.3_Front.jpg","proporcje":1.747},
+      "zdjecie": {"zrodlo":"commons","plik":"bmw-507.webp","autor":"Chelsea Jay","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1958_BMW_507_3.3_Front.jpg","proporcje":1.747,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 49.9, "zoom": 1.03},
       "do_sprawdzenia": ["vmax", "przyspieszenie"],
       "ciekawostka": "Takim autem jeździł Elvis Presley podczas służby wojskowej w Niemczech."
@@ -347,7 +347,7 @@
       "masa": 1300,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"audi-sport-quattro.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Audi_Sport_Quattro_Classic-Days_2022_IMG_7075.jpg","proporcje":1.575},
+      "zdjecie": {"zrodlo":"commons","plik":"audi-sport-quattro.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Audi_Sport_Quattro_Classic-Days_2022_IMG_7075.jpg","proporcje":1.575,"szerokosc":1600},
       "kadr": {"x": 54.3, "y": 56.9, "zoom": 1.11},
       "do_sprawdzenia": ["vmax", "przyspieszenie"]
     },
@@ -365,7 +365,7 @@
       "masa": 975,
       "cena": null,
       "cena_zrodlo": null,
-      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-t1.webp","autor":"Riley from Christchurch, New Zealand","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1955_Volkswagen_Type_2_(23644157370).jpg","proporcje":1.333},
+      "zdjecie": {"zrodlo":"commons","plik":"volkswagen-t1.webp","autor":"Riley from Christchurch, New Zealand","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1955_Volkswagen_Type_2_(23644157370).jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 49.8, "y": 52.9, "zoom": 0.86},
       "do_sprawdzenia": ["vmax", "masa"]
     }
