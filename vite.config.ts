@@ -22,10 +22,13 @@ export default defineConfig({
     zapisKadru(),
     podstrony(process.env.VITE_ADRES),
     VitePWA({
-      // Nowa wersja pobiera się w tle i włącza po zamknięciu gry, żeby nie przerwać rozgrywki.
-      registerType: 'prompt',
+      // Nowa wersja pobiera się w tle i włącza przy następnym otwarciu lub odświeżeniu, więc nie przerywa rozgrywki.
+      // Z 'prompt' czekała na zamknięcie wszystkich kart z grą i gracze widzieli stare wersje.
+      registerType: 'autoUpdate',
       injectRegister: 'script-defer',
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp}'],
         cleanupOutdatedCaches: true,
         // Zdjęcia ważą razem kilka megabajtów, więc zapisują się dopiero, gdy gracz je zobaczy.
