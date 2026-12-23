@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { podstrony } from './skrypty/podstrony.ts'
 import { zapisKadru } from './skrypty/zapis-kadru.ts'
 
 // Messenger i Discord potrzebują pełnego adresu obrazka podglądu. Vercel i Netlify podają adres same,
@@ -19,6 +20,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     zapisKadru(),
+    podstrony(process.env.VITE_ADRES),
     VitePWA({
       // Nowa wersja pobiera się w tle i włącza po zamknięciu gry, żeby nie przerwać rozgrywki.
       registerType: 'prompt',
@@ -27,7 +29,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp}'],
         cleanupOutdatedCaches: true,
         // Zdjęcia ważą razem kilka megabajtów, więc zapisują się dopiero, gdy gracz je zobaczy.
-        globIgnores: ['auta/**'],
+        // Podstrony aut są dla wyszukiwarek, więc też nie zajmują miejsca z góry i gra ich nie podmienia.
+        globIgnores: ['auta/**', 'auto/**', 'jak-grac/**'],
+        navigateFallbackDenylist: [/\/auto\//, /\/jak-grac\//],
         runtimeCaching: [
           {
             urlPattern: /\/auta\/(duze\/)?[^/]+\.webp$/,

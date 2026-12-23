@@ -5,7 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0b2b" />
-    <meta name="description" content="Które auto ma więcej koni? Zgaduj i pobij rekord." />
+    <meta name="description" content="Darmowa gra w przeglądarce. Dwa auta, jedno pytanie: które ma więcej koni, jest szybsze albo droższe? Codziennie nowy wyścig i ponad %ILE_AUT% aut." />
+    <link rel="canonical" href="%KANONICZNY%" />
 
     <!-- Dodawanie do ekranu głównego na iPhonie. Resztę bierze z manifestu. -->
     <link rel="apple-touch-icon" href="/ikony/apple-touch-icon.png" />
@@ -18,17 +19,21 @@
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Wyższa czy niższa" />
     <meta property="og:title" content="Wyższa czy niższa – gra o autach" />
-    <meta property="og:description" content="Dwa auta, jedno pytanie: które ma więcej? Codziennie nowy wyścig, 237 aut od Malucha po Bugatti." />
+    <meta property="og:description" content="Dwa auta, jedno pytanie: które ma więcej? Codziennie nowy wyścig i ponad %ILE_AUT% aut, od Malucha po Bugatti." />
     <meta property="og:url" content="%VITE_ADRES%" />
     <meta property="og:image" content="%VITE_ADRES%podglad.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Pikselowy Maluch i czerwone auto sportowe na starcie nocnego wyścigu. Maluch ma 23 KM, a drugie auto?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Wyższa czy niższa</title>
+    <title>Wyższa czy niższa: gra o autach. Które ma więcej koni?</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Wyższa czy niższa: gra o autach</h1>
+      <p>Gra potrzebuje JavaScriptu. Bez niego możesz zobaczyć <a href="./auto/">dane wszystkich aut</a> i <a href="./jak-grac/">zasady gry</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

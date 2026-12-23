@@ -72,7 +72,7 @@ const DOKUMENTY: Record<Dokument, Tresc> = {
       [
         '2. Co zapisuje gra',
         [
-          'Gra zapisuje w Twojej przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia, ustawienia, dzienny limit gier, decyzję o cookies i kod licencyjny. Nie wysyła ich na żaden serwer.',
+          'Gra zapisuje w Twojej przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia, ustawienia, dzienny limit gier, decyzję o cookies i kod licencyjny. Tych zapisów nie wysyła na żaden serwer.',
           'Postępy możesz skasować w Profilu. Kod i ustawienia znikną, gdy wyczyścisz dane strony w przeglądarce.',
           'Plik z postępami powstaje na Twoim urządzeniu i tylko Ty decydujesz, komu go dasz.',
         ],
@@ -89,12 +89,13 @@ const DOKUMENTY: Record<Dokument, Tresc> = {
         ],
       ],
       [
-        '5. Reklamy, cookies i statystyki',
+        '5. Reklamy, cookies, statystyki i zgłoszenia',
         [
           'W wersji darmowej mogą pojawiać się reklamy. Zanim załaduje się pierwsza, gra pyta, czy zgadzasz się na cookies do dobierania reklam. Bez Twojej zgody reklamy nie są dobierane do Ciebie i nie używają cookies reklamowych.',
           'Twoją decyzję gra zapisuje w przeglądarce na rok. Zmienisz ją w Profilu przyciskiem „Cookies i reklamy”. Wersja Bez limitu nie ma reklam ani tego pytania.',
           '[Uzupełnij przed włączeniem reklam: nazwa dostawcy, lista jego partnerów, jakie cookies zapisują i na jak długo. Sprawdź, czy dostawca naprawdę potrafi działać bez cookies.]',
-          'Gra nie zbiera teraz statystyk odwiedzin. [Uzupełnij przed ich włączeniem.]',
+          'Statystyki odwiedzin prowadzi Umami, bez cookies i bez rozpoznawania osób. Widać w nich np. liczbę wejść, skąd ktoś trafił na stronę, kraj, rodzaj urządzenia oraz to, czy wyścig został dojechany. [Usuń ten akapit, jeśli nie włączysz statystyk. Jeśli włączysz, dodaj link do polityki prywatności Umami i sprawdź podstawę prawną.]',
+          'Zgłoszenie błędu w danych trafia przez serwis Formspree: auto, wybrana kategoria i to, co wpiszesz. [Usuń, jeśli nie włączysz zgłoszeń. Jeśli włączysz, dodaj link do polityki prywatności Formspree i czas przechowywania.]',
         ],
       ],
       [

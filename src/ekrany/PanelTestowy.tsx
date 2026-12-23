@@ -1,3 +1,4 @@
+import { podglad } from '../gra/pomiar'
 import { czytajZgode, usunZgode } from '../gra/reklamy'
 import { czytajKod, GRY_DZIENNIE, ustawTest, ustawZuzyte, usunKod } from '../gra/sprzedaz'
 
@@ -28,6 +29,8 @@ export function PanelTestowy({ onZmiana }: { onZmiana: () => void }) {
         {czytajZgode() && skrot('Zapytaj znów o cookies', usunZgode)}
         {skrot('Wyłącz tryb testowy', () => ustawTest(false))}
       </div>
+      <h3 className="mt-4 text-xl leading-none tytul">Zdarzenia do statystyk od otwarcia strony</h3>
+      <p className="mt-1 text-lg leading-snug wrap-anywhere">{podglad.length ? podglad.slice(0, 12).join(' · ') : 'Jeszcze żadnych. Zagraj i wróć tutaj.'}</p>
     </section>
   )
 }

@@ -117,8 +117,10 @@ const LICZNIKI = {
   jokery: null,
 }
 
-export function nowaGra(auta: Auto[], kategorie: Kategoria[], naCzas = false): Gra {
-  const [lewe, ...talia] = potasuj(zDanymi(auta, kategorie))
+/** `pierwsze` = auto, od którego gra się zaczyna (np. z podstrony auta). */
+export function nowaGra(auta: Auto[], kategorie: Kategoria[], naCzas = false, pierwsze?: Auto): Gra {
+  const losowe = potasuj(zDanymi(auta, kategorie))
+  const [lewe, ...talia] = pierwsze ? [pierwsze, ...losowe.filter((a) => a !== pierwsze)] : losowe
   const runda = lewe && nastepnaRunda(lewe, talia, kategorie, { punkty: naCzas ? undefined : 0 })
   if (!runda) throw new Error('Za mało aut z danymi w tym trybie')
   // Na czas nie ma jokerów ani rosnącej trudności: trudnością jest zegar.

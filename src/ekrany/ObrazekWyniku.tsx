@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { type Format, FORMATY, narysujWynik } from '../efekty/obrazek'
 import { numerWyscigu } from '../gra/kalendarz'
+import { zdarzenie } from '../gra/pomiar'
 import { oknoUdostepniania } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
 
@@ -71,11 +72,14 @@ export function ObrazekWyniku({ data, przebieg, seria, onZamknij }: Props) {
         </div>
         {obraz && (
           <div className={`grid gap-2 ${mozna ? 'grid-cols-2' : ''}`}>
-            <a href={obraz.adres} download={obraz.plik.name} className="przycisk min-h-14 text-2xl leading-none tytul">
+            <a href={obraz.adres} download={obraz.plik.name} onClick={() => zdarzenie('udostepnij', { co: 'zapis obrazka' })} className="przycisk min-h-14 text-2xl leading-none tytul">
               Zapisz
             </a>
             {mozna && (
-              <button type="button" onClick={() => oknoUdostepniania(pliki)} className="przycisk przycisk-cyjan min-h-14 text-2xl leading-none tytul">
+              <button type="button" onClick={() => {
+                  zdarzenie('udostepnij', { co: 'obrazek' })
+                  oknoUdostepniania(pliki)
+                }} className="przycisk przycisk-cyjan min-h-14 text-2xl leading-none tytul">
                 Udostępnij
               </button>
             )}

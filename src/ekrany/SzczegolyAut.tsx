@@ -4,6 +4,7 @@ import type { Auto } from '../gra/typy'
 import { opisWersji } from '../gra/wersja'
 import { wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
+import { ZglosBlad } from './ZglosBlad'
 import { Kadr } from './Kadr'
 
 /** Zdjęcie i wszystkie znane dane auta. `pytanie` = kategoria, która ma być wyróżniona. */
@@ -44,6 +45,7 @@ function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
       </dl>
       {auto.cena_zrodlo && wartosc(auto, 'cena') !== null && <p className="mt-1 text-sm leading-tight text-przygaszony">Cena: {auto.cena_zrodlo}</p>}
       {auto.ciekawostka && <p className="mt-2 text-lg leading-snug">💡 {auto.ciekawostka}</p>}
+      <ZglosBlad auto={auto} pytanie={pytanie?.id} />
     </article>
   )
 }

@@ -317,7 +317,9 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"mitsubishi-pajero-evolution.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1998_Mitsubishi_Pajero_Evolution_in_Munich_Silver_Metallic,_front_left.jpg","proporcje":1.471,"szerokosc":1600},
       "kadr": {"x": 49.3, "y": 55.5, "zoom": 1},
-      "do_sprawdzenia": [],
+      "do_sprawdzenia": [
+        "moc"
+      ],
       "ciekawostka": "Powstał po to, żeby Mitsubishi mogło nim startować w Rajdzie Dakar."
     },
     {

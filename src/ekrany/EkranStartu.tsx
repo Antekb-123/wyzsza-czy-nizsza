@@ -8,9 +8,9 @@ import { Neon } from './Neon'
 import { Odliczanie } from './Odliczanie'
 import { useZegar } from './useZegar'
 
-type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void; onProfil: () => void; onGaraz: () => void; onArchiwum: () => void }
+type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void; onProfil: () => void; onGaraz: () => void; onArchiwum: () => void; onPomoc: () => void }
 
-export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, onArchiwum }: Props) {
+export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, onArchiwum, onPomoc }: Props) {
   const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
   const dzis = dzienPolski(chwila)
   const wyscig = czytajWyscig(dzis)
@@ -20,6 +20,14 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, 
   return (
     <main className="relative mx-auto flex min-h-[calc(100dvh-var(--reklama,0px))] max-w-md flex-col justify-between gap-3 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] niski:pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-0 sm:pb-5">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 flex">
+        <button
+          type="button"
+          onClick={onPomoc}
+          aria-label="Jak grać"
+          className="grid size-11 shrink-0 cursor-pointer place-items-center text-3xl leading-none tytul text-przygaszony hover:text-tekst"
+        >
+          ?
+        </button>
         <button
           type="button"
           onClick={onProfil}

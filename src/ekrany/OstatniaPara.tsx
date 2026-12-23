@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { type Runda, wartosc } from '../gra/zasady'
+import { SzczegolyAut } from './SzczegolyAut'
 
 /** Para, na której gracz się pomylił, z odsłoniętymi wartościami. */
 export function OstatniaPara({ lewe, prawe, kategoria }: Runda) {
+  const [otwarte, setOtwarte] = useState(false)
   return (
-    <dl className="mt-6 bg-powierzchnia px-5 py-3 text-xl niski:mt-3 niski:py-1">
+    <div className="mt-6 bg-powierzchnia px-5 py-3 text-xl niski:mt-3 niski:py-1">
+      <dl>
       {[lewe, prawe].map((auto) => (
         <div key={auto.id} className="flex items-baseline justify-between gap-4 py-1">
           <dt>
@@ -14,6 +18,11 @@ export function OstatniaPara({ lewe, prawe, kategoria }: Runda) {
           </dd>
         </div>
       ))}
-    </dl>
+      </dl>
+      <button type="button" onClick={() => setOtwarte(true)} className="-mb-2 min-h-11 cursor-pointer text-lg text-przygaszony underline underline-offset-4 hover:text-tekst">
+        Zobacz dane obu aut
+      </button>
+      {otwarte && <SzczegolyAut auta={[lewe, prawe]} pytanie={kategoria} onZamknij={() => setOtwarte(false)} />}
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useState } from 'react'
-import { PACZKI } from './dane/paczki'
+import { AUTA, PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
 import { Archiwum } from './ekrany/Archiwum'
 import { type Dokument, EkranDokumentu } from './ekrany/Dokumenty'
@@ -14,6 +14,7 @@ import { EkranStartu } from './ekrany/EkranStartu'
 import { Garaz } from './ekrany/Garaz'
 import { JakGrac } from './ekrany/JakGrac'
 import { OknoCookies } from './ekrany/OknoCookies'
+import { Pomoc } from './ekrany/Pomoc'
 import { Profil } from './ekrany/Profil'
 import { Reklamy } from './ekrany/Reklamy'
 import { Toast } from './ekrany/Toast'
@@ -25,16 +26,19 @@ import type { Tryb } from './gra/kategorie'
 import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
-import { czyDarmowa, czyTest, zuzyjGre } from './gra/sprzedaz'
+import { zdarzenie } from './gra/pomiar'
+import { dostepneTryby } from './gra/tryby'
+import { czyDarmowa, czyTest, ileGierZostalo, zuzyjGre } from './gra/sprzedaz'
 import { czyReklamy, czytajZgode } from './gra/reklamy'
 import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
-import type { Paczka } from './gra/typy'
+import type { Auto, Paczka } from './gra/typy'
 import { Tlo } from './swiat/Tlo'
-import { graZRund, nowaGra, type Gra, type Przejazd, type Runda } from './gra/zasady'
+import { graZRund, nowaGra, wartosc, type Gra, type Przejazd, type Runda } from './gra/zasady'
 
 type Ekran =
   | { typ: 'instrukcja' }
+  | { typ: 'pomoc' }
   | { typ: 'start' }
   | { typ: 'profil' }
   | { typ: 'zrodla' }
@@ -42,7 +46,7 @@ type Ekran =
   | { typ: 'archiwum'; miesiac: string }
   | { typ: 'paczki'; naCzas: boolean }
   | { typ: 'kategorie'; naCzas: boolean }
-  | { typ: 'gra'; tryb: Tryb }
+  | { typ: 'gra'; tryb: Tryb; pierwsze?: Auto }
   | { typ: 'koniec'; wynik: Wynik }
   | { typ: 'oferta'; skad: Ekran }
   | { typ: 'podziekowanie'; zakup: boolean }
@@ -56,7 +60,23 @@ const BEZ_REKLAM: Ekran['typ'][] = ['gra', 'graDnia', 'instrukcja', 'oferta', 'p
 /** Napis na przycisku powrotu. */
 const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: 'Profil', oferta: 'Bez limitu', archiwum: 'Archiwum', paczki: 'Paczki', start: 'Menu', instrukcja: 'Gra' }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? 'Wróć'
 
+// „Zagraj z tym autem” na podstronie auta otwiera grę z ?auto=lexus-lfa. Adres od razu czyścimy, żeby odświeżenie nie zaczynało od nowa.
+const zAdresu = new URL(window.location.href)
+const autoZAdresu = AUTA.find((a) => a.id === zAdresu.searchParams.get('auto'))
+if (autoZAdresu) {
+  zdarzenie('z_podstrony', { auto: autoZAdresu.id })
+  zAdresu.searchParams.delete('auto')
+  window.history.replaceState(null, '', zAdresu)
+}
+
+/** Gra bez końca, w której znaną wartość ma na początku podane auto. */
+function graZAutem(pierwsze: Auto): Ekran {
+  const tryb = dostepneTryby(PACZKI[0]).find((t) => t.id !== 'mix' && wartosc(pierwsze, t.kategorie[0].id) !== null)
+  return tryb && ileGierZostalo() > 0 ? { typ: 'gra', tryb, pierwsze } : { typ: 'start' }
+}
+
 function pierwszyEkran(): Ekran {
+  if (autoZAdresu && czytaj('zna-zasady')) return graZAutem(autoZAdresu)
   const start: Ekran = { typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }
   // Bezpośredni adres dokumentu, np. do wpisania u operatora płatności: ?strona=regulamin
   const strona = new URLSearchParams(window.location.search).get('strona')
@@ -100,7 +120,8 @@ export default function App() {
   }, [])
   const poInstrukcji = () => {
     zapisz('zna-zasady', '1')
-    menu()
+    if (autoZAdresu) idz(graZAutem(autoZAdresu))
+    else menu()
   }
 
   const pokazWynik = (wyscig: Wyscig) => {
@@ -154,8 +175,11 @@ export default function App() {
               idzNaGore({ typ: 'garaz' })
             }}
             onArchiwum={() => archiwum()}
+            onPomoc={() => idzNaGore({ typ: 'pomoc' })}
           />
         )
+      case 'pomoc':
+        return <Pomoc onMenu={menu} />
       case 'garaz':
         return <Garaz onMenu={menu} />
       case 'archiwum':
@@ -200,13 +224,16 @@ export default function App() {
           />
         )
       case 'gra': {
-        const { tryb } = ekran
+        const { tryb, pierwsze } = ekran
         const rekord = czytajRekord(tryb.id)
         return (
           <EkranGry
-            nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas)}
+            nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas, pierwsze)}
             rekord={rekord}
-            onPierwsza={zuzyjGre}
+            onPierwsza={() => {
+              zuzyjGre()
+              zdarzenie('gra_start', { tryb: tryb.naCzas ? 'na czas' : 'bez końca' })
+            }}
             onKoniec={(gra) => zakoncz(tryb, gra)}
             onMenu={menu}
           />
@@ -251,9 +278,13 @@ export default function App() {
           <EkranGry
             nowa={() => graZRund(pary, przebieg)}
             zIlu={ILE_PAR}
-            onOdpowiedz={(nowy) => zapiszPrzebieg(data, pary, nowy, odrabiany)}
+            onOdpowiedz={(nowy) => {
+              zapiszPrzebieg(data, pary, nowy, odrabiany)
+              if (nowy.length === 1 && !odrabiany) zdarzenie('wyscig_start')
+            }}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
+              if (!odrabiany) zdarzenie('wyscig_koniec', { punkty: gra.punkty })
               sprawdzOdznaki() // grę policzyło już zapiszPrzebieg
               setEkran({ typ: 'wynikDnia', data, pary, przebieg: gra.przebieg, archiwum: odrabiany, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
               window.scrollTo(0, 0)

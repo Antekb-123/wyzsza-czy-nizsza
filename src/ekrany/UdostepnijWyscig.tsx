@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { zdarzenie } from '../gra/pomiar'
 import { kopiuj, moznaUdostepnic, oknoUdostepniania, tekstWyscigu } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
 import { ObrazekWyniku } from './ObrazekWyniku'
@@ -16,13 +17,17 @@ export function UdostepnijWyscig({ data, przebieg, seria }: Props) {
     setTimeout(() => setStan('gotowe'), 2500)
   }
   const udostepnij = async () => {
+    zdarzenie('udostepnij', { co: 'okno telefonu' })
     if (!(await oknoUdostepniania({ text: tekst }))) skopiuj()
   }
 
   return (
     <div className="flex flex-col gap-2">
       <div className={`grid gap-2 ${moznaUdostepnic ? 'grid-cols-2' : ''}`}>
-        <button type="button" onClick={skopiuj} className="przycisk min-h-14 text-2xl leading-none tytul">
+        <button type="button" onClick={() => {
+            zdarzenie('udostepnij', { co: 'kopiuj' })
+            skopiuj()
+          }} className="przycisk min-h-14 text-2xl leading-none tytul">
           <span aria-live="polite">{stan === 'skopiowano' ? 'Skopiowano!' : 'Kopiuj wynik'}</span>
         </button>
         {moznaUdostepnic && (

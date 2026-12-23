@@ -170,4 +170,5 @@ Gra pomija te wartości. Po sprawdzeniu popraw liczbę i usuń nazwę pola z `do
 - [ ] **Fiat 131 Abarth Rally** 2.0 16V: 190 km/h, 980 kg
 - [ ] **Opel Ascona 400** 2.4 16V: 200 km/h
 - [ ] **Lancia Fulvia Coupé** 1.6 HF: 180 km/h, 850 kg
+- [ ] **Mitsubishi Pajero Evolution** 3.5 V6: 280 KM
 - [ ] **Hyundai i20 N** 1.6 Turbo: 6.2 s do 100 km/h

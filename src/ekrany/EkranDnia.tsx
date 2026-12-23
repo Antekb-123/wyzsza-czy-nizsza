@@ -8,6 +8,7 @@ import type { Przejazd, Runda } from '../gra/zasady'
 import { Maskotka } from '../swiat/Maskotka'
 import { Ciekawostka } from './Ciekawostka'
 import { Dziennik } from './Dziennik'
+import { czyZgloszenia } from '../gra/zgloszenia'
 import { ListaPar } from './ListaPar'
 import { Odliczanie } from './Odliczanie'
 import { UdostepnijWyscig } from './UdostepnijWyscig'
@@ -81,6 +82,7 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
 
       <section>
         <h2 className="text-3xl tytul">Przebieg wyścigu</h2>
+        {czyZgloszenia() && <p className="mt-1 text-lg leading-snug text-przygaszony">Widzisz błąd w danych? Kliknij parę i zgłoś go pod autem.</p>}
         <ListaPar pary={pary} przebieg={przebieg} />
       </section>
       <Dziennik dzis={dzis} />

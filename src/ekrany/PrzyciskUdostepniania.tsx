@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { zdarzenie } from '../gra/pomiar'
 import { udostepnij } from '../gra/udostepnij'
 
 type Props = { tekst: string; className?: string }
@@ -7,6 +8,7 @@ export function PrzyciskUdostepniania({ tekst, className = '' }: Props) {
   const [stan, setStan] = useState<'gotowe' | 'skopiowano' | 'recznie'>('gotowe')
 
   const klik = async () => {
+    zdarzenie('udostepnij', { co: 'wynik gry' })
     const wynik = await udostepnij(tekst)
     if (wynik === 'blad') return setStan('recznie')
     if (wynik !== 'skopiowano') return
