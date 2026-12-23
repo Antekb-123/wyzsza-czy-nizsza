@@ -7,6 +7,7 @@ import type { Odpowiedz } from '../gra/typy'
 import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
 import { szerokoscNapisu } from '../gra/litery'
 import { czyNagrywanie } from '../gra/nagrywanie'
+import { Maskotka } from '../swiat/Maskotka'
 import { IkonaKategorii } from './IkonaKategorii'
 import { KartaAuta } from './KartaAuta'
 import { PasekJokerow } from './PasekJokerow'
@@ -42,6 +43,9 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
 
   // Na czas wszystko dzieje się szybciej, bo zegar nie staje.
   const ileWyniku = naCzas ? (faza === 'zle' ? 700 : 450) : faza === 'zle' ? 1900 : seria ? 1200 : 900
+
+  const nowyRekord = !!rekord && punkty > rekord
+  const mina = wynik === 'dobrze' ? (nowyRekord || gra.komplet ? 'szaleje' : 'cieszy') : wynik === 'zle' ? 'smuci' : 'czeka'
 
   // Co ile zapala się kolejne światło. Po trzecim (zielonym) rusza liczenie wartości.
   const krokSwiatel = malyRuch() ? 0 : naCzas ? 90 : 260
@@ -205,6 +209,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           ))}
         </div>
       </main>
+      <Maskotka mina={mina} className="gra-maskotka" />
     </div>
   )
 }

@@ -30,7 +30,7 @@ export function Profil({ onReset, onMenu }: Props) {
         <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu
         </button>
-        <h1 className="mt-2 text-6xl leading-none tytul">Profil</h1>
+        <h1 className="mt-2 text-5xl leading-none sm:text-6xl tytul">Profil</h1>
       </div>
 
       <section>

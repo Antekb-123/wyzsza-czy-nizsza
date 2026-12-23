@@ -212,6 +212,14 @@
     line-height: 1.1;
   }
 
+  .gra-maskotka {
+    position: absolute;
+    right: calc(14 * var(--s-maskotki));
+    bottom: calc(env(safe-area-inset-bottom) + 3 * var(--s-maskotki));
+    --s-maskotki: min(100cqw / 390, 100cqh / 780);
+    width: calc(54 * var(--s-maskotki));
+  }
+
   /* Karta auta */
   .karta-auta {
     container-type: size;
@@ -384,6 +392,10 @@
     .gra-punkty {
       font-size: max(14px, 18 * var(--s));
     }
+    .gra-maskotka {
+      --s-maskotki: min(100cqw / 1280, 100cqh / 720);
+      width: calc(118 * var(--s-maskotki));
+    }
     /* Tablice stoją na słupkach wbitych w pobocze. */
     .gra-lewe::before,
     .gra-prawe::before {
@@ -468,6 +480,9 @@
     .gra-pytanie {
       margin-bottom: 0.4rem;
       padding: 0.3rem 0.4rem;
+    }
+    .gra-maskotka {
+      display: none;
     }
     .gra-lewe::before,
     .gra-prawe::before {

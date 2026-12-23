@@ -1,4 +1,5 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Maskotka } from '../swiat/Maskotka'
 import { Neon } from './Neon'
 
 /** Pokazuje się tylko przy pierwszym wejściu do gry. */
@@ -19,6 +20,7 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
       <button type="button" onClick={onDalej} className="przycisk min-h-20 text-3xl tytul">
         Zaczynamy
       </button>
+      <Maskotka mina="cieszy" />
     </main>
   )
 }

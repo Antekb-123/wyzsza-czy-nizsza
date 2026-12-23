@@ -1,5 +1,6 @@
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Maskotka } from '../swiat/Maskotka'
 import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
@@ -67,6 +68,7 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
           Menu
         </button>
       </div>
+      <Maskotka mina={komplet ? 'szaleje' : punkty > 0 ? 'cieszy' : 'smuci'} />
     </main>
   )
 }

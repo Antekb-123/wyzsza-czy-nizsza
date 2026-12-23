@@ -1,4 +1,5 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Maskotka } from '../swiat/Maskotka'
 import { dzienPolski } from '../gra/czas'
 import { czytajProbe, czytajSerie, ILE_PAR } from '../gra/dzien'
 import { ileDni } from '../gra/udostepnij'
@@ -70,6 +71,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla 
           Źródła zdjęć
         </button>
       </div>
+      <Maskotka mina="czeka" />
     </main>
   )
 }

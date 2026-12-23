@@ -1,4 +1,5 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Maskotka } from '../swiat/Maskotka'
 import type { Tryb } from '../gra/kategorie'
 import type { Paczka } from '../gra/typy'
 import { czytajRekord } from '../gra/rekord'
@@ -18,7 +19,7 @@ export function EkranKategorii({ naCzas, paczka, onPaczka, onWybor, onMenu }: Pr
         <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu
         </button>
-        <h1 className="mt-2 text-6xl leading-none tytul">{naCzas ? 'Na czas' : 'Gra bez końca'}</h1>
+        <h1 className="mt-2 text-5xl leading-none sm:text-6xl tytul">{naCzas ? 'Na czas' : 'Gra bez końca'}</h1>
         <p className="mt-3 text-2xl leading-snug">
           {naCzas
             ? 'Masz 60 sekund. Każda pomyłka zabiera 5.'
@@ -46,6 +47,7 @@ export function EkranKategorii({ naCzas, paczka, onPaczka, onWybor, onMenu }: Pr
           </button>
         ))}
       </div>
+      <Maskotka mina="czeka" />
     </main>
   )
 }

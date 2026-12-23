@@ -1,5 +1,6 @@
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Maskotka } from '../swiat/Maskotka'
 import type { Fakt } from '../gra/ciekawostki'
 import type { Tryb } from '../gra/kategorie'
 import { tekstWyniku } from '../gra/udostepnij'
@@ -65,6 +66,7 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
           </button>
         </div>
       </div>
+      <Maskotka mina={nowyRekord || komplet ? 'szaleje' : punkty > 0 ? 'cieszy' : 'smuci'} />
     </main>
   )
 }

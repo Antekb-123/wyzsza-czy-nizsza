@@ -11,7 +11,7 @@ export function ZrodlaZdjec({ onMenu }: { onMenu: () => void }) {
       <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
         ‹ Menu
       </button>
-      <h1 className="tytul mt-2 text-6xl leading-none">Źródła zdjęć</h1>
+      <h1 className="tytul mt-2 text-5xl leading-none sm:text-6xl">Źródła zdjęć</h1>
       <p className="mt-3 max-w-prose text-lg leading-snug">
         Zdjęcia pochodzą z Wikimedia Commons i są na wolnych licencjach. Na potrzeby gry zostały zmniejszone, skompresowane i są przycinane do
         kształtu karty. Te wersje są dostępne na takich samych licencjach jak oryginały. Autorzy zdjęć nie są związani z grą.
