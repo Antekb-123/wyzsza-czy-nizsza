@@ -222,7 +222,7 @@ export function Kadrowanie() {
               ].map(([nazwa, ksztalt]) => (
                 <figure key={nazwa}>
                   <figcaption className="mb-1 text-przygaszony">{nazwa}</figcaption>
-                  <div className="karta-foto rounded-xl" style={{ aspectRatio: ksztalt, '--karta': '#1a1e26' } as CSSProperties}>
+                  <div className="karta-foto rounded-xl" style={{ aspectRatio: ksztalt, '--karta': '#17132f' } as CSSProperties}>
                     <Kadr key={auto.id} zdjecie={auto.zdjecie!} kadr={kadr} />
                   </div>
                 </figure>

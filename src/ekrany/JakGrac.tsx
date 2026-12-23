@@ -3,7 +3,7 @@ import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 /** Pokazuje się tylko przy pierwszym wejściu do gry. */
 export function JakGrac({ onDalej }: { onDalej: () => void }) {
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
         <PrzyciskDzwieku />
       </div>

@@ -2,6 +2,7 @@
 @import '@fontsource/bebas-neue/400.css';
 @import '@fontsource/barlow/600.css';
 @import '@fontsource/barlow/700.css';
+@import './swiat/swiat.css';
 @import './gra.css';
 
 /* duzy: = komputer/tablet, niski: = mały telefon, malutki: = najmniejszy telefon albo telefon w poziomie */
@@ -15,10 +16,10 @@
   --text-base: 0.9375rem;
   --text-lg: 1rem;
   --text-xl: 1.125rem;
-  --color-tlo: #101216;
-  --color-powierzchnia: #262b35;
-  --color-tekst: #f4f5f7;
-  --color-przygaszony: #a9afbb;
+  --color-tlo: #0b0b2b;
+  --color-powierzchnia: #2c2260;
+  --color-tekst: #f6f3ff;
+  --color-przygaszony: #c3bbea;
   --color-akcent: #ffd23f;
   --color-dobrze: #4ade80;
   --color-zle: #ff8a8a;
@@ -62,7 +63,7 @@ body {
     color: var(--color-tekst);
   }
   .przycisk-ciemny:hover {
-    background: #323946;
+    background: #3a2e7a;
   }
   .przycisk:active {
     transform: scale(0.96);

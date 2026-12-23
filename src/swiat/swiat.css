@@ -1,0 +1,37 @@
+/* Nocny tor: tło, panele i ozdoby wspólne dla wszystkich ekranów. */
+@layer components {
+  .tlo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #0b0b2b;
+    pointer-events: none;
+  }
+  .tlo canvas {
+    position: absolute;
+    bottom: 0;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+
+  /* Krótkie ekrany stoją na środku w pionie. */
+  #root {
+    min-height: 100dvh;
+    align-content: center;
+  }
+
+  /* Ciemna tablica pod dłuższym tekstem. Pod nią zostaje pas toru. */
+  .panel {
+    --dol: clamp(3.5rem, 13dvh, 7rem);
+    width: calc(100% - 1.5rem);
+    min-height: calc(100dvh - 0.75rem - var(--dol));
+    margin-block: 0.75rem var(--dol);
+    background: #0f0b26f0;
+  }
+  @media (min-width: 640px) {
+    .panel {
+      min-height: 0;
+    }
+  }
+}

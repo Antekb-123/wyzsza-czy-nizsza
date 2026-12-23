@@ -28,7 +28,7 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
   const komplet = punkty === ILE_PAR
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-5 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-5 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {swiezo && komplet && <Konfetti />}
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
         <PrzyciskDzwieku />

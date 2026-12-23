@@ -25,7 +25,7 @@ type Props = { wynik: Wynik; onJeszczeRaz: () => void; onKategorie: () => void; 
 export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) {
   const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } = wynik
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {nowyRekord && <Konfetti />}
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
         <PrzyciskDzwieku />

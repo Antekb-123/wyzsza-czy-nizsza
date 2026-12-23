@@ -25,7 +25,7 @@ export function Profil({ onReset, onMenu }: Props) {
   const wynik = (id: string) => czytajRekord(id) || '–'
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <main className="panel mx-auto flex max-w-2xl flex-col gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div>
         <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer rounded-xl px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu

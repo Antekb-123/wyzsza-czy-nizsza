@@ -20,6 +20,7 @@ import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
 import type { Paczka } from './gra/typy'
+import { Tlo } from './swiat/Tlo'
 import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
 
 type Ekran =
@@ -186,6 +187,7 @@ export default function App() {
 
   return (
     <div className={czyNagrywanie ? 'ramka-nagrywania' : 'contents'}>
+      <Tlo gra={wGrze} />
       {tresc()}
       <div role="status">
         {toasty[0] && !wGrze && <Toast key={toasty[0].id} odznaka={toasty[0]} onKoniec={() => setToasty((t) => t.slice(1))} />}

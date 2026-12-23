@@ -7,7 +7,7 @@ const LINK = 'underline decoration-przygaszony underline-offset-2 hover:decorati
 
 export function ZrodlaZdjec({ onMenu }: { onMenu: () => void }) {
   return (
-    <main className="mx-auto min-h-dvh max-w-2xl p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <main className="panel mx-auto max-w-2xl p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer rounded-xl px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
         ‹ Menu
       </button>
