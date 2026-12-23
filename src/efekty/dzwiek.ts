@@ -48,6 +48,11 @@ function zagraj(tony: Ton[]) {
 
 export const dzwiek = {
   klik: () => zagraj([{ od: 520, do: 380, czas: 0.06, glosnosc: 0.1, barwa: 'triangle' }]),
+  /** Dwa krótkie sygnały i jeden wyższy, razem ze światłami startowymi. */
+  swiatla: (krok: number) =>
+    krok === 0
+      ? dzwiek.klik()
+      : zagraj([440, 440, 880].map((od, i) => ({ od, start: (i * krok) / 1000, czas: i === 2 ? 0.2 : 0.07, glosnosc: 0.07, barwa: 'square' }))),
   dobrze: () =>
     zagraj([
       { od: 660, czas: 0.12 },

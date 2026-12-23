@@ -108,11 +108,11 @@ body {
     box-shadow: 0 calc(-1 * var(--px)) #fff, calc(-1 * var(--px)) 0 #fff, var(--px) 0 #fff, 0 var(--px) #fff;
   }
   .przycisk:disabled {
-    opacity: 0.4;
+    filter: brightness(0.5) saturate(0.6); /* nie przezroczystość, bo prześwitywałoby miasto */
     cursor: default;
   }
   .przycisk-wybrany:disabled {
-    opacity: 1;
+    filter: none;
   }
   .przycisk:focus-visible {
     outline: 3px solid var(--color-tekst);

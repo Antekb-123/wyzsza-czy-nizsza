@@ -67,8 +67,7 @@
     white-space: nowrap;
   }
   .joker:disabled {
-    opacity: 0.3;
-    filter: grayscale(1);
+    filter: grayscale(1) brightness(0.5);
   }
   @container gra not (orientation: landscape) {
     .gra-punkty {
@@ -124,12 +123,43 @@
     background: #0f0b26eb;
     box-shadow: 0 -3px var(--kategoria), 0 3px var(--kategoria), -3px 0 var(--kategoria), 3px 0 var(--kategoria);
   }
-  .gra-pytanie > svg {
+  .swiatla {
+    display: flex;
     flex: none;
-    width: calc(46 * var(--s));
-    padding: calc(9 * var(--s));
-    background: var(--kategoria);
-    color: var(--color-tlo);
+    flex-direction: column;
+    gap: calc(4 * var(--s));
+    padding: calc(5 * var(--s));
+    background: #05030c;
+    box-shadow: 0 0 0 calc(2 * var(--s)) #3d3370;
+  }
+  .swiatla i {
+    --swiatlo: #ffc22e;
+    width: calc(15 * var(--s));
+    height: calc(15 * var(--s));
+    background: color-mix(in srgb, var(--swiatlo) 20%, #0a0716);
+  }
+  .swiatla i:last-child {
+    --swiatlo: #35e06f;
+  }
+  .swiatla-start i {
+    animation: zapal 1ms both;
+  }
+  .swiatla-dobrze i:last-child,
+  .swiatla-zle i:last-child {
+    background: var(--swiatlo);
+    box-shadow: 0 0 calc(12 * var(--s)) var(--swiatlo);
+  }
+  .swiatla-zle i:last-child {
+    --swiatlo: #ff3b4e;
+  }
+  @keyframes zapal {
+    from {
+      background: color-mix(in srgb, var(--swiatlo) 20%, #0a0716);
+    }
+    to {
+      background: var(--swiatlo);
+      box-shadow: 0 0 calc(12 * var(--s)) var(--swiatlo);
+    }
   }
   .gra-pytanie h1 {
     font-size: max(19px, 26 * var(--s));
@@ -376,8 +406,14 @@
       padding: calc(12 * var(--s)) calc(10 * var(--s)) calc(10 * var(--s));
       text-align: center;
     }
-    .gra-pytanie > svg {
-      width: calc(64 * var(--s));
+    .swiatla {
+      flex-direction: row;
+      gap: calc(9 * var(--s));
+      padding: calc(8 * var(--s));
+    }
+    .swiatla i {
+      width: calc(28 * var(--s));
+      height: calc(28 * var(--s));
     }
     .gra-pytanie h1 {
       font-size: max(19px, 36 * var(--s));
@@ -436,9 +472,6 @@
     .gra-lewe::before,
     .gra-prawe::before {
       content: none;
-    }
-    .gra-pytanie > svg {
-      display: none;
     }
   }
 

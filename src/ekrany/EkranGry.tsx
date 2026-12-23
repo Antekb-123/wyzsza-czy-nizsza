@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useState, type CSSProperties, type ReactNode } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
-import { zPrzejsciem } from '../efekty/ruch'
+import { malyRuch, zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
 import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
@@ -12,6 +12,7 @@ import { KartaAuta } from './KartaAuta'
 import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
 import { Obrotomierz, Wyswietlacz } from './Wyswietlacz'
+import { Swiatla } from './Swiatla'
 import { ZegarGry } from './ZegarGry'
 
 const CO_ILE_SERIA = 5
@@ -42,6 +43,9 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   // Na czas wszystko dzieje się szybciej, bo zegar nie staje.
   const ileWyniku = naCzas ? (faza === 'zle' ? 700 : 450) : faza === 'zle' ? 1900 : seria ? 1200 : 900
 
+  // Co ile zapala się kolejne światło. Po trzecim (zielonym) rusza liczenie wartości.
+  const krokSwiatel = malyRuch() ? 0 : naCzas ? 90 : 260
+
   useEffect(() => {
     if (faza === 'dobrze') dzwiek.dobrze()
     if (faza === 'zle') {
@@ -65,7 +69,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const koniecOdliczania = useCallback(() => setGra(ujawnij), [])
   const wybierz = (wybor: Odpowiedz) => {
     if (faza !== 'pytanie') return
-    dzwiek.klik()
+    dzwiek.swiatla(krokSwiatel)
     const dobrze = czyTrafi(gra, wybor)
     zanotujOdpowiedz(prawe.id, dobrze)
     onOdpowiedz?.(punkty, dobrze)
@@ -149,7 +153,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
         </div>
 
         <div className="gra-pytanie">
-          <IkonaKategorii kategoria={kategoria} />
+          <Swiatla stan={faza === 'odliczanie' ? 'start' : (wynik ?? 'zgaszone')} krok={krokSwiatel} />
           <div>
             <h1 className="tytul">
               {prawe.marka} {prawe.model}
@@ -172,7 +176,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
         <div className="gra-prawe">
           <KartaAuta key={prawe.id} auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik} szerokosc={szerokosc(tekstPrawego)}>
             {faza === 'odliczanie'
-              ? pokaz(tekstPrawego, <Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />)
+              ? pokaz(tekstPrawego, <Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} opoznienie={2 * krokSwiatel} onKoniec={koniecOdliczania} />)
               : pokaz(tekstPrawego, tekstPrawego, faza === 'pytanie' && przedzial ? 'wyskok origin-right' : '')}
             {/* Wynik dla czytników ekranu, bez odczytywania każdej cyfry odliczania. */}
             <p aria-live="polite" className="sr-only">
