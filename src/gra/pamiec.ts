@@ -30,7 +30,7 @@ export function czytajJson<T>(klucz: string): T | null {
 }
 
 // Ustawienia gracza to nie postępy, a dzisiejsza próba zostaje, żeby reset nie dawał drugiej.
-const ZOSTAJE = ['zna-zasady', 'wyciszone', 'paczka', 'dzien']
+const ZOSTAJE = ['zna-zasady', 'wyciszone', 'monitor', 'paczka', 'dzien']
 
 /** Kasuje rekordy, statystyki, osiągnięcia i serię dni. */
 export function usunPostepy() {

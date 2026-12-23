@@ -185,7 +185,7 @@
   .gra-przyciski {
     grid-area: przyciski;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(6 * var(--s));
     margin: calc(9 * var(--s)) 0 calc(6 * var(--s));
   }
@@ -203,7 +203,7 @@
   }
   .gra-przyciski .tytul {
     text-transform: uppercase;
-    font-size: max(26px, 36 * var(--s));
+    font-size: calc(min(36 * var(--s), 112 * var(--s) / var(--litery)));
     line-height: 0.9;
   }
   .gra-przyciski small {
@@ -447,7 +447,7 @@
       order: -1;
     }
     .gra-przyciski .tytul {
-      font-size: max(24px, 46 * var(--s));
+      font-size: max(24px, min(46 * var(--s), 225 * var(--s) / var(--litery)));
     }
     .gra-przyciski small {
       font-size: max(13px, 18 * var(--s));

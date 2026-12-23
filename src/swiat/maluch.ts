@@ -1,5 +1,6 @@
 // Maskotka gry: Maluch, któremu reflektory służą za oczy. Własny rysunek, 30×32 piksele.
 import { pedzel } from './piksele'
+import { SEZON } from './sezon'
 
 export type Mina = 'czeka' | 'mruga' | 'cieszy' | 'smuci' | 'szaleje'
 
@@ -83,4 +84,14 @@ export function narysujMalucha(ctx: CanvasRenderingContext2D, mina: Mina) {
   p(15, y + 16, 3, 1, '#333333')
   p(3, y + 19, 6, 3, '#15122a')
   p(21, y + 19, 6, 3, '#15122a')
+
+  if (SEZON.czapka === 'mikolaj') {
+    p(8, y - 1, 14, 2, '#ffffff')
+    p(9, y - 3, 12, 2, '#e8243c')
+    p(11, y - 5, 9, 2, '#e8243c')
+    p(14, y - 7, 6, 2, '#e8243c')
+    p(17, y - 8, 5, 2, '#c4162f')
+    p(21, y - 7, 3, 3, '#ffffff')
+    p(9, y - 3, 3, 1, '#ff6a7c')
+  }
 }

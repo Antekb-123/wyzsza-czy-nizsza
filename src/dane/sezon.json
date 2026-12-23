@@ -1,0 +1,8 @@
+{
+  "aktywny": "zima",
+  "zestawy": {
+    "zima": { "opady": "snieg", "czapka": "mikolaj", "zaspy": true, "lampki": true },
+    "jesien": { "opady": "liscie", "czapka": null, "zaspy": false, "lampki": false },
+    "zwykly": { "opady": null, "czapka": null, "zaspy": false, "lampki": false }
+  }
+}

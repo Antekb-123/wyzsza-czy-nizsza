@@ -1,6 +1,9 @@
 // Świat gry: prosta do nocnych wyścigów na obrzeżach miasta.
 // Wszystko jest narysowane tutaj, prostokąt po prostokącie. Nie ma żadnych gotowych grafik.
 import { pedzel, staleLosowanie } from './piksele'
+import { SEZON } from './sezon'
+
+const SNIEG = '#e8efff'
 
 type Warstwa = (ctx: CanvasRenderingContext2D, szer: number, wys: number, ziemia: number) => void // ziemia = wysokość, na której zaczyna się tor
 
@@ -26,7 +29,7 @@ const niebo: Warstwa = (ctx, w, _h, ziemia) => {
   }
   // Księżyc
   const kx = Math.floor(w * 0.8)
-  const ky = Math.floor(Math.max(12, ziemia * 0.12))
+  const ky = Math.floor(w > ziemia ? Math.max(12, ziemia * 0.12) : ziemia * 0.4) // na telefonie niżej, żeby nie wchodził pod napisy na górze
   for (let y = -7; y <= 7; y++) {
     const s = Math.floor(Math.sqrt(56 - y * y))
     p(kx - s, ky + y, s * 2, 1, '#ffeecb')
@@ -58,7 +61,7 @@ const bloki: Warstwa = (ctx, w, _h, ziemia) => {
     const s = wiezowiec ? 20 : 36 + Math.floor(los() * 4) * 8
     const dach = Math.floor(ziemia - (wiezowiec ? ziemia * 0.36 + los() * 14 : ziemia * 0.17 + los() * ziemia * 0.12))
     p(x, dach, s, ziemia - dach, '#1b1640')
-    p(x, dach, s, 2, '#3a2d6e')
+    p(x, dach, s, 2, SEZON.zaspy ? '#8f9cd0' : '#3a2d6e')
     p(x + s - 2, dach, 2, ziemia - dach, '#120e2e')
     for (let q = x + 8; q < x + s; q += 8) p(q - 1, dach + 2, 1, ziemia - dach, '#151034')
     for (let y = dach + 9; y < ziemia; y += 7) p(x, y - 1, s, 1, '#151034')
@@ -88,6 +91,8 @@ const pobocze: Warstwa = (ctx, w, _h, ziemia) => {
   p(sx, ziemia - 24, 54, 6, '#e9ecff')
   p(sx, ziemia - 24, 54, 2, '#ff4fa3')
   p(sx, ziemia - 18, 54, 1, '#35e0ff')
+  if (SEZON.zaspy) for (let x = 0; x < 54; x += 3) p(sx + x, ziemia - 26 + (x % 2), 3, 2, SNIEG)
+  if (SEZON.lampki) for (let x = 1; x < 54; x += 4) p(sx + x, ziemia - 17 + ((x >> 2) % 2), 1, 1, ['#ff4d6d', '#ffd23f', '#4ade80', '#35e0ff'][(x >> 2) % 4])
   p(sx + 2, ziemia - 17, 50, 17, 'rgb(255 243 201 / 0.19)')
   p(sx + 4, ziemia - 17, 3, 17, '#8d8fb8')
   p(sx + 46, ziemia - 17, 3, 17, '#8d8fb8')
@@ -111,6 +116,11 @@ const pobocze: Warstwa = (ctx, w, _h, ziemia) => {
     p(x + 23, ziemia - 6, 2, 6, '#241a33')
     p(x + 20, ziemia - 14, 8, 8, '#16243f')
     p(x + 21, ziemia - 17, 6, 4, '#1c3150')
+    if (SEZON.zaspy) {
+      p(x + 21, ziemia - 18, 6, 2, SNIEG)
+      p(x + 20, ziemia - 14, 2, 1, SNIEG)
+      p(x + 26, ziemia - 14, 2, 1, SNIEG)
+    }
   }
 }
 
@@ -121,7 +131,8 @@ const tor: Warstwa = (ctx, w, h, ziemia) => {
   p(0, ziemia, w, glebokosc, '#2b2748')
   p(0, ziemia - 3, w, 1, '#8d8fb8')
   for (let x = 0; x < w; x += 8) p(x, ziemia - 3, 1, 3, '#6b6a98')
-  p(0, ziemia, w, 1, '#8d8fb8')
+  p(0, ziemia, w, SEZON.zaspy ? 2 : 1, SEZON.zaspy ? SNIEG : '#8d8fb8')
+  if (SEZON.zaspy) for (let x = 0; x < w; x += 3) if (los() < 0.5) p(x, ziemia + 2, 2 + los() * 2, 1, '#c9d6f5')
   for (let i = 0; i < (w * glebokosc) / 30; i++) p(los() * w, ziemia + 3 + los() * glebokosc, 1, 1, los() < 0.5 ? '#353058' : '#231f3d')
   const srodek = ziemia + Math.round(glebokosc * 0.52)
   for (let x = 2; x < w; x += 16) p(x, srodek, 9, Math.max(1, glebokosc * 0.05), '#ffd23f')

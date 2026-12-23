@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { czyMonitor, ustawMonitor } from '../efekty/monitor'
 import { PACZKI } from '../dane/paczki'
 import { dzisiaj } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
@@ -13,6 +14,7 @@ type Props = { onReset: () => void; onMenu: () => void }
 
 export function Profil({ onReset, onMenu }: Props) {
   const [paczka, setPaczka] = useState(PACZKI[0])
+  const [monitor, setMonitor] = useState(czyMonitor)
   const pytanie = useRef<HTMLDialogElement>(null)
   const s = czytajStatystyki()
   const trudne = najtrudniejszeAuto(s)
@@ -113,6 +115,22 @@ export function Profil({ onReset, onMenu }: Props) {
             )
           })}
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-3xl tytul">Ustawienia</h2>
+        <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-xl">
+          <input
+            type="checkbox"
+            checked={monitor}
+            onChange={(e) => {
+              ustawMonitor(e.target.checked)
+              setMonitor(e.target.checked)
+            }}
+            className="size-6 accent-akcent"
+          />
+          Efekt starego monitora (linie na tle)
+        </label>
       </section>
 
       <button

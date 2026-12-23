@@ -8,11 +8,28 @@
     background: #0b0b2b;
     pointer-events: none;
   }
-  .tlo canvas {
+  .warstwa {
     position: absolute;
     bottom: 0;
     max-width: none;
     image-rendering: pixelated;
+  }
+
+  .opady {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  /* Linie starego monitora leżą tylko na tle, żeby zdjęcia i napisy zostały ostre. */
+  .monitor {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.16) 2px 4px);
+  }
+  .bez-monitora .monitor {
+    display: none;
   }
 
   /* Krótkie ekrany stoją na środku w pionie. */
@@ -68,13 +85,16 @@
     right: 0.75rem;
     bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
     z-index: 5;
-    width: clamp(3.25rem, 11dvh, 7.5rem);
+    width: clamp(3.25rem, 14dvh, 7.5rem);
     image-rendering: pixelated;
     pointer-events: none;
     transform-origin: 50% 100%;
   }
   /* Przewijane ekrany na telefonie: maskotka czeka pod tablicą, żeby nie zasłaniać listy. */
   @media (max-width: 639px) {
+    .maskotka {
+      width: clamp(3.25rem, 9dvh, 5rem);
+    }
     .panel .maskotka {
       position: absolute;
       top: calc(100% + 0.25rem);

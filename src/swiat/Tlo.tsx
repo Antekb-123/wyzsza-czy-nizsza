@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { malyRuch } from '../efekty/ruch'
 import { czyNagrywanie } from '../gra/nagrywanie'
+import '../efekty/monitor'
 import { WARSTWY } from './miasto'
+import { Opady } from './Opady'
+import { SEZON } from './sezon'
 
 const ZAPAS = 8 // tyle pikseli wystaje z każdej strony, żeby przesuwanie nie odsłoniło brzegu
 
@@ -12,7 +15,7 @@ export function Tlo({ gra }: { gra: boolean }) {
   useEffect(() => {
     const tlo = ref.current
     if (!tlo) return
-    const plotna = [...tlo.querySelectorAll('canvas')]
+    const plotna = [...tlo.querySelectorAll<HTMLCanvasElement>('.warstwa')]
     let skala = 4 // ile prawdziwych pikseli ma jeden piksel rysunku
 
     const rysuj = () => {
@@ -77,8 +80,10 @@ export function Tlo({ gra }: { gra: boolean }) {
   return (
     <div ref={ref} aria-hidden="true" className="tlo">
       {WARSTWY.map((_, i) => (
-        <canvas key={i} />
+        <canvas key={i} className="warstwa" />
       ))}
+      {SEZON.opady && <Opady rodzaj={SEZON.opady} />}
+      <div className="monitor" />
     </div>
   )
 }

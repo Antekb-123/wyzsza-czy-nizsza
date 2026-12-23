@@ -196,6 +196,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
               type="button"
               disabled={faza !== 'pytanie'}
               onClick={() => wybierz(wybor)}
+              style={{ '--litery': szerokoscNapisu(kategoria[wybor].duzy.toUpperCase()) } as CSSProperties}
               className={`przycisk przycisk-${wybor} ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
             >
               <svg viewBox="0 0 11 11" aria-hidden="true" fill="currentColor" shapeRendering="crispEdges">
