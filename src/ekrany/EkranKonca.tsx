@@ -7,6 +7,7 @@ import { tekstWyniku } from '../gra/udostepnij'
 import type { Runda } from '../gra/zasady'
 import { Ciekawostka } from './Ciekawostka'
 import { KARA } from './EkranGry'
+import { LimitGier } from './LimitGier'
 import { OstatniaPara } from './OstatniaPara'
 import { Wyswietlacz } from './Wyswietlacz'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
@@ -22,9 +23,9 @@ export type Wynik = {
   para: Runda // ostatnia para, żeby gracz zobaczył, na czym poległ
 }
 
-type Props = { wynik: Wynik; onJeszczeRaz: () => void; onKategorie: () => void; onMenu: () => void }
+type Props = { wynik: Wynik; onJeszczeRaz: () => void; onOferta: () => void; onKategorie: () => void; onMenu: () => void }
 
-export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) {
+export function EkranKonca({ wynik, onJeszczeRaz, onOferta, onKategorie, onMenu }: Props) {
   const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } = wynik
   return (
     <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
@@ -53,9 +54,11 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
       </div>
 
       <div className="flex flex-col gap-3">
-        <button type="button" onClick={onJeszczeRaz} className="przycisk min-h-20 text-3xl tytul">
-          Zagraj jeszcze raz
-        </button>
+        <LimitGier onOferta={onOferta}>
+          <button type="button" onClick={onJeszczeRaz} className="przycisk min-h-20 text-3xl tytul">
+            Zagraj jeszcze raz
+          </button>
+        </LimitGier>
         <PrzyciskUdostepniania tekst={tekstWyniku(punkty, tryb.pelnaNazwa)} className="przycisk-ciemny" />
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={onKategorie} className="min-h-12 cursor-pointer text-xl font-semibold text-przygaszony hover:text-tekst">

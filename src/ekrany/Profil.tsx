@@ -5,18 +5,25 @@ import { dzisiaj } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
 import { ILE_AUT, ileSpotkanych, najtrudniejszeAuto, ODZNAKI } from '../gra/odznaki'
 import { czytajRekord } from '../gra/rekord'
+import { czyTest, czytajKod, ustawTest } from '../gra/sprzedaz'
 import { czytajStatystyki } from '../gra/statystyki'
 import { dostepneTryby, naCzas } from '../gra/tryby'
 import { ileDni } from '../gra/udostepnij'
+import type { Dokument } from './Dokumenty'
+import { KodLicencji } from './KodLicencji'
+import { KopiaPostepow } from './KopiaPostepow'
+import { PanelTestowy } from './PanelTestowy'
 import { WyborPaczki } from './WyborPaczki'
 
-type Props = { onReset: () => void; onZrodla: () => void; onMenu: () => void }
+type Props = { onReset: () => void; onZrodla: () => void; onOferta: () => void; onDokument: (ktory: Dokument) => void; onZmiana: () => void; onMenu: () => void }
 
-export function Profil({ onReset, onZrodla, onMenu }: Props) {
+export function Profil({ onReset, onZrodla, onOferta, onDokument, onZmiana, onMenu }: Props) {
   const [paczka, setPaczka] = useState(PACZKI[0])
   const [monitor, setMonitor] = useState(czyMonitor)
   const pytanie = useRef<HTMLDialogElement>(null)
   const s = czytajStatystyki()
+  const test = czyTest()
+  const kod = test ? czytajKod() : null
   const trudne = najtrudniejszeAuto(s)
   const liczby = [
     ['Rozegrane gry', s.gry],
@@ -117,6 +124,27 @@ export function Profil({ onReset, onZrodla, onMenu }: Props) {
         </ul>
       </section>
 
+      {test && (
+        <section>
+          <h2 className="text-3xl tytul">Wersja gry</h2>
+          {kod ? (
+            <>
+              <p className="mt-1 mb-4 text-xl leading-snug">Bez limitu. Tym kodem odblokujesz grę na innym urządzeniu:</p>
+              <KodLicencji kod={kod} />
+            </>
+          ) : (
+            <>
+              <p className="mt-1 text-xl leading-snug">Darmowa</p>
+              <button type="button" onClick={onOferta} className="przycisk przycisk-roz mt-3 min-h-14 w-[calc(100%-8px)] px-3 text-2xl tytul">
+                Bez limitu albo mam kod
+              </button>
+            </>
+          )}
+        </section>
+      )}
+
+      <KopiaPostepow />
+
       <section>
         <h2 className="text-3xl tytul">Ustawienia</h2>
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-xl">
@@ -131,8 +159,32 @@ export function Profil({ onReset, onZrodla, onMenu }: Props) {
           />
           Efekt starego monitora (linie na tle)
         </label>
+        {import.meta.env.DEV && !test && (
+          <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-xl">
+            <input
+              type="checkbox"
+              checked={false}
+              onChange={() => {
+                ustawTest(true)
+                onZmiana()
+              }}
+              className="size-6 accent-akcent"
+            />
+            Tryb testowy sprzedaży (widać tylko na Twoim komputerze)
+          </label>
+        )}
       </section>
+      {test && <PanelTestowy onZmiana={onZmiana} />}
 
+      {test && (
+        <p className="-mb-6 flex flex-wrap justify-center gap-x-2">
+          {(['regulamin', 'prywatnosc'] as const).map((d) => (
+            <button key={d} type="button" onClick={() => onDokument(d)} className="min-h-12 cursor-pointer px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
+              {d === 'regulamin' ? 'Regulamin' : 'Prywatność'}
+            </button>
+          ))}
+        </p>
+      )}
       <button type="button" onClick={onZrodla} className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
         Źródła zdjęć
       </button>

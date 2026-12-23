@@ -2,11 +2,14 @@ import { useCallback, useEffect, useEffectEvent, useState } from 'react'
 import { PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
 import { Archiwum } from './ekrany/Archiwum'
+import { type Dokument, EkranDokumentu } from './ekrany/Dokumenty'
 import { EkranDnia } from './ekrany/EkranDnia'
 import { EkranGry } from './ekrany/EkranGry'
 import { EkranKategorii } from './ekrany/EkranKategorii'
 import { EkranKonca, type Wynik } from './ekrany/EkranKonca'
+import { EkranOferty } from './ekrany/EkranOferty'
 import { EkranPaczek } from './ekrany/EkranPaczek'
+import { EkranPodziekowania } from './ekrany/EkranPodziekowania'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { Garaz } from './ekrany/Garaz'
 import { JakGrac } from './ekrany/JakGrac'
@@ -20,6 +23,7 @@ import type { Tryb } from './gra/kategorie'
 import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
+import { czyDarmowa, czyTest, zuzyjGre } from './gra/sprzedaz'
 import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
 import type { Paczka } from './gra/typy'
@@ -37,11 +41,24 @@ type Ekran =
   | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
+  | { typ: 'oferta'; skad: Ekran }
+  | { typ: 'podziekowanie'; zakup: boolean }
+  | { typ: 'dokument'; ktory: Dokument; skad: Ekran }
   | { typ: 'graDnia'; data: string; pary: Runda[]; przebieg: Przejazd[]; archiwum: boolean }
   | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; archiwum: boolean; swiezo: boolean; fakt: Fakt | null }
 
+/** Napis na przycisku powrotu. */
+const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: 'Profil', oferta: 'Bez limitu', archiwum: 'Archiwum', paczki: 'Paczki', start: 'Menu', instrukcja: 'Gra' }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? 'Wróć'
+
+function pierwszyEkran(): Ekran {
+  const start: Ekran = { typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }
+  // Bezpośredni adres dokumentu, np. do wpisania u operatora płatności: ?strona=regulamin
+  const strona = new URLSearchParams(window.location.search).get('strona')
+  return strona === 'regulamin' || strona === 'prywatnosc' ? { typ: 'dokument', ktory: strona, skad: start } : start
+}
+
 export default function App() {
-  const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
+  const [ekran, setEkran] = useState(pierwszyEkran)
   const [paczka, setPaczka] = useState(() => PACZKI.find((p) => p.id === czytaj('paczka')) ?? PACZKI[0])
   const [toasty, setToasty] = useState<Odznaka[]>([]) // pokazujemy po jednym
   const sprawdzOdznaki = useCallback(() => {
@@ -84,8 +101,11 @@ export default function App() {
     const fakt = losujCiekawostke(pary.flatMap((r) => (r ? [r.lewe, r.prawe] : [])))
     idzNaGore({ typ: 'wynikDnia', data: wyscig.data, pary, przebieg: wyscig.przebieg, archiwum: !!wyscig.archiwum, swiezo: false, fakt })
   }
+  const oferta = () => idzNaGore({ typ: 'oferta', skad: ekran })
+  const dokument = (ktory: Dokument) => idzNaGore({ typ: 'dokument', ktory, skad: ekran })
   const otworzDzien = (data = dzisiaj()) => {
     const wyscig = czytajWyscig(data)
+    if (!wyscig && data !== dzisiaj() && czyDarmowa()) return oferta()
     if (wyscig && czyKoniec(wyscig)) pokazWynik(wyscig)
     else idz({ typ: 'graDnia', data, pary: paryDnia(data), przebieg: wyscig?.przebieg ?? [], archiwum: data !== dzisiaj() })
   }
@@ -138,16 +158,20 @@ export default function App() {
             miesiac={ekran.miesiac}
             onMiesiac={(miesiac) => idz({ typ: 'archiwum', miesiac })}
             onDzien={otworzDzien}
+            onOferta={oferta}
             onMenu={menu}
           />
         )
       case 'paczki':
-        return <EkranPaczek naCzas={ekran.naCzas} onPaczka={(p) => wybierzPaczke(p, ekran.naCzas)} onMenu={menu} />
+        return <EkranPaczek naCzas={ekran.naCzas} onPaczka={(p) => wybierzPaczke(p, ekran.naCzas)} onOferta={oferta} onMenu={menu} />
       case 'zrodla':
         return <ZrodlaZdjec onMenu={menu} />
       case 'profil':
         return (
           <Profil
+            onOferta={oferta}
+            onDokument={dokument}
+            onZmiana={() => setEkran({ typ: 'profil' })}
             onZrodla={() => idzNaGore({ typ: 'zrodla' })}
             onReset={() => {
               usunPostepy()
@@ -164,6 +188,7 @@ export default function App() {
             paczka={paczka}
             onWybor={(tryb) => idz({ typ: 'gra', tryb })}
             onPaczki={() => idzNaGore({ typ: 'paczki', naCzas: ekran.naCzas })}
+            onOferta={oferta}
           />
         )
       case 'gra': {
@@ -173,6 +198,7 @@ export default function App() {
           <EkranGry
             nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas)}
             rekord={rekord}
+            onPierwsza={zuzyjGre}
             onKoniec={(gra) => zakoncz(tryb, gra)}
             onMenu={menu}
           />
@@ -183,12 +209,33 @@ export default function App() {
         return (
           <EkranKonca
             wynik={wynik}
+            onOferta={oferta}
             onJeszczeRaz={() => idz({ typ: 'gra', tryb: wynik.tryb })}
             onKategorie={() => idz({ typ: 'kategorie', naCzas: !!wynik.tryb.naCzas })}
             onMenu={menu}
           />
         )
       }
+      case 'oferta': {
+        const { skad } = ekran
+        return (
+          <EkranOferty
+            powrot={nazwaPowrotu(skad)}
+            onPowrot={() => idzNaGore(skad)}
+            onOdblokowane={(zakup) => {
+              dzwiek.rekord()
+              setEkran({ typ: 'podziekowanie', zakup })
+              window.scrollTo(0, 0)
+            }}
+            onDokument={dokument}
+            onZmiana={() => (czyTest() ? setEkran({ typ: 'oferta', skad }) : menu())}
+          />
+        )
+      }
+      case 'podziekowanie':
+        return <EkranPodziekowania zakup={ekran.zakup} onGraj={() => idzNaGore({ typ: 'paczki', naCzas: false })} onMenu={menu} />
+      case 'dokument':
+        return <EkranDokumentu ktory={ekran.ktory} powrot={nazwaPowrotu(ekran.skad)} onPowrot={() => idzNaGore(ekran.skad)} />
       case 'graDnia': {
         // Data jest zapamiętana na starcie, więc północ w trakcie gry niczego nie psuje.
         const { data, pary, przebieg, archiwum: odrabiany } = ekran
@@ -222,9 +269,10 @@ export default function App() {
       <div role="status">
         {toasty[0] && !wGrze && <Toast key={toasty[0].id} odznaka={toasty[0]} onKoniec={() => setToasty((t) => t.slice(1))} />}
       </div>
-      {czySymulacja && (
-        <p className="pointer-events-none fixed top-0 left-1/2 z-30 -translate-x-1/2 rounded-b-lg bg-akcent px-2 text-sm font-bold text-tlo">
-          TEST: {dzisiaj()}
+      {(czySymulacja || (czyTest() && !czyNagrywanie)) && (
+        <p className="pointer-events-none fixed top-0 left-1/2 z-30 -translate-x-1/2 rounded-b-lg bg-akcent px-2 text-sm font-bold whitespace-nowrap text-tlo">
+          TEST{czyTest() && ' sprzedaży'}
+          {czySymulacja && `: ${dzisiaj()}`}
         </p>
       )}
     </div>

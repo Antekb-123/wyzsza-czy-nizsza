@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { malyRuch, zPrzejsciem } from '../efekty/ruch'
@@ -24,14 +24,16 @@ type Props = {
   nowa: () => Gra
   rekord?: number // brak = wyścig dnia
   zIlu?: number // gdy gra ma ustaloną liczbę par
+  onPierwsza?: () => void // raz na grę, po pierwszej odpowiedzi
   onOdpowiedz?: (przebieg: Przejazd[]) => void // od razu po kliknięciu
   onKoniec: (gra: Gra) => void
   onMenu: () => void
 }
 
-export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: Props) {
+export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec, onMenu }: Props) {
   const [gra, setGra] = useState(nowa)
   const [start] = useState(() => Date.now())
+  const zaczeta = useRef(false)
   const { lewe, prawe, kategoria, punkty, faza, naCzas } = gra
   const wynik =
     faza === 'dobrze' || gra.komplet || (faza === 'koniec' && gra.przebieg.at(-1)?.dobrze) ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
@@ -76,6 +78,8 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     dzwiek.swiatla(krokSwiatel)
     const dobrze = czyTrafi(gra, wybor)
     zanotujOdpowiedz(prawe.id, dobrze)
+    if (!zaczeta.current) onPierwsza?.()
+    zaczeta.current = true
     onOdpowiedz?.([...gra.przebieg, { wybor, dobrze }])
     setGra((g) => odpowiedz(g, wybor))
   }

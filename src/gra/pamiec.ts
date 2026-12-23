@@ -20,6 +20,26 @@ export function zapisz(klucz: string, wartosc: string) {
   }
 }
 
+export function usun(klucz: string) {
+  try {
+    localStorage.removeItem(PRZEDROSTEK + klucz)
+  } catch {
+    // Nic nie szkodzi, patrz wyżej.
+  }
+}
+
+/** Nazwy wszystkich zapisanych rzeczy, bez przedrostka. */
+export function klucze(): string[] {
+  try {
+    return Object.keys(localStorage)
+      .filter((k) => k.startsWith(PRZEDROSTEK))
+      .map((k) => k.slice(PRZEDROSTEK.length))
+      .filter((k) => czySymulacja || !k.startsWith('test:'))
+  } catch {
+    return []
+  }
+}
+
 /** Odczyt danych zapisanych jako JSON. Null, gdy ich nie ma albo są uszkodzone. */
 export function czytajJson<T>(klucz: string): T | null {
   try {
@@ -29,16 +49,12 @@ export function czytajJson<T>(klucz: string): T | null {
   }
 }
 
-// Ustawienia gracza to nie postępy, a dzisiejsza próba zostaje, żeby reset nie dawał drugiej.
-const ZOSTAJE = ['zna-zasady', 'wyciszone', 'monitor', 'paczka', 'dzien']
+// Ustawienia gracza i licencja to nie postępy. Dzisiejsza próba i limit zostają, żeby reset nie dawał drugiej szansy.
+const ZOSTAJE = ['zna-zasady', 'wyciszone', 'monitor', 'paczka', 'dzien', 'licencja', 'limit', 'tryb-testowy', 'kadr-auto']
 
 /** Kasuje rekordy, statystyki, osiągnięcia i serię dni. */
 export function usunPostepy() {
-  try {
-    Object.keys(localStorage)
-      .filter((k) => k.startsWith(PRZEDROSTEK) && !ZOSTAJE.includes(k.slice(PRZEDROSTEK.length)))
-      .forEach((k) => localStorage.removeItem(k))
-  } catch {
-    // Nic nie szkodzi, patrz wyżej.
-  }
+  klucze()
+    .filter((k) => !ZOSTAJE.includes(k))
+    .forEach(usun)
 }

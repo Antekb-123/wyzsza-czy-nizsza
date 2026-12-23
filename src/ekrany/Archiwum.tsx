@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { czyKoniec, czytajWyscigi, ILE_PAR, punktyZ } from '../gra/dzien'
 import { dlugaData, dniMiesiaca, nazwaDnia, nazwaMiesiaca, numerWyscigu, PIERWSZY_WYSCIG, przesunMiesiac } from '../gra/kalendarz'
+import { czyDarmowa } from '../gra/sprzedaz'
 import { Maskotka } from '../swiat/Maskotka'
+import { Klodka } from './Klodka'
 import { Naglowek } from './Naglowek'
 
-type Props = { dzis: string; miesiac: string; onMiesiac: (miesiac: string) => void; onDzien: (data: string) => void; onMenu: () => void }
+type Props = { dzis: string; miesiac: string; onMiesiac: (miesiac: string) => void; onDzien: (data: string) => void; onOferta: () => void; onMenu: () => void }
 
 /** Kalendarz wszystkich dotychczasowych wyścigów. */
-export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onMenu }: Props) {
+export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onOferta, onMenu }: Props) {
   const [wyscigi] = useState(czytajWyscigi)
+  const darmowa = czyDarmowa()
   const { puste, dni } = dniMiesiaca(miesiac)
   const zagrane = Object.values(wyscigi).filter(czyKoniec).length
   const strzalka = (o: number, znak: string, opis: string, wolno: boolean) => (
@@ -28,7 +31,8 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onMenu }: Props) {
       <div className="px-2 sm:px-0">
         <Naglowek tytul="Archiwum" onPowrot={onMenu}>
           <p className="mt-2 text-xl leading-snug">
-            Zagrane wyścigi: {zagrane} z {numerWyscigu(dzis)}. Stare wyścigi możesz odrobić, ale nie liczą się do serii dni.
+            Zagrane wyścigi: {zagrane} z {numerWyscigu(dzis)}.{' '}
+            {darmowa ? 'Stare wyścigi z kłódką otwiera wersja Bez limitu.' : 'Stare wyścigi możesz odrobić, ale nie liczą się do serii dni.'}
           </p>
         </Naglowek>
       </div>
@@ -58,12 +62,13 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onMenu }: Props) {
             const wyscig = wyscigi[data]
             const koniec = wyscig && czyKoniec(wyscig)
             const punkty = koniec ? punktyZ(wyscig.przebieg) : 0
-            const stan = koniec ? `Twój wynik: ${punkty} z ${ILE_PAR}` : wyscig ? `przerwany na parze ${wyscig.przebieg.length + 1}` : 'jeszcze niezagrany'
+            const zamkniety = darmowa && !wyscig && data < dzis // zaczęty wyścig zawsze można dokończyć
+            const stan = zamkniety ? 'dostępny w wersji Bez limitu' : koniec ? `Twój wynik: ${punkty} z ${ILE_PAR}` : wyscig ? `przerwany na parze ${wyscig.przebieg.length + 1}` : 'jeszcze niezagrany'
             return (
               <li key={data} style={styl}>
                 <button
                   type="button"
-                  onClick={() => onDzien(data)}
+                  onClick={() => (zamkniety ? onOferta() : onDzien(data))}
                   title={`${nazwaDnia(data)}, ${stan}`}
                   aria-label={`Wyścig ${numerWyscigu(data)}, ${dlugaData(data)}, ${nazwaDnia(data)}, ${stan}`}
                   aria-current={data === dzis ? 'date' : undefined}
@@ -71,7 +76,7 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onMenu }: Props) {
                 >
                   <span className="text-lg leading-tight">{dzien}</span>
                   <span className={`text-xl leading-tight tytul ${koniec ? 'text-dobrze' : 'text-akcent'}`}>
-                    {koniec ? `${punkty}/${ILE_PAR}` : wyscig ? '…' : '▶'}
+                    {zamkniety ? <Klodka className="mt-0.5 size-5" /> : koniec ? `${punkty}/${ILE_PAR}` : wyscig ? '…' : '▶'}
                   </span>
                 </button>
               </li>
