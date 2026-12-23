@@ -1,4 +1,5 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { Neon } from './Neon'
 
 /** Pokazuje się tylko przy pierwszym wejściu do gry. */
 export function JakGrac({ onDalej }: { onDalej: () => void }) {
@@ -8,10 +9,7 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-7xl leading-none tytul niski:text-6xl">
-          Wyższa <br />
-          czy niższa
-        </h1>
+        <Neon />
         <h2 className="mt-10 text-3xl tytul text-akcent niski:mt-6">Jak grać</h2>
         <p className="mt-2 text-2xl leading-snug">
           Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej. Za dobrą odpowiedź

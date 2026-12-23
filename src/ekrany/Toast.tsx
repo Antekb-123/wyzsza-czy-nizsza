@@ -14,7 +14,7 @@ export function Toast({ odznaka, onKoniec }: Props) {
   }, [])
 
   return (
-    <div className="toast pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-4 rounded-2xl bg-tekst px-4 py-3 text-tlo">
+    <div className="toast pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center gap-4 bg-tekst px-4 py-3 text-tlo shadow-[0_-4px_#ffd23f,0_4px_#c9971a,-4px_0_#ffd23f,4px_0_#c9971a]">
       <span aria-hidden="true" className="text-4xl">
         {odznaka.ikona}
       </span>

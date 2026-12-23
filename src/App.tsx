@@ -142,7 +142,7 @@ export default function App() {
         return (
           <EkranGry
             nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas)}
-            podpis={(punkty) => `rekord ${Math.max(rekord, punkty)}`}
+            rekord={rekord}
             onKoniec={(gra) => zakoncz(tryb, gra)}
             onMenu={menu}
           />
@@ -165,7 +165,6 @@ export default function App() {
         return (
           <EkranGry
             nowa={() => graZRund(pary, punkty)}
-            podpis={() => 'wyzwanie dnia'}
             zIlu={ILE_PAR}
             onOdpowiedz={(przed, dobrze) => zapiszOdpowiedz(data, przed, dobrze)}
             onKoniec={(gra) => {

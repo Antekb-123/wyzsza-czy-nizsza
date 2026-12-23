@@ -27,7 +27,7 @@ export function Profil({ onReset, onMenu }: Props) {
   return (
     <main className="panel mx-auto flex max-w-2xl flex-col gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div>
-        <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer rounded-xl px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
+        <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu
         </button>
         <h1 className="mt-2 text-6xl leading-none tytul">Profil</h1>
@@ -95,7 +95,7 @@ export function Profil({ onReset, onMenu }: Props) {
           {ODZNAKI.map((o) => {
             const zdobyta = s.odznaki.includes(o.id)
             return (
-              <li key={o.id} className={`flex items-center gap-4 rounded-2xl px-4 py-3 ${zdobyta ? 'bg-powierzchnia' : 'text-przygaszony outline-2 -outline-offset-2 outline-powierzchnia'}`}>
+              <li key={o.id} className={`flex items-center gap-4 px-4 py-3 ${zdobyta ? 'bg-powierzchnia' : 'text-przygaszony outline-2 -outline-offset-2 outline-powierzchnia'}`}>
                 <span aria-hidden="true" className={`text-4xl ${zdobyta ? '' : 'opacity-40 grayscale'}`}>
                   {o.ikona}
                 </span>
@@ -118,14 +118,14 @@ export function Profil({ onReset, onMenu }: Props) {
       <button
         type="button"
         onClick={() => pytanie.current?.showModal()}
-        className="min-h-12 cursor-pointer self-center rounded-xl px-4 text-xl font-semibold text-zle hover:text-tekst"
+        className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-zle hover:text-tekst"
       >
         Resetuj postępy
       </button>
       <dialog
         ref={pytanie}
         aria-labelledby="reset-tytul"
-        className="m-auto w-[min(24rem,calc(100%-2.5rem))] rounded-3xl bg-powierzchnia p-6 text-tekst backdrop:bg-black/70"
+        className="m-auto w-[min(24rem,calc(100%-2.5rem))] bg-powierzchnia p-6 text-tekst backdrop:bg-black/70"
       >
         <h2 id="reset-tytul" className="text-3xl tytul">
           Skasować postępy?
@@ -134,7 +134,7 @@ export function Profil({ onReset, onMenu }: Props) {
           Znikną statystyki, rekordy, osiągnięcia i seria dni. Tego nie da się cofnąć. Dzisiejsze wyzwanie dnia zostanie takie, jakie jest.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk min-h-14 text-2xl tytul">
+          <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk przycisk-cyjan min-h-14 text-2xl tytul">
             Zostaw
           </button>
           <button
@@ -143,7 +143,7 @@ export function Profil({ onReset, onMenu }: Props) {
               pytanie.current?.close()
               onReset()
             }}
-            className="przycisk min-h-14 bg-zle! text-2xl tytul"
+            className="przycisk min-h-14 przycisk-czerwony text-2xl tytul"
           >
             Skasuj
           </button>

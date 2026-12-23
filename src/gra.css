@@ -34,20 +34,26 @@
     margin-bottom: calc(6 * var(--s));
   }
   .gra-punkty {
-    font-size: max(14px, 16 * var(--s));
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--s));
+    margin: 3px;
+    padding: calc(5 * var(--s)) calc(8 * var(--s));
+    line-height: 0.95;
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    color: #ffc58a;
+    font-size: max(14px, 15 * var(--s));
   }
-  .gra-punkty strong {
-    display: inline-block;
-    font-size: max(26px, 28 * var(--s));
-    line-height: 0.9;
+  .gra-punkty .led {
+    font-size: max(20px, 25 * var(--s));
   }
-  .gra-punkty > span {
+  .gra-punkty small {
     display: block;
-    font-size: max(12px, 13 * var(--s));
-    color: var(--color-przygaszony);
+    font-size: 1em;
+  }
+  .obrotomierz {
+    display: none;
+    height: calc(42 * var(--s));
   }
   .joker {
     display: flex;
@@ -56,7 +62,6 @@
     gap: 0.4rem;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    border-radius: 0.9rem;
     font-size: 1rem;
     line-height: 1;
     white-space: nowrap;
@@ -66,6 +71,20 @@
     filter: grayscale(1);
   }
   @container gra not (orientation: landscape) {
+    .gra-punkty {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 4px 6px;
+      font-size: max(13px, 14 * var(--s));
+      line-height: 0.8;
+    }
+    .gra-punkty .led {
+      font-size: max(20px, 24 * var(--s));
+    }
+    .gra-punkty-opis {
+      display: none;
+    }
     .joker-nazwa {
       position: absolute;
       width: 1px;
@@ -86,7 +105,9 @@
   }
   .gra-lewe,
   .gra-prawe {
+    position: relative;
     display: flex;
+    margin-inline: 4px;
     align-items: center;
     min-height: 0;
   }
@@ -98,19 +119,21 @@
     align-items: center;
     justify-content: center;
     gap: calc(12 * var(--s));
-    padding: calc(9 * var(--s)) calc(4 * var(--s));
+    margin: calc(13 * var(--s)) 3px;
+    padding: calc(6 * var(--s)) calc(8 * var(--s));
+    background: #0f0b26eb;
+    box-shadow: 0 -3px var(--kategoria), 0 3px var(--kategoria), -3px 0 var(--kategoria), 3px 0 var(--kategoria);
   }
   .gra-pytanie > svg {
     flex: none;
     width: calc(46 * var(--s));
     padding: calc(9 * var(--s));
-    border-radius: calc(13 * var(--s));
     background: var(--kategoria);
     color: var(--color-tlo);
   }
   .gra-pytanie h1 {
-    font-size: max(19px, 27 * var(--s));
-    line-height: 1;
+    font-size: max(19px, 26 * var(--s));
+    line-height: 0.95;
     text-wrap: balance;
   }
   .gra-pytanie em {
@@ -133,13 +156,12 @@
     grid-area: przyciski;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: calc(12 * var(--s));
-    margin-top: calc(12 * var(--s));
+    gap: calc(6 * var(--s));
+    margin: calc(9 * var(--s)) 0 calc(6 * var(--s));
   }
   .gra-przyciski .przycisk {
-    min-height: max(56px, 78 * var(--s));
+    min-height: max(52px, 66 * var(--s));
     gap: calc(12 * var(--s));
-    border-radius: calc(20 * var(--s));
     text-align: left;
   }
   .gra-przyciski svg {
@@ -150,6 +172,7 @@
     rotate: 180deg;
   }
   .gra-przyciski .tytul {
+    text-transform: uppercase;
     font-size: max(26px, 36 * var(--s));
     line-height: 0.9;
   }
@@ -167,26 +190,30 @@
     flex-direction: column;
     width: 100%;
     height: 100%;
-    overflow: hidden;
-    border-radius: calc(22 * var(--s));
     background: var(--karta);
-    outline: 4px solid transparent;
-    outline-offset: -4px;
+    /* Pikselowa ramka tablicy na torze */
+    --jasna: #cfd6ee;
+    --ciemna: #6b6a98;
+    box-shadow: 0 -4px var(--jasna), 0 4px var(--ciemna), -4px 0 var(--jasna), 4px 0 var(--ciemna);
   }
-  /* Obwódka leży nad zdjęciem. */
+  /* Nity w rogach */
   .karta-auta::after {
+    --nit: linear-gradient(#ffd23f, #ffd23f);
     content: '';
     position: absolute;
-    inset: 0;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    border-radius: inherit;
+    inset: 5px;
+    background: var(--nit) 0 0, var(--nit) 100% 0, var(--nit) 0 100%, var(--nit) 100% 100%;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
     pointer-events: none;
   }
-  .karta-dobrze::after {
-    border: 4px solid var(--color-dobrze);
+  .karta-dobrze {
+    --jasna: var(--color-dobrze);
+    --ciemna: #22a35a;
   }
-  .karta-zle::after {
-    border: 4px solid var(--color-zle);
+  .karta-zle {
+    --jasna: var(--color-zle);
+    --ciemna: #d8434f;
   }
   .karta-foto {
     position: relative;
@@ -230,8 +257,7 @@
     top: calc(12 * var(--s));
     left: calc(12 * var(--s));
     z-index: 1;
-    padding: 0.2em 0.45em 0.08em;
-    border-radius: 0.35em;
+    padding: 0.12em 0.4em 0.18em;
     font-size: max(20px, 26 * var(--s));
     line-height: 1;
     color: var(--color-tlo);
@@ -257,7 +283,7 @@
   }
   /* Nazwa dostaje całe miejsce, które zostaje obok wartości. */
   .karta-model {
-    font-size: min(44 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+    font-size: min(44 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery)));
     line-height: 0.95;
     white-space: nowrap;
   }
@@ -272,6 +298,9 @@
   }
   /* Na niskiej karcie jest miejsce tylko na jedną linię opisu. */
   @container (max-height: 240px) {
+    .karta-foto {
+      flex-basis: 63%;
+    }
     .karta-wersja {
       -webkit-line-clamp: 1;
     }
@@ -305,13 +334,34 @@
     .gra {
       --s: clamp(0.5px, min(100cqw / 1280, 100cqh / 720), 2px);
       --tor: 20cqh;
-      grid-template: 'pasek pasek pasek' auto 'zegar zegar zegar' auto 'lewe pytanie prawe' minmax(0, 1fr) 'lewe przyciski prawe' minmax(0, 1fr) 'tor tor tor' var(--tor) / minmax(0, 1fr) calc(300 * var(--s)) minmax(0, 1fr);
+      grid-template: 'pasek pasek pasek' auto 'zegar zegar zegar' auto 'lewe pytanie prawe' minmax(0, 1.45fr) 'lewe przyciski prawe' minmax(0, 1fr) 'tor tor tor' var(--tor) / minmax(0, 1fr) calc(300 * var(--s)) minmax(0, 1fr);
       column-gap: calc(20 * var(--s));
       max-width: calc(1360 * var(--s));
       padding-inline: max(calc(24 * var(--s)), env(safe-area-inset-left), env(safe-area-inset-right));
     }
+    .jokery {
+      gap: 0.4rem;
+    }
     .joker {
       padding-inline: 0.75rem;
+    }
+    .obrotomierz {
+      display: block;
+    }
+    .gra-punkty .led {
+      font-size: calc(32 * var(--s));
+    }
+    .gra-punkty {
+      font-size: max(14px, 18 * var(--s));
+    }
+    /* Tablice stoją na słupkach wbitych w pobocze. */
+    .gra-lewe::before,
+    .gra-prawe::before {
+      --slupek: linear-gradient(90deg, #8d8fb8 30%, #565488 30% 70%, #332f5c 70%);
+      content: '';
+      position: absolute;
+      inset: 50% 16% calc(var(--tor) * -0.75);
+      background: var(--slupek) 0 0 / calc(14 * var(--s)) 100% no-repeat, var(--slupek) 100% 0 / calc(14 * var(--s)) 100% no-repeat;
     }
     .gra .karta-auta {
       height: auto;
@@ -321,25 +371,28 @@
     .gra-pytanie {
       flex-direction: column;
       align-self: end;
-      padding: 0 0 calc(18 * var(--s));
+      width: calc(100% - 6px);
+      margin-block: 0 calc(12 * var(--s));
+      padding: calc(12 * var(--s)) calc(10 * var(--s)) calc(10 * var(--s));
       text-align: center;
     }
     .gra-pytanie > svg {
       width: calc(64 * var(--s));
     }
     .gra-pytanie h1 {
-      font-size: max(19px, 38 * var(--s));
+      font-size: max(19px, 36 * var(--s));
     }
     .gra-pytanie p {
       font-size: max(12px, 17 * var(--s));
     }
     .gra-przyciski {
       grid-template-columns: 1fr;
+      gap: calc(12 * var(--s));
       align-self: start;
-      margin-top: 0;
+      margin: 0;
     }
     .gra-przyciski .przycisk {
-      min-height: max(48px, 88 * var(--s));
+      min-height: max(44px, 74 * var(--s));
     }
     /* Więcej jest nad Mniej, tak jak strzałki. */
     .przycisk-wiecej {
@@ -355,7 +408,7 @@
       --liczba: min(84 * var(--s), 24cqh, 50cqw / var(--szer-wartosci));
     }
     .karta-model {
-      font-size: min(58 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+      font-size: min(58 * var(--s), 19cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery)));
     }
     .karta-marka {
       font-size: max(10px, 15 * var(--s));
@@ -377,14 +430,15 @@
       max-width: none;
     }
     .gra-pytanie {
-      padding-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
+      padding: 0.3rem 0.4rem;
+    }
+    .gra-lewe::before,
+    .gra-prawe::before {
+      content: none;
     }
     .gra-pytanie > svg {
       display: none;
-    }
-    .gra .karta-auta {
-      height: 100%;
-      aspect-ratio: auto;
     }
   }
 

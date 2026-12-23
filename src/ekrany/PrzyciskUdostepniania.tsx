@@ -24,7 +24,7 @@ export function PrzyciskUdostepniania({ tekst, className = '' }: Props) {
             rows={4}
             value={tekst}
             onFocus={(e) => e.target.select()}
-            className="mt-1 w-full rounded-2xl bg-powierzchnia p-3"
+            className="mt-1 w-full bg-powierzchnia p-3"
           />
         </label>
       )}

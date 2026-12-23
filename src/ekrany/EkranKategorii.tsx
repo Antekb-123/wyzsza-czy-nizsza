@@ -15,7 +15,7 @@ export function EkranKategorii({ naCzas, paczka, onPaczka, onWybor, onMenu }: Pr
         <PrzyciskDzwieku />
       </div>
       <div>
-        <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer rounded-xl px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
+        <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
           ‹ Menu
         </button>
         <h1 className="mt-2 text-6xl leading-none tytul">{naCzas ? 'Na czas' : 'Gra bez końca'}</h1>

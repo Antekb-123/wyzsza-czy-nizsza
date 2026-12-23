@@ -19,7 +19,7 @@ export function PasekJokerow({ jokery, aktywne, onPodpowiedz, onPomin }: Props) 
 
   // Na telefonie widać same ikony, a nazwy czyta tylko czytnik ekranu.
   return (
-    <div className="flex gap-1.5">
+    <div className="jokery flex">
       {przycisk(jokery.podpowiedz, onPodpowiedz, '💡', 'Podpowiedź')}
       {przycisk(jokery.pomin, onPomin, '⏭️', 'Pomiń')}
       {/* To nie przycisk: druga szansa włącza się sama. */}

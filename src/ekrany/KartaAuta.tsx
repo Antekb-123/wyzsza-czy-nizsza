@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { kolorMarki } from '../dane/kolory'
 import type { Auto } from '../gra/typy'
+import { szerokoscNapisu } from '../gra/litery'
 import { opisWersji } from '../gra/wersja'
 import { Kadr } from './Kadr'
 
@@ -26,7 +27,7 @@ export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan }:
         {
           '--marka': kolorMarki(auto.marka),
           '--szer-wartosci': szerokosc,
-          '--litery': auto.model.length, // długa nazwa dostaje mniejsze litery
+          '--litery': szerokoscNapisu(auto.model), // długa nazwa dostaje mniejsze litery
           // Nazwa przejścia pozwala przeglądarce śledzić kartę, gdy zmienia miejsce.
           viewTransitionName: `auto-${auto.id}`,
           viewTransitionClass: szybko ? 'karta szybka' : 'karta',

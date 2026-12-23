@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource/bebas-neue/400.css';
+@import '@fontsource/jersey-25/400.css';
 @import '@fontsource/barlow/600.css';
 @import '@fontsource/barlow/700.css';
 @import './swiat/swiat.css';
@@ -25,9 +25,9 @@
   --color-zle: #ff8a8a;
 }
 
-/* Nagłówki, nazwy aut i duże liczby. Bebas Neue ma tylko jedną grubość. */
+/* Nagłówki, nazwy aut i duże liczby. Pikselowa Jersey 25 ma tylko jedną grubość. */
 @utility tytul {
-  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-family: 'Jersey 25', 'Arial Narrow', sans-serif;
   font-weight: 400;
 }
 
@@ -44,57 +44,68 @@ body {
 }
 
 @layer components {
+  /* Pikselowy przycisk: jasna krawędź z góry i lewej, ciemna z dołu i prawej. Po kliknięciu się wciska. */
   .przycisk {
+    --tlo-przycisku: #b3430a;
+    --jasna: #ffb35c;
+    --ciemna: #6e2404;
+    --px: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 1.25rem;
-    background: var(--color-akcent);
-    color: var(--color-tlo);
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: transform 120ms, opacity 120ms;
-  }
-  .przycisk:hover {
-    background: #ffdc6b;
-  }
-  .przycisk-ciemny {
-    background: var(--color-powierzchnia);
-    color: var(--color-tekst);
-  }
-  .przycisk-ciemny:hover {
-    background: #3a2e7a;
-  }
-  .przycisk:active {
-    transform: scale(0.96);
-  }
-  /* Biały tekst ma na obu kolorach kontrast powyżej 5:1. */
-  .przycisk-mniej,
-  .przycisk-wiecej {
-    --tlo-przycisku: #1f63d6;
-    --obwodka: #8db8ff;
+    margin: var(--px);
     background: var(--tlo-przycisku);
     color: #fff;
-    box-shadow: inset 0 -4px rgb(0 0 0 / 0.22);
-    transition: transform 120ms, opacity 120ms, background 120ms, box-shadow 120ms;
+    box-shadow: 0 calc(-1 * var(--px)) var(--jasna), calc(-1 * var(--px)) 0 var(--jasna), var(--px) 0 var(--ciemna), 0 var(--px) var(--ciemna),
+      0 calc(2 * var(--px)) rgb(0 0 0 / 0.5);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 60ms, background 120ms;
+  }
+  .przycisk-roz {
+    --tlo-przycisku: #8c2a78;
+    --jasna: #ff8ad0;
+    --ciemna: #4d1245;
+  }
+  .przycisk-cyjan {
+    --tlo-przycisku: #1a5f86;
+    --jasna: #6fdcff;
+    --ciemna: #0b3550;
+  }
+  .przycisk-ciemny {
+    --tlo-przycisku: #2c2260;
+    --jasna: #7a69c8;
+    --ciemna: #150f35;
+    --px: 3px;
+  }
+  .przycisk-czerwony {
+    --tlo-przycisku: #b3203c;
+    --jasna: #ff8a9c;
+    --ciemna: #5c0a1b;
+  }
+  /* Biały tekst ma na obu kolorach kontrast powyżej 5:1. */
+  .przycisk-mniej {
+    --tlo-przycisku: #1c5fc4;
+    --jasna: #6fc3ff;
+    --ciemna: #0c2f70;
   }
   .przycisk-wiecej {
-    --tlo-przycisku: #c73a0a;
-    --obwodka: #ffb08f;
+    --tlo-przycisku: #c9330f;
+    --jasna: #ff9a5c;
+    --ciemna: #6b1405;
   }
   @media (hover: hover) {
-    .przycisk-mniej:enabled:hover,
-    .przycisk-wiecej:enabled:hover {
-      background: color-mix(in srgb, var(--tlo-przycisku) 82%, #000);
-      box-shadow: 0 0 0 3px var(--obwodka);
+    .przycisk:enabled:hover {
+      --jasna: #fff;
+      background: color-mix(in srgb, var(--tlo-przycisku) 85%, #000);
     }
   }
-  .przycisk-mniej:enabled:active,
-  .przycisk-wiecej:enabled:active,
+  .przycisk:enabled:active,
   .przycisk-mniej.przycisk-wybrany,
   .przycisk-wiecej.przycisk-wybrany {
-    background: color-mix(in srgb, var(--tlo-przycisku) 70%, #000);
-    box-shadow: 0 0 0 3px #fff;
+    transform: translateY(var(--px));
+    background: color-mix(in srgb, var(--tlo-przycisku) 75%, #000);
+    box-shadow: 0 calc(-1 * var(--px)) #fff, calc(-1 * var(--px)) 0 #fff, var(--px) 0 #fff, 0 var(--px) #fff;
   }
   .przycisk:disabled {
     opacity: 0.4;
@@ -105,7 +116,7 @@ body {
   }
   .przycisk:focus-visible {
     outline: 3px solid var(--color-tekst);
-    outline-offset: 3px;
+    outline-offset: 6px;
   }
 }
 
@@ -161,10 +172,10 @@ body {
   pointer-events: none;
   translate: -50% -50%;
   padding: 0.75rem 1.75rem 1rem;
-  border-radius: 1.75rem;
-  background: var(--color-tlo);
+  background: #0f0b26;
+  box-shadow: 0 -4px #ffd23f, 0 4px #ffd23f, -4px 0 #ffd23f, 4px 0 #ffd23f;
   color: var(--color-akcent);
-  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-family: 'Jersey 25', 'Arial Narrow', sans-serif;
   font-size: 5rem;
   font-weight: 400;
   line-height: 1;

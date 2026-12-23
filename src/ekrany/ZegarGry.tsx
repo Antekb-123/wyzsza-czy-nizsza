@@ -25,9 +25,9 @@ export function ZegarGry({ koniec, calosc, onKoniec }: Props) {
 
   return (
     <div role="timer" className="flex min-h-11 items-center gap-3 px-2">
-      <div className="h-3 flex-1 overflow-hidden rounded-full bg-powierzchnia">
+      <div className="ramka-led pasek-czasu relative h-3.5 flex-1 overflow-hidden">
         <div
-          className={`h-full origin-left rounded-full ${malo ? 'bg-zle' : 'bg-akcent'}`}
+          className={`h-full origin-left ${malo ? 'bg-zle' : 'bg-akcent'}`}
           style={{ transform: `scaleX(${Math.min(zostalo / calosc, 1)})`, transition: 'transform 100ms linear' }}
         />
       </div>

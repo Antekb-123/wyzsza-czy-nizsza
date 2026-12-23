@@ -12,7 +12,7 @@ export function WyborPaczki({ wybrana, onWybor }: Props) {
           type="button"
           aria-pressed={p.id === wybrana.id}
           onClick={() => onWybor(p)}
-          className={`min-h-11 cursor-pointer rounded-xl px-3 text-lg leading-none font-bold outline-2 -outline-offset-2 ${
+          className={`min-h-11 cursor-pointer px-3 text-lg leading-none font-bold outline-2 -outline-offset-2 ${
             p.id === wybrana.id ? 'bg-tekst text-tlo outline-tekst' : 'text-przygaszony outline-powierzchnia hover:text-tekst'
           }`}
         >

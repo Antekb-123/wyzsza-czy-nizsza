@@ -145,7 +145,7 @@ export function Kadrowanie() {
           onChange={(e) => setSzukane(e.target.value)}
           placeholder="Szukaj auta"
           aria-label="Szukaj auta"
-          className="min-h-11 w-40 rounded-xl bg-powierzchnia px-3 text-lg"
+          className="min-h-11 w-40 bg-powierzchnia px-3 text-lg"
         />
       </div>
 
@@ -178,7 +178,7 @@ export function Kadrowanie() {
                 ref={ramka}
                 onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
                 onPointerMove={(e) => e.buttons === 1 && przeciagnij(e.movementX, e.movementY)}
-                className="relative aspect-video cursor-grab touch-none overflow-hidden rounded-2xl bg-powierzchnia select-none active:cursor-grabbing"
+                className="relative aspect-video cursor-grab touch-none overflow-hidden bg-powierzchnia select-none active:cursor-grabbing"
               >
                 <Kadr key={auto.id} zdjecie={auto.zdjecie} kadr={kadr} />
                 {/* Celownik pomaga ustawić auto na środku. */}
@@ -222,7 +222,7 @@ export function Kadrowanie() {
               ].map(([nazwa, ksztalt]) => (
                 <figure key={nazwa}>
                   <figcaption className="mb-1 text-przygaszony">{nazwa}</figcaption>
-                  <div className="karta-foto rounded-xl" style={{ aspectRatio: ksztalt, '--karta': '#17132f' } as CSSProperties}>
+                  <div className="karta-foto" style={{ aspectRatio: ksztalt, '--karta': '#17132f' } as CSSProperties}>
                     <Kadr key={auto.id} zdjecie={auto.zdjecie!} kadr={kadr} />
                   </div>
                 </figure>
@@ -235,7 +235,7 @@ export function Kadrowanie() {
       {!import.meta.env.DEV && Object.keys(zapisane).length > 0 && (
         <section>
           <h2 className="tytul text-2xl">Zapisane kadry: skopiuj przed zamknięciem strony</h2>
-          <textarea readOnly value={json} rows={8} aria-label="Kadry w formacie JSON" className="mt-2 w-full rounded-xl bg-powierzchnia p-3 font-mono text-sm" />
+          <textarea readOnly value={json} rows={8} aria-label="Kadry w formacie JSON" className="mt-2 w-full bg-powierzchnia p-3 font-mono text-sm" />
           <button type="button" onClick={() => void navigator.clipboard.writeText(json).then(() => setKomunikat('Skopiowane.'))} className={maly}>
             Kopiuj JSON
           </button>

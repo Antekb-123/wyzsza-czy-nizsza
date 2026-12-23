@@ -28,10 +28,89 @@
     min-height: calc(100dvh - 0.75rem - var(--dol));
     margin-block: 0.75rem var(--dol);
     background: #0f0b26f0;
+    box-shadow: 0 -4px #6b5bb8, 0 4px #2e2560, -4px 0 #6b5bb8, 4px 0 #2e2560;
   }
   @media (min-width: 640px) {
     .panel {
       min-height: 0;
     }
+  }
+
+  /* Neonowy szyld z tytułem */
+  .neon {
+    width: fit-content;
+    margin: 4px auto;
+    padding: 0.22em 0.4em 0.3em;
+    background: #120d2be8;
+    box-shadow: 0 -4px #6b5bb8, 0 4px #2e2560, -4px 0 #6b5bb8, 4px 0 #2e2560;
+    font-size: clamp(2.5rem, min(14.5vw, 9.5dvh), 5rem);
+    line-height: 0.95;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .neon span {
+    --poswiata: #ff2f92;
+    display: block;
+    color: #ffe3f1;
+    text-shadow: 2px 0 var(--poswiata), -2px 0 var(--poswiata), 0 2px var(--poswiata), 0 -2px var(--poswiata), 0 0 22px var(--poswiata);
+    animation: migotanie 7s infinite;
+  }
+  .neon .neon-cyjan {
+    --poswiata: #0a9fd0;
+    color: #e2fbff;
+    animation-delay: -3s;
+  }
+
+  /* Cyfrowy wyświetlacz i obrotomierz */
+  .led {
+    display: inline-flex;
+    gap: 0.12em;
+  }
+  .led svg {
+    height: 1em;
+  }
+  .led-swieci {
+    fill: #ff9d2e;
+  }
+  .led-zgaszona {
+    fill: #3a1f1c;
+  }
+  .ramka-led {
+    background: #0a0716;
+    box-shadow: 0 -3px #5a4b9e, 0 3px #5a4b9e, -3px 0 #5a4b9e, 3px 0 #5a4b9e;
+  }
+  /* Pasek czasu z osobnych kostek */
+  .pasek-czasu::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 10px, #0a0716 10px 13px);
+  }
+  .obrotomierz-wskazowka {
+    transform-origin: 37px 39px;
+    transition: rotate 500ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+}
+
+@keyframes migotanie {
+  0%,
+  91%,
+  94%,
+  97%,
+  100% {
+    opacity: 1;
+  }
+  92.5%,
+  95.5% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon span {
+    animation: none;
+  }
+  .obrotomierz-wskazowka {
+    transition: none;
   }
 }

@@ -15,7 +15,7 @@ export function PrzyciskDzwieku() {
       type="button"
       onClick={przelacz}
       aria-label={wyciszone ? 'Włącz dźwięk' : 'Wycisz dźwięk'}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-przygaszony hover:text-tekst"
+      className="grid size-11 shrink-0 cursor-pointer place-items-center text-przygaszony hover:text-tekst"
     >
       <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />

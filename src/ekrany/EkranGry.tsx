@@ -5,11 +5,13 @@ import { zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
 import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
+import { szerokoscNapisu } from '../gra/litery'
 import { czyNagrywanie } from '../gra/nagrywanie'
 import { IkonaKategorii } from './IkonaKategorii'
 import { KartaAuta } from './KartaAuta'
 import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
+import { Obrotomierz, Wyswietlacz } from './Wyswietlacz'
 import { ZegarGry } from './ZegarGry'
 
 const CO_ILE_SERIA = 5
@@ -18,14 +20,14 @@ export const KARA = 5_000
 
 type Props = {
   nowa: () => Gra
-  podpis: (punkty: number) => string // mały napis pod punktami
+  rekord?: number // brak = wyzwanie dnia
   zIlu?: number // gdy gra ma ustaloną liczbę par
   onOdpowiedz?: (punktyPrzed: number, dobrze: boolean) => void // od razu po kliknięciu
   onKoniec: (gra: Gra) => void
   onMenu: () => void
 }
 
-export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: Props) {
+export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: Props) {
   const [gra, setGra] = useState(nowa)
   const [start] = useState(() => Date.now())
   const { lewe, prawe, kategoria, punkty, faza, naCzas } = gra
@@ -85,9 +87,8 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
       </p>
     </div>
   )
-  // Szerokość napisu w Bebas Neue: znak to ok. 0,41 wysokości, spacja mniej, jednostka jest o połowę mniejsza.
-  const szerokosc = (tekst: string) =>
-    [...tekst].reduce((suma, znak) => suma + (/\s/.test(znak) ? 0.18 : 0.41), 0) + kategoria.jednostka.length * 0.21 + 0.2
+  // Jednostka jest o połowę mniejsza niż liczba.
+  const szerokosc = (tekst: string) => szerokoscNapisu(tekst) + szerokoscNapisu(kategoria.jednostka) / 2 + 0.27
   const tekstLewego = kategoria.formatuj(wartosc(lewe, kategoria.id)!)
   const tekstPrawego = faza === 'pytanie' ? (przedzial ?? '?') : kategoria.formatuj(wartoscPrawego)
   const [przed, wyroznione, po] = kategoria.pytanie
@@ -107,13 +108,14 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
       )}
       <main className={`gra ${wynik === 'zle' ? 'wstrzas' : ''} ${czyNagrywanie ? 'gra-nagrywanie' : ''}`} style={{ '--kategoria': kategoria.kolor } as CSSProperties}>
         <div className="gra-pasek">
-          <p className="gra-punkty">
-            <strong key={punkty} className="wyskok tytul">
-              {punkty}
-            </strong>
-            {zIlu ? `/${zIlu}` : ' pkt'}
-            <span>{podpis(punkty)}</span>
-          </p>
+          <div className="gra-punkty ramka-led tytul">
+            <Obrotomierz postep={punkty / (zIlu ?? Math.max(rekord ?? 0, 10))} />
+            <Wyswietlacz key={punkty} liczba={punkty} miejsca={zIlu ? 2 : 3} className="wyskok" />
+            <p>
+              <span className="gra-punkty-opis">{zIlu ? 'wyzwanie dnia' : 'pkt'}</span>
+              <small>{zIlu ? `z ${zIlu} par` : `rekord ${Math.max(rekord ?? 0, punkty)}`}</small>
+            </p>
+          </div>
           {gra.jokery && (
             <PasekJokerow
               jokery={gra.jokery}
@@ -124,8 +126,11 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           )}
           {!czyNagrywanie && (
             <div className="-mr-2 flex items-center">
-              <button type="button" onClick={onMenu} className="min-h-11 cursor-pointer rounded-xl px-2 text-lg text-przygaszony hover:text-tekst">
-                Menu
+              <button type="button" onClick={onMenu} aria-label="Menu" className="flex min-h-11 min-w-10 cursor-pointer items-center justify-center gap-2 text-lg text-przygaszony hover:text-tekst">
+                <svg viewBox="0 0 10 9" aria-hidden="true" className="w-5" fill="currentColor" shapeRendering="crispEdges">
+                  <path d="M0 0h10v2H0zM0 3.500h10v2H0zM0 7h10v2H0z" />
+                </svg>
+                <span className="joker-nazwa">Menu</span>
               </button>
               <PrzyciskDzwieku />
             </div>
@@ -185,8 +190,8 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
               onClick={() => wybierz(wybor)}
               className={`przycisk przycisk-${wybor} ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                <path d="M12 2 23 14h-7v8H8v-8H1z" />
+              <svg viewBox="0 0 11 11" aria-hidden="true" fill="currentColor" shapeRendering="crispEdges">
+                <path d="M5 0h1v1h1v1h1v1h1v1h1v1h1v1H8v5H3V6H0V5h1V4h1V3h1V2h1V1h1z" />
               </svg>
               <span>
                 <span className="tytul block">{kategoria[wybor].duzy}</span>

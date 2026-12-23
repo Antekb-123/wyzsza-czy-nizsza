@@ -8,6 +8,7 @@ import type { Runda } from '../gra/zasady'
 import { Ciekawostka } from './Ciekawostka'
 import { Odliczanie } from './Odliczanie'
 import { OstatniaPara } from './OstatniaPara'
+import { Wyswietlacz } from './Wyswietlacz'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
 import { useZegar } from './useZegar'
 
@@ -36,9 +37,9 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
       <div>
         <h1 className="text-4xl tytul">{komplet ? 'Komplet!' : 'Wyzwanie dnia'}</h1>
         <p className="text-2xl text-przygaszony">{krotkaData(data)}</p>
-        <p className={`${swiezo ? 'wyskok' : ''} mt-3 origin-left text-9xl leading-none tytul tabular-nums niski:text-8xl`}>
-          {punkty}
-          <span className="text-5xl text-przygaszony">/{ILE_PAR}</span>
+        <p className={`${swiezo ? 'wyskok' : ''} ramka-led mx-1 mt-5 flex w-fit origin-left items-end gap-3 px-4 py-3 text-8xl leading-none niski:text-7xl`}>
+          <Wyswietlacz liczba={punkty} miejsca={2} />
+          <span className="text-4xl text-[#ffc58a] tytul">z {ILE_PAR}</span>
         </p>
         <p aria-hidden="true" className="mt-2 text-xl leading-tight break-all">
           {siatka(punkty)}
@@ -62,7 +63,7 @@ export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: 
           </p>
         )}
         <PrzyciskUdostepniania tekst={tekstDnia(data, punkty, seria)} className={nowyDzien ? 'przycisk-ciemny' : ''} />
-        <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
+        <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer text-xl font-semibold text-przygaszony hover:text-tekst">
           Menu
         </button>
       </div>

@@ -7,6 +7,7 @@ import type { Runda } from '../gra/zasady'
 import { Ciekawostka } from './Ciekawostka'
 import { KARA } from './EkranGry'
 import { OstatniaPara } from './OstatniaPara'
+import { Wyswietlacz } from './Wyswietlacz'
 import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
 
 export type Wynik = {
@@ -33,8 +34,10 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
       <div>
         <h1 className="text-4xl tytul">{komplet ? 'Komplet! Auta się skończyły' : tryb.naCzas ? 'Koniec czasu' : 'Koniec gry'}</h1>
         <p className="text-2xl text-przygaszony">{tryb.pelnaNazwa}</p>
-        <p className="wyskok mt-4 origin-left text-9xl leading-none tytul tabular-nums">{punkty}</p>
-        <p className={`mt-1 text-2xl ${nowyRekord ? 'text-akcent' : ''}`}>
+        <p className="ramka-led wyskok mx-1 mt-5 w-fit origin-left px-4 py-3 text-8xl leading-none">
+          <Wyswietlacz liczba={punkty} miejsca={2} />
+        </p>
+        <p className={`mt-3 text-2xl ${nowyRekord ? 'text-akcent' : ''}`}>
           {nowyRekord ? 'pkt. To Twój nowy rekord!' : `pkt. Twój rekord: ${rekord}`}
         </p>
 
@@ -54,10 +57,10 @@ export function EkranKonca({ wynik, onJeszczeRaz, onKategorie, onMenu }: Props) 
         </button>
         <PrzyciskUdostepniania tekst={tekstWyniku(punkty, tryb.pelnaNazwa)} className="przycisk-ciemny" />
         <div className="grid grid-cols-2 gap-3">
-          <button type="button" onClick={onKategorie} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
+          <button type="button" onClick={onKategorie} className="min-h-12 cursor-pointer text-xl font-semibold text-przygaszony hover:text-tekst">
             Zmień kategorię
           </button>
-          <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer rounded-xl text-xl font-semibold text-przygaszony hover:text-tekst">
+          <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer text-xl font-semibold text-przygaszony hover:text-tekst">
             Menu
           </button>
         </div>
