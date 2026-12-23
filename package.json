@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "sprawdz-dane": "node skrypty/sprawdz-dane.mjs",
     "pobierz-zdjecia": "node skrypty/pobierz-zdjecia.mjs",
-    "szukaj-zdjec": "node skrypty/szukaj-zdjec.mjs"
+    "szukaj-zdjec": "node skrypty/szukaj-zdjec.mjs",
+    "rysuj-ikony": "node skrypty/rysuj-ikony.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
