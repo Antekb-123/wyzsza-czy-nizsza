@@ -24,10 +24,11 @@ for (let i = 0; i < tytuly.length; i += 50) {
 
 const braki = []
 const watpliwe = []
+const doWymiany = []
 for (const a of auta) {
   const nazwa = `${a.marka} ${a.model} (${a.wersja})`
   if (a.zdjecie?.zrodlo === 'wlasne') continue
-  const { plik: tytul, uwaga } = wybor[a.id] ?? {}
+  const { plik: tytul, uwaga, do_wymiany } = wybor[a.id] ?? {}
   const z = tytul && info.get(tytul)
   if (tytul && !z) console.log(`BŁĄD  ${nazwa}: nie ma pliku ${tytul}`)
   if (z && !wolnaLicencja(z.licencja)) console.log(`BŁĄD  ${nazwa}: licencja „${z.licencja}” jest niedozwolona`)
@@ -35,13 +36,21 @@ for (const a of auta) {
   const plik = `${a.id}.webp`
   const cel = new URL(plik, zdjecia)
   let zdjecie = null
+  let kadr = a.kadr
   if (z && z.autor && wolnaLicencja(z.licencja)) {
     zdjecie = { zrodlo: 'commons', plik, autor: z.autor, licencja: z.licencja, licencjaLink: z.licencjaLink, link: z.link }
+    if (a.zdjecie?.link !== z.link) kadr = { x: 50, y: 50, zoom: 1, niepewny: true } // nowe zdjęcie trzeba wykadrować od nowa
     if (!existsSync(cel) || a.zdjecie?.link !== z.link) {
       const oryginal = Buffer.from(await (await pobierz(z.miniatura)).arrayBuffer())
       writeFileSync(cel, await sharp(oryginal).rotate().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 68 }).toBuffer())
       console.log(nazwa)
       await new Promise((r) => setTimeout(r, 400))
+    }
+    const { width, height } = await sharp(readFileSync(cel)).metadata()
+    zdjecie.proporcje = Number((width / height).toFixed(3))
+    if (do_wymiany) {
+      zdjecie.do_wymiany = do_wymiany
+      doWymiany.push(`- **${nazwa}**: ${do_wymiany} ([zdjęcie](${z.link}))`)
     }
     if (uwaga) watpliwe.push(`- **${nazwa}**: ${uwaga} ([zdjęcie](${z.link}))`)
   } else {
@@ -50,11 +59,17 @@ for (const a of auta) {
   }
   for (const p of pliki) {
     p.tekst = p.tekst.replace(new RegExp(`("id": "${a.id}",[\\s\\S]*?"zdjecie": )(null|\\{[^\\n]*\\})`), (_, przed) => przed + JSON.stringify(zdjecie))
+    if (kadr && kadr !== a.kadr) {
+      const tekst = `"kadr": {"x": 50, "y": 50, "zoom": 1, "niepewny": true}`
+      p.tekst = a.kadr
+        ? p.tekst.replace(new RegExp(`("id": "${a.id}",[\\s\\S]*?)"kadr": \\{[^}]*\\}`), (_, przed) => przed + tekst)
+        : p.tekst.replace(new RegExp(`("id": "${a.id}",[\\s\\S]*?"zdjecie": \\{[^\\n]*\\},\\n)( *)`), (_, przed, wciecie) => `${przed}${wciecie}${tekst},\n${wciecie}`)
+    }
   }
 }
 for (const p of pliki) writeFileSync(p.url, p.tekst)
 writeFileSync(
   new URL('../ZDJECIA_DO_POPRAWY.md', import.meta.url),
-  `# Zdjęcia do poprawy\n\n## Auta bez zdjęcia (${braki.length})\n\n${braki.join('\n')}\n\n## Zdjęcia wątpliwe (${watpliwe.length})\n\n${watpliwe.join('\n')}\n`,
+  `# Zdjęcia do poprawy\n\n## Auta bez zdjęcia (${braki.length})\n\n${braki.join('\n')}\n\n## Zdjęcia do wymiany (${doWymiany.length})\n\n${doWymiany.join('\n')}\n\n## Zdjęcia wątpliwe (${watpliwe.length})\n\n${watpliwe.join('\n')}\n`,
 )
-console.log(`Ze zdjęciem: ${auta.length - braki.length}, bez zdjęcia: ${braki.length}, wątpliwe: ${watpliwe.length}`)
+console.log(`Ze zdjęciem: ${auta.length - braki.length}, bez zdjęcia: ${braki.length}, do wymiany: ${doWymiany.length}, wątpliwe: ${watpliwe.length}`)

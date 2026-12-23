@@ -37,6 +37,9 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
     if (z && !['commons', 'wlasne'].includes(z.zrodlo)) blad(`${nazwa}: zdjecie.zrodlo to „commons” albo „wlasne”`)
     if (z?.zrodlo === 'commons' && !(z.autor && wolnaLicencja(z.licencja) && z.link.startsWith('https://commons.wikimedia.org/')))
       blad(`${nazwa}: zdjęcie z Commons musi mieć autora, wolną licencję i link`)
+    const k = a.kadr
+    if (z && !k) blad(`${nazwa}: brak pola „kadr”, np. {"x": 50, "y": 50, "zoom": 1}`)
+    if (k && !(k.x >= 0 && k.x <= 100 && k.y >= 0 && k.y <= 100 && k.zoom >= 0.4 && k.zoom <= 4)) blad(`${nazwa}: dziwny kadr ${JSON.stringify(k)}`)
     if (a.ciekawostka !== undefined && !/^\S.{10,118}\.$/.test(a.ciekawostka))
       blad(`${nazwa}: ciekawostka ma być jednym krótkim zdaniem z kropką`)
 

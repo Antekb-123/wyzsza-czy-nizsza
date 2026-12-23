@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { zapisKadru } from './skrypty/zapis-kadru.ts'
 
 // Messenger i Discord potrzebują pełnego adresu obrazka podglądu. Vercel i Netlify podają adres same,
 // gdzie indziej trzeba go wpisać: ADRES_GRY=https://moja-gra.pl npm run build
@@ -17,6 +18,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    zapisKadru(),
     VitePWA({
       // Nowa wersja pobiera się w tle i włącza po zamknięciu gry, żeby nie przerwać rozgrywki.
       registerType: 'prompt',

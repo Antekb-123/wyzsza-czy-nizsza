@@ -5,6 +5,8 @@ import { zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
 import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
+import { czyNagrywanie } from '../gra/nagrywanie'
+import { IkonaKategorii } from './IkonaKategorii'
 import { KartaAuta } from './KartaAuta'
 import { PasekJokerow } from './PasekJokerow'
 import { Licznik } from './Licznik'
@@ -72,18 +74,26 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     zPrzejsciem(() => setGra(uzyj))
   }
   const przedzial = gra.podpowiedz?.map(kategoria.formatuj).join('–')
-  // `tekst` to najdłuższa wersja napisu: od niej zależy rozmiar, żeby duża cena zmieściła się na karcie.
+  // `tekst` to najdłuższa wersja napisu: od niej zależy rozmiar liter, żeby duża cena zmieściła się obok nazwy.
   const pokaz = (tekst: string, liczba: ReactNode = tekst, klasa = '') => (
-    <p
-      className={`${klasa} tytul ml-auto text-right leading-[0.85] whitespace-nowrap tabular-nums text-[min(5.25rem,var(--miesci))] niski:text-[min(3.5rem,var(--miesci))] niski:-mt-5 malutki:text-[min(3.25rem,var(--miesci))] duzy:text-[min(9rem,var(--miesci))]`}
-      style={{ color: kategoria.kolor, '--miesci': `${230 / (tekst.length + kategoria.jednostka.length / 2 + 1)}cqw` } as CSSProperties}
-    >
-      {liczba} <span className="text-[0.5em]">{kategoria.jednostka}</span>
-    </p>
+    <div className="karta-wartosc" style={{ color: kategoria.kolor }}>
+      <p className={`karta-liczba tytul ${klasa}`}>
+        {liczba} <span className="text-[0.5em]">{kategoria.jednostka}</span>
+      </p>
+      <p className="karta-etykieta">
+        <IkonaKategorii kategoria={kategoria} /> {kategoria.etykieta}
+      </p>
+    </div>
   )
+  // Szerokość napisu w Bebas Neue: znak to ok. 0,41 wysokości, spacja mniej, jednostka jest o połowę mniejsza.
+  const szerokosc = (tekst: string) =>
+    [...tekst].reduce((suma, znak) => suma + (/\s/.test(znak) ? 0.18 : 0.41), 0) + kategoria.jednostka.length * 0.21 + 0.2
+  const tekstLewego = kategoria.formatuj(wartosc(lewe, kategoria.id)!)
+  const tekstPrawego = faza === 'pytanie' ? (przedzial ?? '?') : kategoria.formatuj(wartoscPrawego)
+  const [przed, wyroznione, po] = kategoria.pytanie
 
   return (
-    <>
+    <div className="ekran-gry">
       {wynik && <div aria-hidden="true" className={`blysk ${wynik === 'dobrze' ? 'bg-[#22c55e]' : 'bg-[#ff1f1f]'}`} />}
       {seria && (
         <p role="status" aria-label={`Seria ${gra.seria}`} className="seria" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
@@ -95,34 +105,70 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           {naCzas ? `−${KARA / 1000} s` : '❤️ Druga szansa!'}
         </p>
       )}
-      <main className={`${wynik === 'zle' ? 'wstrzas' : ''} mx-auto flex h-dvh max-w-6xl flex-col gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]`}>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 text-xl font-semibold">
-          <p className="leading-none whitespace-nowrap">
-            <strong key={punkty} className="wyskok inline-block text-3xl leading-none tytul tabular-nums">
+      <main className={`gra ${wynik === 'zle' ? 'wstrzas' : ''} ${czyNagrywanie ? 'gra-nagrywanie' : ''}`} style={{ '--kategoria': kategoria.kolor } as CSSProperties}>
+        <div className="gra-pasek">
+          <p className="gra-punkty">
+            <strong key={punkty} className="wyskok tytul">
               {punkty}
             </strong>
             {zIlu ? `/${zIlu}` : ' pkt'}
-            <span className="block text-base leading-tight text-przygaszony tabular-nums">{podpis(punkty)}</span>
+            <span>{podpis(punkty)}</span>
           </p>
-          <p className="text-center leading-none tytul text-2xl text-balance" style={{ color: kategoria.kolor }}>{kategoria.nazwa}</p>
-          <div className="-my-1 -mr-2 flex items-center justify-self-end">
-            <button type="button" onClick={onMenu} className="min-h-11 cursor-pointer rounded-xl px-3 text-przygaszony hover:text-tekst">
-              Menu
-            </button>
-            <PrzyciskDzwieku />
+          {gra.jokery && (
+            <PasekJokerow
+              jokery={gra.jokery}
+              aktywne={faza === 'pytanie'}
+              onPodpowiedz={() => joker(uzyjPodpowiedzi)}
+              onPomin={() => joker(pomin)}
+            />
+          )}
+          {!czyNagrywanie && (
+            <div className="-mr-2 flex items-center">
+              <button type="button" onClick={onMenu} className="min-h-11 cursor-pointer rounded-xl px-2 text-lg text-przygaszony hover:text-tekst">
+                Menu
+              </button>
+              <PrzyciskDzwieku />
+            </div>
+          )}
+        </div>
+        {naCzas && (
+          <div className="gra-zegar">
+            <ZegarGry koniec={start + CZAS_GRY - gra.pomylki * KARA} calosc={CZAS_GRY} onKoniec={() => setGra(koniecCzasu)} />
+          </div>
+        )}
+
+        <div className="gra-lewe">
+          <KartaAuta key={lewe.id} auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} szerokosc={szerokosc(tekstLewego)}>
+            {pokaz(tekstLewego)}
+          </KartaAuta>
+        </div>
+
+        <div className="gra-pytanie">
+          <IkonaKategorii kategoria={kategoria} />
+          <div>
+            <h1 className="tytul">
+              {prawe.marka} {prawe.model}
+              {przed.startsWith(':') ? przed : ` ${przed} `}
+              <em>{wyroznione}</em>
+              {po === '?' ? po : ` ${po}`}
+            </h1>
+            <p>
+              niż {lewe.marka} {lewe.model}
+              {kategoria.wskazowka && (
+                <>
+                  {' · '}
+                  <strong>{kategoria.wskazowka}</strong>
+                </>
+              )}
+            </p>
           </div>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
-          <KartaAuta key={lewe.id} auto={lewe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'}>{pokaz(kategoria.formatuj(wartosc(lewe, kategoria.id)!))}</KartaAuta>
-          <KartaAuta key={prawe.id} auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik}>
-            {faza === 'pytanie' && (przedzial ? pokaz(przedzial, przedzial, 'wyskok origin-right') : pokaz('?'))}
-            {faza === 'odliczanie' &&
-              pokaz(
-                kategoria.formatuj(wartoscPrawego),
-                <Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />,
-              )}
-            {wynik && pokaz(kategoria.formatuj(wartoscPrawego))}
+        <div className="gra-prawe">
+          <KartaAuta key={prawe.id} auto={prawe} szybko={naCzas} ukryjRok={kategoria.id === 'rok'} stan={wynik} szerokosc={szerokosc(tekstPrawego)}>
+            {faza === 'odliczanie'
+              ? pokaz(tekstPrawego, <Licznik cel={wartoscPrawego} kategoria={kategoria} szybko={naCzas} onKoniec={koniecOdliczania} />)
+              : pokaz(tekstPrawego, tekstPrawego, faza === 'pytanie' && przedzial ? 'wyskok origin-right' : '')}
             {/* Wynik dla czytników ekranu, bez odczytywania każdej cyfry odliczania. */}
             <p aria-live="polite" className="sr-only">
               {wynik && `${wynik === 'dobrze' ? 'Dobrze' : 'Pudło'}: ${kategoria.formatuj(wartoscPrawego)} ${kategoria.jednostka}`}
@@ -130,40 +176,26 @@ export function EkranGry({ nowa, podpis, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           </KartaAuta>
         </div>
 
-        {naCzas && (
-          <ZegarGry koniec={start + CZAS_GRY - gra.pomylki * KARA} calosc={CZAS_GRY} onKoniec={() => setGra(koniecCzasu)} />
-        )}
-        {gra.jokery && (
-          <PasekJokerow
-            jokery={gra.jokery}
-            aktywne={faza === 'pytanie'}
-            onPodpowiedz={() => joker(uzyjPodpowiedzi)}
-            onPomin={() => joker(pomin)}
-          />
-        )}
-        <p className="px-2 text-center text-lg leading-tight font-semibold text-balance niski:text-base niski:leading-tight">
-          {kategoria.pytanie(`${prawe.marka} ${prawe.model}`, `${lewe.marka} ${lewe.model}`)}
-        </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="gra-przyciski">
           {(['mniej', 'wiecej'] as const).map((wybor) => (
             <button
               key={wybor}
               type="button"
               disabled={faza !== 'pytanie'}
               onClick={() => wybierz(wybor)}
-              className={`przycisk min-h-20 gap-2 text-left max-[350px]:gap-1 niski:min-h-16 ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
+              className={`przycisk przycisk-${wybor} ${gra.wybor === wybor ? 'przycisk-wybrany' : ''}`}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className={`size-8 shrink-0 max-[350px]:size-6 duzy:size-9 fill-current ${wybor === 'mniej' ? 'rotate-180' : ''}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
                 <path d="M12 2 23 14h-7v8H8v-8H1z" />
               </svg>
               <span>
-                <span className="tytul block text-4xl leading-[0.9]">{kategoria[wybor].duzy}</span>
-                <span className="block text-sm leading-tight max-[350px]:text-xs">{kategoria[wybor].maly}</span>
+                <span className="tytul block">{kategoria[wybor].duzy}</span>
+                <small>{kategoria[wybor].maly}</small>
               </span>
             </button>
           ))}
         </div>
       </main>
-    </>
+    </div>
   )
 }

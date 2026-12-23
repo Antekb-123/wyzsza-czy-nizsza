@@ -4,9 +4,13 @@ export type PoleLiczbowe = 'moc' | 'przyspieszenie' | 'vmax' | 'cena' | 'rok' | 
 export type IdPaczki = 'wszystkie' | 'ulice' | 'klasyki' | 'super' | 'prl' | 'elektryki'
 
 // `plik` leży w folderze public/auta. Zdjęcie „wlasne” (np. render) nie ma podpisu z licencją.
-export type Zdjecie =
-  | { zrodlo: 'commons'; plik: string; autor: string; licencja: string; licencjaLink: string | null; link: string }
-  | { zrodlo: 'wlasne'; plik: string }
+// `proporcje` = szerokość / wysokość, `do_wymiany` = co jest nie tak ze zdjęciem.
+type Plik = { plik: string; proporcje?: number; do_wymiany?: string }
+export type Zdjecie = Plik &
+  ({ zrodlo: 'commons'; autor: string; licencja: string; licencjaLink: string | null; link: string } | { zrodlo: 'wlasne' })
+
+// Środek auta na zdjęciu (w procentach) i przybliżenie. Najłatwiej ustawić w narzędziu ?kadrowanie=1.
+export type Kadr = { x: number; y: number; zoom: number; niepewny?: true }
 
 export type Auto = {
   id: string
@@ -23,6 +27,7 @@ export type Auto = {
   cena: number | null // PLN
   cena_zrodlo: string | null // skąd jest cena i z kiedy
   zdjecie: Zdjecie | null
+  kadr?: Kadr
   do_sprawdzenia: string[] // nazwy pól, których gra ma na razie nie używać
   ciekawostka?: string // jedno pewne zdanie, pokazywane po grze; nie ma pewności = nie ma pola
 }

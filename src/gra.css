@@ -1,0 +1,439 @@
+/* Ekran gry. Wszystkie rozmiary zależą od miejsca, które gra naprawdę ma, a nie od rozmiaru okna,
+   dlatego ten sam układ działa na telefonie, komputerze i w trybie nagrywania 9:16.
+   --s to „jeden piksel projektu”: rośnie i maleje razem z ekranem gry. */
+@property --s {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@layer components {
+  .ekran-gry {
+    container: gra / size;
+    height: 100dvh;
+  }
+  .gra {
+    --s: clamp(0.7px, min(100cqw / 390, 100cqh / 780), 2.2px);
+    --karta: #1a1e26;
+    display: grid;
+    grid-template: 'pasek' auto 'zegar' auto 'lewe' minmax(0, 1fr) 'pytanie' auto 'prawe' minmax(0, 1fr) 'przyciski' auto / minmax(0, 1fr);
+    height: 100cqh;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: max(calc(8 * var(--s)), env(safe-area-inset-top)) calc(12 * var(--s)) max(calc(12 * var(--s)), env(safe-area-inset-bottom));
+  }
+  .gra-pasek {
+    grid-area: pasek;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-bottom: calc(6 * var(--s));
+  }
+  .gra-punkty {
+    font-size: max(14px, 16 * var(--s));
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .gra-punkty strong {
+    display: inline-block;
+    font-size: max(26px, 28 * var(--s));
+    line-height: 0.9;
+  }
+  .gra-punkty > span {
+    display: block;
+    font-size: max(12px, 13 * var(--s));
+    color: var(--color-przygaszony);
+  }
+  .joker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 0.9rem;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .joker:disabled {
+    opacity: 0.3;
+    filter: grayscale(1);
+  }
+  @container gra not (orientation: landscape) {
+    .joker-nazwa {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .gra-zegar {
+    grid-area: zegar;
+    margin-bottom: calc(6 * var(--s));
+  }
+  .gra-lewe {
+    grid-area: lewe;
+  }
+  .gra-prawe {
+    grid-area: prawe;
+  }
+  .gra-lewe,
+  .gra-prawe {
+    display: flex;
+    align-items: center;
+    min-height: 0;
+  }
+
+  /* Pytanie */
+  .gra-pytanie {
+    grid-area: pytanie;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--s));
+    padding: calc(9 * var(--s)) calc(4 * var(--s));
+  }
+  .gra-pytanie > svg {
+    flex: none;
+    width: calc(46 * var(--s));
+    padding: calc(9 * var(--s));
+    border-radius: calc(13 * var(--s));
+    background: var(--kategoria);
+    color: var(--color-tlo);
+  }
+  .gra-pytanie h1 {
+    font-size: max(19px, 27 * var(--s));
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .gra-pytanie em {
+    font-style: normal;
+    color: var(--kategoria);
+  }
+  .gra-pytanie p {
+    margin-top: calc(2 * var(--s));
+    font-size: max(12px, 14 * var(--s));
+    line-height: 1.2;
+    color: #c3c9d4;
+  }
+  .gra-pytanie p strong {
+    display: inline-block; /* nie łamie się w środku */
+    color: var(--color-tekst);
+  }
+
+  /* Przyciski */
+  .gra-przyciski {
+    grid-area: przyciski;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(12 * var(--s));
+    margin-top: calc(12 * var(--s));
+  }
+  .gra-przyciski .przycisk {
+    min-height: max(56px, 78 * var(--s));
+    gap: calc(12 * var(--s));
+    border-radius: calc(20 * var(--s));
+    text-align: left;
+  }
+  .gra-przyciski svg {
+    flex: none;
+    width: calc(32 * var(--s));
+  }
+  .przycisk-mniej svg {
+    rotate: 180deg;
+  }
+  .gra-przyciski .tytul {
+    font-size: max(26px, 36 * var(--s));
+    line-height: 0.9;
+  }
+  .gra-przyciski small {
+    display: block;
+    font-size: max(13px, 15 * var(--s));
+    line-height: 1.1;
+  }
+
+  /* Karta auta */
+  .karta-auta {
+    container-type: size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(22 * var(--s));
+    background: var(--karta);
+    outline: 4px solid transparent;
+    outline-offset: -4px;
+  }
+  /* Obwódka leży nad zdjęciem. */
+  .karta-auta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .karta-dobrze::after {
+    border: 4px solid var(--color-dobrze);
+  }
+  .karta-zle::after {
+    border: 4px solid var(--color-zle);
+  }
+  .karta-foto {
+    position: relative;
+    flex: 0 0 64%;
+    overflow: hidden;
+    background: linear-gradient(168deg, var(--marka), color-mix(in srgb, var(--marka) 40%, var(--karta)));
+  }
+  /* Dół zdjęcia płynnie przechodzi w tło karty. */
+  .karta-foto::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 24%;
+    background: linear-gradient(transparent, var(--karta));
+    pointer-events: none;
+  }
+  .karta-autor {
+    position: absolute;
+    right: calc(14 * var(--s));
+    bottom: calc(3 * var(--s));
+    z-index: 1;
+    max-width: 92%;
+    overflow: hidden;
+    font-size: max(10px, 10.5 * var(--s));
+    line-height: 1.4;
+    color: #fff;
+    opacity: 0.75;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 3px #000, 0 1px 2px #000;
+    white-space: nowrap;
+  }
+  .karta-autor:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .karta-stempel {
+    position: absolute;
+    top: calc(12 * var(--s));
+    left: calc(12 * var(--s));
+    z-index: 1;
+    padding: 0.2em 0.45em 0.08em;
+    border-radius: 0.35em;
+    font-size: max(20px, 26 * var(--s));
+    line-height: 1;
+    color: var(--color-tlo);
+  }
+  .karta-dane {
+    --liczba: min(56 * var(--s), 34cqh, 50cqw / var(--szer-wartosci));
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3cqw;
+    min-height: 0;
+    padding: 0 4.5cqw calc(6 * var(--s));
+  }
+  .karta-marka {
+    font-size: max(10px, 12 * var(--s));
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #c3c9d4;
+  }
+  /* Nazwa dostaje całe miejsce, które zostaje obok wartości. */
+  .karta-model {
+    font-size: min(44 * var(--s), 22cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+  .karta-wersja {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: max(11.5px, 14 * var(--s));
+    line-height: 1.15;
+    color: #c3c9d4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  /* Na niskiej karcie jest miejsce tylko na jedną linię opisu. */
+  @container (max-height: 240px) {
+    .karta-wersja {
+      -webkit-line-clamp: 1;
+    }
+  }
+  .karta-wartosc {
+    flex: none;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .karta-liczba {
+    font-size: var(--liczba);
+    line-height: 0.88;
+    font-variant-numeric: tabular-nums;
+  }
+  .karta-etykieta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3em;
+    font-size: max(11.5px, 13 * var(--s));
+    line-height: 1.2;
+    color: #e6e8ec;
+  }
+  .karta-etykieta svg {
+    width: 1.1em;
+    color: var(--kategoria);
+  }
+
+  /* Szeroki ekran: pytanie i przyciski stoją między autami. */
+  @container gra (orientation: landscape) {
+    .gra {
+      --s: clamp(0.5px, min(100cqw / 1280, 100cqh / 720), 2px);
+      grid-template: 'pasek pasek pasek' auto 'zegar zegar zegar' auto 'lewe pytanie prawe' minmax(0, 1fr) 'lewe przyciski prawe' minmax(0, 1fr) / minmax(0, 1fr) calc(300 * var(--s)) minmax(0, 1fr);
+      column-gap: calc(20 * var(--s));
+      max-width: calc(1360 * var(--s));
+      padding-inline: max(calc(24 * var(--s)), env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+    .joker {
+      padding-inline: 0.75rem;
+    }
+    .gra .karta-auta {
+      height: auto;
+      max-height: 100%;
+      aspect-ratio: 1 / 1.05;
+    }
+    .gra-pytanie {
+      flex-direction: column;
+      align-self: end;
+      padding: 0 0 calc(18 * var(--s));
+      text-align: center;
+    }
+    .gra-pytanie > svg {
+      width: calc(64 * var(--s));
+    }
+    .gra-pytanie h1 {
+      font-size: max(19px, 38 * var(--s));
+    }
+    .gra-pytanie p {
+      font-size: max(12px, 17 * var(--s));
+    }
+    .gra-przyciski {
+      grid-template-columns: 1fr;
+      align-self: start;
+      margin-top: 0;
+    }
+    .gra-przyciski .przycisk {
+      min-height: max(48px, 88 * var(--s));
+    }
+    /* Więcej jest nad Mniej, tak jak strzałki. */
+    .przycisk-wiecej {
+      order: -1;
+    }
+    .gra-przyciski .tytul {
+      font-size: max(24px, 46 * var(--s));
+    }
+    .gra-przyciski small {
+      font-size: max(13px, 18 * var(--s));
+    }
+    .karta-dane {
+      --liczba: min(84 * var(--s), 30cqh, 50cqw / var(--szer-wartosci));
+    }
+    .karta-model {
+      font-size: min(58 * var(--s), 22cqh, (86cqw - var(--liczba) * var(--szer-wartosci)) / (var(--litery) * 0.41));
+    }
+    .karta-marka {
+      font-size: max(10px, 15 * var(--s));
+    }
+    .karta-wersja,
+    .karta-etykieta {
+      font-size: max(11.5px, 17 * var(--s));
+    }
+    .karta-autor {
+      font-size: max(10px, 12 * var(--s));
+    }
+  }
+  /* Telefon w poziomie: pytanie potrzebuje każdego piksela. */
+  @container gra (orientation: landscape) and (max-height: 480px) {
+    .gra {
+      grid-template-columns: minmax(0, 1fr) 15rem minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1.1fr);
+      max-width: none;
+    }
+    .gra-pytanie {
+      padding-bottom: 0.5rem;
+    }
+    .gra-pytanie > svg {
+      display: none;
+    }
+    .gra .karta-auta {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* Tryb nagrywania: dół zasłaniają opisy YouTube, więc zostaje tam wolne miejsce. */
+  .ramka-nagrywania {
+    position: relative;
+    contain: layout paint;
+    width: min(100vw, 100dvh * 9 / 16);
+    height: min(100dvh, 100vw * 16 / 9);
+    margin-inline: auto;
+    overflow: hidden auto;
+  }
+  .ramka-nagrywania .ekran-gry {
+    height: 100%;
+  }
+  .gra-nagrywanie {
+    padding-bottom: 9cqh;
+  }
+
+  /* Kadrowanie zdjęcia (opis w Kadr.tsx) */
+  .kadr {
+    container-type: size;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .kadr-tlo {
+    position: absolute;
+    inset: -8%;
+    width: 116%;
+    max-width: none;
+    height: 116%;
+    object-fit: cover;
+    filter: blur(16px) brightness(0.6);
+  }
+  .kadr-zdjecie {
+    /* Szerokość, przy której okno 16:9 mieści się w ramce… */
+    --okno: calc(min(100cqw, 100cqh * 16 / 9) * var(--zoom));
+    /* …i najwyżej 6% więcej (tyle ma zapas wokół auta), jeśli dzięki temu zdjęcie wypełni całą ramkę. */
+    --w: max(var(--okno), min(max(100cqw, 100cqh * var(--proporcje)), var(--okno) * 1.06));
+    --h: calc(var(--w) / var(--proporcje));
+    --lewo: clamp(min(0px, 100cqw - var(--w)), 50cqw - var(--w) * var(--kx), max(0px, 100cqw - var(--w)));
+    --gora: clamp(min(0px, 100cqh - var(--h)), 50cqh - var(--h) * var(--ky), max(0px, 100cqh - var(--h)));
+    /* Brzeg zdjęcia rozpływa się tylko tam, gdzie widać go w ramce. */
+    --zl: clamp(0px, var(--lewo) * 99, var(--w) * 0.08);
+    --zp: clamp(0px, (100cqw - var(--w) - var(--lewo)) * 99, var(--w) * 0.08);
+    --zg: clamp(0px, var(--gora) * 99, var(--h) * 0.12);
+    --zd: clamp(0px, (100cqh - var(--h) - var(--gora)) * 99, var(--h) * 0.12);
+    position: absolute;
+    top: var(--gora);
+    left: var(--lewo);
+    width: var(--w);
+    max-width: none;
+    height: var(--h);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--zl), #000 calc(100% - var(--zp)), transparent),
+      linear-gradient(transparent, #000 var(--zg), #000 calc(100% - var(--zd)), transparent);
+    mask-composite: intersect;
+  }
+}

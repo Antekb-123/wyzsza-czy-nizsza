@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useState } from 'react'
 import { AUTA, PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
 import { EkranDnia } from './ekrany/EkranDnia'
@@ -18,6 +18,7 @@ import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { zanotujGre } from './gra/statystyki'
+import { czyNagrywanie } from './gra/nagrywanie'
 import type { Paczka } from './gra/typy'
 import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
 
@@ -54,6 +55,14 @@ export default function App() {
     sprawdzOdznaki() // np. ostatnie brakujące auto w przerwanej grze
     idz({ typ: 'start' })
   }
+  // W trybie nagrywania nie ma przycisku Menu, więc z gry wychodzi się klawiszem Esc.
+  const klawisz = useEffectEvent((e: KeyboardEvent) => {
+    if (czyNagrywanie && e.key === 'Escape') menu()
+  })
+  useEffect(() => {
+    window.addEventListener('keydown', klawisz)
+    return () => window.removeEventListener('keydown', klawisz)
+  }, [])
   const poInstrukcji = () => {
     zapisz('zna-zasady', '1')
     menu()
@@ -176,7 +185,7 @@ export default function App() {
   const wGrze = ekran.typ === 'gra' || ekran.typ === 'graDnia'
 
   return (
-    <>
+    <div className={czyNagrywanie ? 'ramka-nagrywania' : 'contents'}>
       {tresc()}
       <div role="status">
         {toasty[0] && !wGrze && <Toast key={toasty[0].id} odznaka={toasty[0]} onKoniec={() => setToasty((t) => t.slice(1))} />}
@@ -186,6 +195,6 @@ export default function App() {
           TEST: {dzisiaj()}
         </p>
       )}
-    </>
+    </div>
   )
 }
