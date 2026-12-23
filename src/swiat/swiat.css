@@ -53,6 +53,22 @@
     }
   }
 
+  /* Okno nad ekranem: szczegóły aut, obrazek z wynikiem */
+  .okno {
+    width: calc(100% - 1.75rem);
+    max-width: 48rem;
+    max-height: calc(100dvh - 1.75rem);
+    margin: auto;
+    overflow: auto;
+    background: #0f0b26;
+    border: 4px solid #6b5bb8;
+    border-color: #6b5bb8 #2e2560 #2e2560 #6b5bb8;
+    color: var(--color-tekst);
+  }
+  .okno::backdrop {
+    background: rgb(5 3 20 / 0.8);
+  }
+
   /* Neonowy szyld z tytułem */
   .neon {
     width: fit-content;
@@ -103,6 +119,16 @@
       bottom: auto;
       width: calc(var(--dol) * 0.86);
     }
+  }
+  /* Tak samo w trybie nagrywania, bo ramka 9:16 jest wąska także na komputerze. */
+  .ramka-nagrywania .maskotka:not(.gra-maskotka) {
+    position: absolute;
+    width: 3.75rem;
+  }
+  .ramka-nagrywania .panel .maskotka {
+    top: calc(100% + 0.25rem);
+    right: 0;
+    bottom: auto;
   }
   .maskotka-czeka {
     animation: silnik 900ms steps(2, jump-none) infinite;

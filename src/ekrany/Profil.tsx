@@ -77,7 +77,7 @@ export function Profil({ onReset, onMenu }: Props) {
               </tr>
             ))}
             <tr className="border-t border-powierzchnia">
-              <th className="py-2 text-left font-semibold">Wyzwanie dnia</th>
+              <th className="py-2 text-left font-semibold">Wyścig dnia</th>
               <td colSpan={2} className="py-2 text-right text-2xl tytul">
                 {czytajRekord('dzien') ? `${czytajRekord('dzien')}/${ILE_PAR}` : '–'}
               </td>
@@ -149,7 +149,7 @@ export function Profil({ onReset, onMenu }: Props) {
           Skasować postępy?
         </h2>
         <p className="mt-2 text-xl leading-snug">
-          Znikną statystyki, rekordy, osiągnięcia i seria dni. Tego nie da się cofnąć. Dzisiejsze wyzwanie dnia zostanie takie, jakie jest.
+          Znikną statystyki, rekordy, osiągnięcia, seria dni i historia wyścigów. Tego nie da się cofnąć. Dzisiejszy Wyścig dnia zostanie taki, jaki jest.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk przycisk-cyjan min-h-14 text-2xl tytul">

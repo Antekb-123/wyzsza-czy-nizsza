@@ -4,7 +4,7 @@ import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { malyRuch, zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
-import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
+import { czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, type Przejazd, ujawnij, uzyjPodpowiedzi, wartosc } from '../gra/zasady'
 import { szerokoscNapisu } from '../gra/litery'
 import { czyNagrywanie } from '../gra/nagrywanie'
 import { Maskotka } from '../swiat/Maskotka'
@@ -22,9 +22,9 @@ export const KARA = 5_000
 
 type Props = {
   nowa: () => Gra
-  rekord?: number // brak = wyzwanie dnia
+  rekord?: number // brak = wyścig dnia
   zIlu?: number // gdy gra ma ustaloną liczbę par
-  onOdpowiedz?: (punktyPrzed: number, dobrze: boolean) => void // od razu po kliknięciu
+  onOdpowiedz?: (przebieg: Przejazd[]) => void // od razu po kliknięciu
   onKoniec: (gra: Gra) => void
   onMenu: () => void
 }
@@ -34,7 +34,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const [start] = useState(() => Date.now())
   const { lewe, prawe, kategoria, punkty, faza, naCzas } = gra
   const wynik =
-    faza === 'dobrze' || gra.komplet ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
+    faza === 'dobrze' || gra.komplet || (faza === 'koniec' && gra.przebieg.at(-1)?.dobrze) ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
   useEffect(() => zanotujAuta([lewe.id, prawe.id]), [lewe.id, prawe.id])
@@ -42,7 +42,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
   const seria = faza === 'dobrze' && gra.seria % CO_ILE_SERIA === 0
 
   // Na czas wszystko dzieje się szybciej, bo zegar nie staje.
-  const ileWyniku = naCzas ? (faza === 'zle' ? 700 : 450) : faza === 'zle' ? 1900 : seria ? 1200 : 900
+  const ileWyniku = naCzas ? (faza === 'zle' ? 700 : 450) : faza === 'zle' ? (gra.rundy ? 1400 : 1900) : seria ? 1200 : 900
 
   const nowyRekord = !!rekord && punkty > rekord
   const mina = wynik === 'dobrze' ? (nowyRekord || gra.komplet ? 'szaleje' : 'cieszy') : wynik === 'zle' ? 'smuci' : 'czeka'
@@ -76,13 +76,15 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
     dzwiek.swiatla(krokSwiatel)
     const dobrze = czyTrafi(gra, wybor)
     zanotujOdpowiedz(prawe.id, dobrze)
-    onOdpowiedz?.(punkty, dobrze)
+    onOdpowiedz?.([...gra.przebieg, { wybor, dobrze }])
     setGra((g) => odpowiedz(g, wybor))
   }
   const joker = (uzyj: (gra: Gra) => Gra) => {
     dzwiek.klik()
     zPrzejsciem(() => setGra(uzyj))
   }
+  // Po odsłonięciu wyniku przebieg zawiera już bieżącą parę.
+  const nrPary = gra.przebieg.length + (faza === 'pytanie' || faza === 'odliczanie' ? 1 : 0)
   const przedzial = gra.podpowiedz?.map(kategoria.formatuj).join('–')
   // `tekst` to najdłuższa wersja napisu: od niej zależy rozmiar liter, żeby duża cena zmieściła się obok nazwy.
   const pokaz = (tekst: string, liczba: ReactNode = tekst, klasa = '') => (
@@ -109,7 +111,7 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
           🔥 x{gra.seria}
         </p>
       )}
-      {faza === 'zle' && gra.uratowany && (
+      {faza === 'zle' && gra.uratowany && !gra.rundy && (
         <p role="status" className="seria text-4xl!" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
           {naCzas ? `−${KARA / 1000} s` : '❤️ Druga szansa!'}
         </p>
@@ -120,8 +122,8 @@ export function EkranGry({ nowa, rekord, zIlu, onOdpowiedz, onKoniec, onMenu }: 
             <Obrotomierz postep={punkty / (zIlu ?? Math.max(rekord ?? 0, 10))} />
             <Wyswietlacz key={punkty} liczba={punkty} miejsca={zIlu ? 2 : 3} className="wyskok" />
             <p>
-              <span className="gra-punkty-opis">{zIlu ? 'wyzwanie dnia' : 'pkt'}</span>
-              <small>{zIlu ? `z ${zIlu} par` : `rekord ${Math.max(rekord ?? 0, punkty)}`}</small>
+              <span className="gra-punkty-opis">{zIlu ? 'wyścig dnia' : 'pkt'}</span>
+              <small>{zIlu ? `para ${nrPary} z ${zIlu}` : `rekord ${Math.max(rekord ?? 0, punkty)}`}</small>
             </p>
           </div>
           {gra.jokery && (

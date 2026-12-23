@@ -1,74 +1,91 @@
 import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
-import { Maskotka } from '../swiat/Maskotka'
 import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
-import { czytajSerie, ILE_PAR } from '../gra/dzien'
-import { ileDni, krotkaData, siatka, tekstDnia } from '../gra/udostepnij'
-import type { Runda } from '../gra/zasady'
+import { czytajSerie, ILE_PAR, punktyZ } from '../gra/dzien'
+import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
+import type { Przejazd, Runda } from '../gra/zasady'
+import { Maskotka } from '../swiat/Maskotka'
 import { Ciekawostka } from './Ciekawostka'
+import { Dziennik } from './Dziennik'
+import { ListaPar } from './ListaPar'
 import { Odliczanie } from './Odliczanie'
-import { OstatniaPara } from './OstatniaPara'
-import { Wyswietlacz } from './Wyswietlacz'
-import { PrzyciskUdostepniania } from './PrzyciskUdostepniania'
+import { UdostepnijWyscig } from './UdostepnijWyscig'
 import { useZegar } from './useZegar'
+import { Wyswietlacz } from './Wyswietlacz'
 
 type Props = {
   data: string
-  punkty: number
-  pary: Runda[]
+  pary: (Runda | null)[]
+  przebieg: Przejazd[]
   fakt: Fakt | null
   swiezo: boolean // prosto po grze, a nie przy ponownym zajrzeniu
   onNowe: () => void
   onMenu: () => void
 }
 
-export function EkranDnia({ data, punkty, pary, fakt, swiezo, onNowe, onMenu }: Props) {
+/** Podsumowanie wyścigu dnia. */
+export function EkranDnia({ data, pary, przebieg, fakt, swiezo, onNowe, onMenu }: Props) {
   const chwila = useZegar()
-  const seria = czytajSerie(data)
-  const nowyDzien = dzienPolski(chwila) !== data
+  const dzis = dzienPolski(chwila)
+  const punkty = punktyZ(przebieg)
   const komplet = punkty === ILE_PAR
 
   return (
-    <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-5 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
+    <main className="panel relative mx-auto flex max-w-xl flex-col gap-6 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {swiezo && komplet && <Konfetti />}
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3">
         <PrzyciskDzwieku />
       </div>
-      <div>
-        <h1 className="text-4xl tytul">{komplet ? 'Komplet!' : 'Wyzwanie dnia'}</h1>
-        <p className="text-2xl text-przygaszony">{krotkaData(data)}</p>
-        <p className={`${swiezo ? 'wyskok' : ''} ramka-led mx-1 mt-5 flex w-fit origin-left items-end gap-3 px-4 py-3 text-8xl leading-none niski:text-7xl`}>
-          <Wyswietlacz liczba={punkty} miejsca={2} />
-          <span className="text-4xl text-[#ffc58a] tytul">z {ILE_PAR}</span>
+      <section>
+        <h1 className="pr-10 text-5xl leading-none tytul text-akcent">Wyścig #{numerWyscigu(data)}</h1>
+        <p className="mt-1 text-lg leading-tight">
+          {nazwaDnia(data)} <span className="text-przygaszony">· {dlugaData(data)}</span>
         </p>
-        <p aria-hidden="true" className="mt-2 text-xl leading-tight break-all">
-          {siatka(punkty)}
-        </p>
-        {seria > 0 && <p className="mt-2 text-2xl tytul text-akcent">🔥 Seria: {ileDni(seria)}</p>}
-        {!komplet && pary[punkty] && <OstatniaPara {...pary[punkty]} />}
-        {fakt && <Ciekawostka {...fakt} />}
-      </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <p className={`${swiezo ? 'wyskok' : ''} ramka-led mx-1 flex w-fit origin-left items-end gap-3 px-4 py-3 text-7xl leading-none`}>
+            <Wyswietlacz liczba={punkty} miejsca={2} />
+            <span className="text-3xl text-[#ffc58a] tytul">z {ILE_PAR}</span>
+          </p>
+          <div>
+            {komplet && <p className="mb-1 text-2xl leading-none tytul text-dobrze">Komplet!</p>}
+            <div aria-hidden="true" className="grid w-fit grid-cols-5 gap-1">
+              {przebieg.map((p, i) => (
+                <span key={i} className={`grid size-6 place-items-center text-sm leading-none font-bold text-tlo ${p.dobrze ? 'bg-dobrze' : 'bg-zle'}`}>
+                  {p.dobrze ? '✓' : '✕'}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="flex flex-col gap-3">
-        {nowyDzien ? (
-          <button type="button" onClick={onNowe} className="przycisk min-h-20 text-3xl tytul">
-            Zagraj nowe wyzwanie
+      <section className="flex flex-col gap-3">
+        <UdostepnijWyscig data={data} przebieg={przebieg} seria={czytajSerie(data)} />
+        {dzis !== data ? (
+          <button type="button" onClick={onNowe} className="przycisk min-h-16 text-3xl tytul">
+            Jedź w Wyścigu #{numerWyscigu(dzis)}
           </button>
         ) : (
-          <p className="text-center text-xl">
-            Następne wyzwanie za{' '}
+          <p className="text-center text-lg">
+            Następny wyścig za{' '}
             <strong className="text-3xl tytul">
               <Odliczanie chwila={chwila} />
             </strong>
           </p>
         )}
-        <PrzyciskUdostepniania tekst={tekstDnia(data, punkty, seria)} className={nowyDzien ? 'przycisk-ciemny' : ''} />
-        <button type="button" onClick={onMenu} className="min-h-12 cursor-pointer text-xl font-semibold text-przygaszony hover:text-tekst">
-          Menu
-        </button>
-      </div>
-      <Maskotka mina={komplet ? 'szaleje' : punkty > 0 ? 'cieszy' : 'smuci'} />
+      </section>
+
+      <section>
+        <h2 className="text-3xl tytul">Przebieg wyścigu</h2>
+        <ListaPar pary={pary} przebieg={przebieg} />
+      </section>
+      <Dziennik dzis={dzis} />
+      {fakt && <Ciekawostka {...fakt} />}
+      <button type="button" onClick={onMenu} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
+        Menu
+      </button>
+      <Maskotka mina={komplet ? 'szaleje' : punkty > ILE_PAR / 2 ? 'cieszy' : 'smuci'} />
     </main>
   )
 }

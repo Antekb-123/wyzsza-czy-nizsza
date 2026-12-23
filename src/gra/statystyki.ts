@@ -9,7 +9,7 @@ export type Statystyki = {
   dobre: number
   pomylki: Record<string, number> // id auta → ile razy gracz się przy nim pomylił
   widziane: string[] // id aut, które gracz już spotkał
-  najdluzszaSeria: number // dni z rzędu w wyzwaniu dnia
+  najdluzszaSeria: number // dni z rzędu w wyścigu dnia
   bezJokera: number // najwięcej punktów przed użyciem pierwszego jokera
   gryNaZero: number
   gryNocne: number

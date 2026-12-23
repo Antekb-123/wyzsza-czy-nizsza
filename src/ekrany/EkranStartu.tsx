@@ -1,7 +1,8 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { Maskotka } from '../swiat/Maskotka'
 import { dzienPolski } from '../gra/czas'
-import { czytajProbe, czytajSerie, ILE_PAR } from '../gra/dzien'
+import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, punktyZ } from '../gra/dzien'
+import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import { ileDni } from '../gra/udostepnij'
 import { Neon } from './Neon'
 import { Odliczanie } from './Odliczanie'
@@ -12,11 +13,12 @@ type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void
 export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla }: Props) {
   const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
   const dzis = dzienPolski(chwila)
-  const proba = czytajProbe(dzis)
+  const wyscig = czytajWyscig(dzis)
+  const koniec = wyscig !== null && czyKoniec(wyscig)
   const seria = czytajSerie(dzis)
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-4 malutki:pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:min-h-0">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:min-h-0">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 flex">
         <button
           type="button"
@@ -31,41 +33,51 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla 
         </button>
         <PrzyciskDzwieku />
       </div>
-      <div className="mt-8 text-center malutki:mt-6">
+      <div className="mt-8 text-center malutki:mt-7">
         <Neon />
-        <p className="mx-auto mt-4 w-fit bg-[#0f0b26cc] px-3 py-1 text-xl leading-snug niski:text-lg malutki:mt-3 malutki:text-lg">Dwa auta, jedno pytanie. Które ma więcej?</p>
-        {seria > 0 && <p className="mx-auto mt-2 w-fit bg-[#0f0b26cc] px-3 text-2xl tytul text-akcent">🔥 Seria: {ileDni(seria)}</p>}
+        <p className="mx-auto mt-4 w-fit bg-[#0f0b26cc] px-3 py-1 text-xl leading-snug niski:text-lg malutki:hidden">Dwa auta, jedno pytanie. Które ma więcej?</p>
+        {seria > 0 && <p className="mx-auto mt-2 w-fit bg-[#0f0b26cc] px-3 text-2xl tytul text-akcent malutki:mt-1 malutki:text-xl">🔥 Seria: {ileDni(seria)}</p>}
       </div>
 
-      <div className="flex flex-col gap-4 malutki:gap-3">
-        <button
-          type="button"
-          onClick={onDzien}
-          className={`przycisk min-h-24 flex-col gap-1 px-5 niski:min-h-20 ${proba?.koniec ? 'przycisk-ciemny' : ''}`}
-        >
-          <span className="text-4xl leading-none tytul">Wyzwanie dnia</span>
-          {proba?.koniec ? (
-            <>
-              <span className="text-xl font-bold text-dobrze">
-                ✓ Zagrane dziś: {proba.punkty}/{ILE_PAR}
+      <div className="flex flex-col gap-4 niski:gap-3 malutki:gap-2">
+        <section aria-labelledby="wyscig-dnia" className="ramka-led mx-1 px-4 pt-3 pb-3 text-center malutki:pt-2 malutki:pb-1">
+          <h2 id="wyscig-dnia" className="text-5xl leading-none tytul text-akcent niski:text-4xl">
+            Wyścig #{numerWyscigu(dzis)}
+          </h2>
+          <p className="mt-1 text-lg leading-tight">
+            {nazwaDnia(dzis)} <span className="text-przygaszony">· {dlugaData(dzis)}</span>
+          </p>
+          {koniec && (
+            <p className="mt-2 text-lg leading-tight font-bold malutki:mt-1">
+              <span className="text-dobrze">
+                Twój wynik: {punktyZ(wyscig.przebieg)}/{ILE_PAR}
               </span>
-              <span className="text-lg font-semibold text-przygaszony">
-                następne za <Odliczanie chwila={chwila} />
+              <span className="font-semibold text-przygaszony">
+                {' '}
+                · następny za <Odliczanie chwila={chwila} />
               </span>
-            </>
-          ) : (
-            <span className="text-xl font-semibold">
-              {proba ? `Dokończ od pary ${proba.punkty + 1} z ${ILE_PAR}` : `${ILE_PAR} par, jedna próba dziennie`}
-            </span>
+            </p>
           )}
+          <button
+            type="button"
+            onClick={onDzien}
+            className={`przycisk mt-3 min-h-16 w-[calc(100%-8px)] flex-col px-4 malutki:mt-2 malutki:min-h-12 ${koniec ? 'przycisk-ciemny' : ''}`}
+          >
+            <span className="text-3xl leading-none tytul">{koniec ? 'Wynik' : wyscig ? 'Jedź dalej' : 'Startuj'}</span>
+            {!koniec && (
+              <span className="text-lg leading-tight font-semibold">
+                {wyscig ? `Para ${wyscig.przebieg.length + 1} z ${ILE_PAR}` : `${ILE_PAR} par, jedna próba dziennie`}
+              </span>
+            )}
+          </button>
+        </section>
+        <button type="button" onClick={onBezKonca} className={`przycisk min-h-20 flex-col gap-1 px-5 niski:min-h-16 ${koniec ? '' : 'przycisk-roz'}`}>
+          <span className="text-3xl leading-none tytul">Gra bez końca</span>
+          <span className="text-lg leading-tight font-semibold">Wybierz kategorię i bij rekord</span>
         </button>
-        <button type="button" onClick={onBezKonca} className={`przycisk min-h-24 flex-col gap-1 px-5 niski:min-h-20 ${proba?.koniec ? '' : 'przycisk-roz'}`}>
-          <span className="text-4xl leading-none tytul">Gra bez końca</span>
-          <span className="text-xl font-semibold">Wybierz kategorię i bij rekord</span>
-        </button>
-        <button type="button" onClick={onNaCzas} className="przycisk przycisk-cyjan min-h-20 flex-col px-5 niski:min-h-16">
+        <button type="button" onClick={onNaCzas} className="przycisk przycisk-cyjan min-h-18 flex-col px-5 niski:min-h-14">
           <span className="text-3xl leading-none tytul">Na czas</span>
-          <span className="text-lg font-semibold">60 sekund, ile zdążysz?</span>
+          <span className="text-lg leading-tight font-semibold">60 sekund, ile zdążysz?</span>
         </button>
         <button type="button" onClick={onZrodla} className="min-h-11 cursor-pointer self-center bg-[#0f0b26cc] px-4 text-base text-przygaszony hover:text-tekst">
           Źródła zdjęć

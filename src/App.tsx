@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useState } from 'react'
-import { AUTA, PACZKI } from './dane/paczki'
+import { PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
 import { EkranDnia } from './ekrany/EkranDnia'
 import { EkranGry } from './ekrany/EkranGry'
@@ -12,8 +12,8 @@ import { Toast } from './ekrany/Toast'
 import { ZrodlaZdjec } from './ekrany/ZrodlaZdjec'
 import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
 import { czySymulacja, dzisiaj } from './gra/czas'
-import { czytajProbe, ILE_PAR, paryDnia, zapiszOdpowiedz } from './gra/dzien'
-import { KATEGORIE, type Tryb } from './gra/kategorie'
+import { czyKoniec, czytajWyscig, ILE_PAR, paryDnia, type Wyscig, zapisanePary, zapiszPrzebieg } from './gra/dzien'
+import type { Tryb } from './gra/kategorie'
 import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
@@ -21,7 +21,7 @@ import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
 import type { Paczka } from './gra/typy'
 import { Tlo } from './swiat/Tlo'
-import { graZRund, nowaGra, widzianeZRund, type Gra, type Runda } from './gra/zasady'
+import { graZRund, nowaGra, type Gra, type Przejazd, type Runda } from './gra/zasady'
 
 type Ekran =
   | { typ: 'instrukcja' }
@@ -31,8 +31,8 @@ type Ekran =
   | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
-  | { typ: 'graDnia'; data: string; pary: Runda[]; punkty: number }
-  | { typ: 'wynikDnia'; data: string; pary: Runda[]; punkty: number; swiezo: boolean; fakt: Fakt | null }
+  | { typ: 'graDnia'; data: string; pary: Runda[]; przebieg: Przejazd[] }
+  | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; swiezo: boolean; fakt: Fakt | null }
 
 export default function App() {
   const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
@@ -69,12 +69,17 @@ export default function App() {
     menu()
   }
 
+  const pokazWynik = (wyscig: Wyscig) => {
+    const pary = zapisanePary(wyscig)
+    const fakt = losujCiekawostke(pary.flatMap((r) => (r ? [r.lewe, r.prawe] : [])))
+    idz({ typ: 'wynikDnia', data: wyscig.data, pary, przebieg: wyscig.przebieg, swiezo: false, fakt })
+    window.scrollTo(0, 0)
+  }
   const otworzDzien = () => {
     const data = dzisiaj()
-    const pary = paryDnia(data, AUTA, KATEGORIE)
-    const proba = czytajProbe(data)
-    const punkty = proba?.punkty ?? 0
-    idz(proba?.koniec ? { typ: 'wynikDnia', data, pary, punkty, swiezo: false, fakt: losujCiekawostke(widzianeZRund(pary, punkty)) } : { typ: 'graDnia', data, pary, punkty })
+    const wyscig = czytajWyscig(data)
+    if (wyscig && czyKoniec(wyscig)) pokazWynik(wyscig)
+    else idz({ typ: 'graDnia', data, pary: paryDnia(data), przebieg: wyscig?.przebieg ?? [] })
   }
 
   const zakoncz = useCallback((tryb: Tryb, gra: Gra) => {
@@ -161,16 +166,17 @@ export default function App() {
       }
       case 'graDnia': {
         // Data jest zapamiętana na starcie, więc północ w trakcie gry niczego nie psuje.
-        const { data, pary, punkty } = ekran
+        const { data, pary, przebieg } = ekran
         return (
           <EkranGry
-            nowa={() => graZRund(pary, punkty)}
+            nowa={() => graZRund(pary, przebieg)}
             zIlu={ILE_PAR}
-            onOdpowiedz={(przed, dobrze) => zapiszOdpowiedz(data, przed, dobrze)}
+            onOdpowiedz={(nowy) => zapiszPrzebieg(data, pary, nowy)}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
-              sprawdzOdznaki() // grę policzyło już zapiszOdpowiedz
-              setEkran({ typ: 'wynikDnia', data, pary, punkty: gra.punkty, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
+              sprawdzOdznaki() // grę policzyło już zapiszPrzebieg
+              setEkran({ typ: 'wynikDnia', data, pary, przebieg: gra.przebieg, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
+              window.scrollTo(0, 0)
             }}
             onMenu={menu}
           />

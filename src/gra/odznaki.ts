@@ -26,7 +26,7 @@ const punktowa = (id: string, ikona: string, nazwa: string, cel: number): Odznak
   nazwa,
   opis: `Zdobądź ${cel} pkt w jednej grze`,
   cel,
-  ile: () => najlepszy([...TRYBY, ...naCzas, 'dzien']),
+  ile: () => najlepszy([...TRYBY, ...naCzas]),
 })
 
 // Nowe osiągnięcie = nowy wpis tutaj. Nie zmieniaj id, bo po nim gra pamięta, co zdobyto.
@@ -35,10 +35,10 @@ export const ODZNAKI: Odznaka[] = [
   punktowa('mechanik', '🔧', 'Mechanik', 10),
   punktowa('inzynier', '📐', 'Inżynier', 25),
   punktowa('legenda', '🏆', 'Legenda', 50),
-  { id: 'tydzien', ikona: '🛣️', nazwa: 'Tydzień w trasie', opis: 'Graj w wyzwanie dnia 7 dni z rzędu', cel: 7, ile: (s) => s.najdluzszaSeria },
+  { id: 'tydzien', ikona: '🛣️', nazwa: 'Tydzień w trasie', opis: 'Jedź w Wyścigu dnia 7 dni z rzędu', cel: 7, ile: (s) => s.najdluzszaSeria },
   { id: 'bez-jokerow', ikona: '🃏', nazwa: 'Bez jokerów', opis: 'Zdobądź 20 pkt, zanim zużyjesz pierwszego jokera', cel: 20, ile: (s) => s.bezJokera },
   { id: 'kolekcjoner', ikona: '🗝️', nazwa: 'Kolekcjoner', opis: 'Spotkaj każde auto z bazy', cel: AUTA.length, ile: (s) => ileSpotkanych(s) },
-  { id: 'bezwypadkowy', ikona: '✨', nazwa: 'Bezwypadkowy', opis: `Zrób ${ILE_PAR}/${ILE_PAR} w wyzwaniu dnia`, cel: ILE_PAR, ile: () => czytajRekord('dzien') },
+  { id: 'bezwypadkowy', ikona: '✨', nazwa: 'Bezwypadkowy', opis: `Zrób ${ILE_PAR}/${ILE_PAR} w Wyścigu dnia`, cel: ILE_PAR, ile: () => czytajRekord('dzien') },
   { id: 'mandat', ikona: '🚨', nazwa: 'Mandat za prędkość', opis: 'Zdobądź 20 pkt w trybie Na czas', cel: 20, ile: () => najlepszy(naCzas) },
   { id: 'przebieg', ikona: '🧭', nazwa: 'Duży przebieg', opis: 'Odpowiedz dobrze 1000 razy', cel: 1000, ile: (s) => s.dobre },
   { id: 'zalany-silnik', ikona: '💦', nazwa: 'Zalany silnik', opis: 'Skończ grę z wynikiem 0 pkt', cel: 1, ile: (s) => s.gryNaZero },

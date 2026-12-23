@@ -1,0 +1,29 @@
+{
+  "wyscigNr1": "2026-12-14",
+  "zwyklaNazwa": "Zwykła noc",
+  "swieta": {
+    "01-01": "Noworoczny start",
+    "01-06": "Noc Trzech Króli",
+    "02-14": "Walentynkowa randka",
+    "03-08": "Noc Kobiet za kółkiem",
+    "04-01": "Primaaprilisowy poślizg",
+    "05-01": "Majówkowa trasa",
+    "05-03": "Trzeciomajowa parada",
+    "06-01": "Nocny Dzień Dziecka",
+    "06-23": "Noc świętojańska",
+    "10-31": "Noc duchów",
+    "11-11": "Noc Niepodległości",
+    "11-29": "Andrzejkowa wróżba",
+    "12-06": "Mikołajkowy kurs",
+    "12-24": "Wigilijna noc",
+    "12-25": "Świąteczny przejazd",
+    "12-26": "Drugi dzień świąt",
+    "12-31": "Sylwestrowy finisz"
+  },
+  "dniOdWielkanocy": {
+    "-52": "Tłustoczwartkowy pączek",
+    "0": "Wielkanocny wyścig",
+    "1": "Mokra nawierzchnia",
+    "60": "Noc Bożego Ciała"
+  }
+}

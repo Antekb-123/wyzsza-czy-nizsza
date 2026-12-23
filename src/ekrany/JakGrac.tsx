@@ -16,6 +16,9 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
           Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej. Za dobrą odpowiedź
           dostajesz punkt, a pomyłka kończy grę, chyba że uratuje Cię joker.
         </p>
+        <p className="mt-3 text-xl leading-snug">
+          W codziennym Wyścigu dnia zawsze jedziesz wszystkie 15 par do końca. Każdy gracz ma te same pary i jedną próbę.
+        </p>
       </div>
       <button type="button" onClick={onDalej} className="przycisk min-h-20 text-3xl tytul">
         Zaczynamy
