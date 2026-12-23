@@ -109,14 +109,14 @@
     white-space: nowrap;
   }
   .neon span {
-    --poswiata: #ff2f92;
+    --poswiata: #e01f7d;
     display: block;
     color: #ffe3f1;
     text-shadow: 2px 0 var(--poswiata), -2px 0 var(--poswiata), 0 2px var(--poswiata), 0 -2px var(--poswiata), 0 0 22px var(--poswiata);
     animation: migotanie 7s infinite;
   }
   .neon .neon-cyjan {
-    --poswiata: #0a9fd0;
+    --poswiata: #0784ae;
     color: #e2fbff;
     animation-delay: -3s;
   }

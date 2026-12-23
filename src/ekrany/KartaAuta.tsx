@@ -47,7 +47,11 @@ export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan, z
         {premia && <span className="karta-stempel karta-premia wyskok tytul">{T.limit.premia}</span>}
         {zdjecie?.zrodlo === 'commons' && (
           <a href={zdjecie.link} target="_blank" rel="noreferrer" className="karta-autor">
-            {T.kartaAuta.fot} {zdjecie.autor}, {zdjecie.licencja}
+            {/* Długie nazwisko może się skrócić, ale licencja musi być widoczna. */}
+            <span className="truncate">
+              {T.kartaAuta.fot} {zdjecie.autor}
+            </span>
+            <span className="shrink-0 whitespace-pre">, {zdjecie.licencja}</span>
           </a>
         )}
       </div>

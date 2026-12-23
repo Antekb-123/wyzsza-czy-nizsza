@@ -42,7 +42,7 @@ const ZASADY: Record<string, (tekst: string) => boolean> = {
   wyscigi: json((x) => obiekt(x) && Object.entries(x).every(([data, w]) => czyWyscig(w) && (w as { data: string }).data === data)),
   dzien: json(czyWyscig),
   'seria-dni': json((x) => obiekt(x) && liczba(x.dni) && DATA.test(String(x.ostatni))),
-  'zna-zasady': przelacznik,
+  'zna-zasady': przelacznik, // ze starszych wersji gry
   wyciszone: przelacznik,
   monitor: przelacznik,
   spokojny: przelacznik,

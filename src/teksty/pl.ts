@@ -85,7 +85,6 @@ export const pl = {
     archiwum: 'Archiwum',
     paczki: 'Paczki',
     menu: 'Menu',
-    gra: 'Gra',
     wroc: 'Wróć',
   },
   przyciskDzwieku: {
@@ -240,12 +239,6 @@ export const pl = {
     autoTrafiaTuGdy: 'Auto trafia tu, gdy spotkasz je w grze.',
     zebranychAut: 'zebranych aut',
     jeszczeNiespotkane: 'jeszcze niespotkane',
-  },
-  jakGrac: {
-    jakGrac: 'Jak grać',
-    widziszDwaAutaAle: 'Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej. Za dobrą odpowiedź dostajesz punkt, a pomyłka kończy grę, chyba że uratuje Cię joker.',
-    wCodziennymWysciguDnia: 'W codziennym Wyścigu dnia zawsze jedziesz wszystkie 15 par do końca. Na każdą masz 10 sekund, a szybkie odpowiedzi dają dodatkowe punkty. Każdy gracz ma te same pary i jedną próbę.',
-    zaczynamy: 'Zaczynamy',
   },
   kartaAuta: {
     dobrze: 'Dobrze!',

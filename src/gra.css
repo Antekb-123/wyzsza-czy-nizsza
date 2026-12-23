@@ -342,16 +342,15 @@
   }
   .karta-autor {
     position: absolute;
+    display: flex;
     right: calc(14 * var(--s));
     bottom: calc(3 * var(--s));
     z-index: 1;
     max-width: 92%;
-    overflow: hidden;
     font-size: max(10px, 10.5 * var(--s));
     line-height: 1.4;
     color: #fff;
     opacity: 0.75;
-    text-overflow: ellipsis;
     text-shadow: 0 0 3px #000, 0 1px 2px #000;
     white-space: nowrap;
   }

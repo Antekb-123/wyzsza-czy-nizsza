@@ -89,13 +89,20 @@ function zeStarej({ data, punkty, koniec }: StaraProba): Wyscig {
 
 /** Seria po zagraniu danego dnia: rośnie, gdy poprzednie zagranie było wczoraj. */
 export function nastepnaSeria(seria: SeriaDni | null, data: string): SeriaDni {
-  if (seria?.ostatni === data) return seria
+  // Także wczorajszy wyścig dokończony w starej karcie, gdy dzisiejszy jest już zrobiony.
+  if (seria && seria.ostatni >= data) return seria
   return { dni: seria && dzienPo(seria.ostatni) === data ? seria.dni + 1 : 1, ostatni: data }
+}
+
+/** Zapisana seria albo null, gdy jej nie ma lub zapis jest uszkodzony. */
+function zapisanaSeria(): SeriaDni | null {
+  const s = czytajJson<Partial<SeriaDni>>('seria-dni')
+  return s && typeof s.dni === 'number' && !Number.isNaN(Date.parse(String(s.ostatni))) ? (s as SeriaDni) : null
 }
 
 /** Aktualna seria. Przepada, gdy gracz opuścił cały wczorajszy dzień. */
 export function czytajSerie(dzis: string): number {
-  const seria = czytajJson<SeriaDni>('seria-dni')
+  const seria = zapisanaSeria()
   return seria && (seria.ostatni === dzis || dzienPo(seria.ostatni) === dzis) ? seria.dni : 0
 }
 
@@ -114,7 +121,7 @@ export function zapiszPrzebieg(data: string, rundy: Runda[], przebieg: Przejazd[
   const punkty = dobreZ(przebieg)
   if (!archiwum) {
     // Serię buduje tylko jazda na czas, nie odrabianie z archiwum.
-    const seria = nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)
+    const seria = nastepnaSeria(zapisanaSeria(), data)
     zapisz('seria-dni', JSON.stringify(seria))
     zmienStatystyki((s) => ({ najdluzszaSeria: Math.max(s.najdluzszaSeria, seria.dni) }))
   }

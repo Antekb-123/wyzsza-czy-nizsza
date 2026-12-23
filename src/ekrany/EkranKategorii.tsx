@@ -17,7 +17,7 @@ export function EkranKategorii({ naCzas, paczka, onWybor, onPaczki, onOferta }: 
     <main className="panel relative mx-auto flex max-w-md flex-col gap-5 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <Naglowek
         tytul={
-          <span className="flex items-center gap-3">
+          <span className="flex items-center gap-3 text-[min(3rem,9.5vw)]">
             <IkonaPaczki paczka={paczka} className="size-10 shrink-0" />
             {paczka.nazwa}
           </span>

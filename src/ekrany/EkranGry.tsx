@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { dzwiek, wibruj } from '../efekty/dzwiek'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
+import { wczytajZawczasu } from '../efekty/zdjecia'
 import { malyRuch, zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
@@ -25,11 +26,11 @@ const CO_ILE_SERIA = 5
 export const CZAS_GRY = 60_000
 export const KARA = 5_000
 
-/** Czeka na zdjęcie prawego auta, ale najwyżej półtorej sekundy: wolny internet nie może zatrzymać gry. */
+/** Czeka na zdjęcia obu aut, ale najwyżej cztery sekundy: wolny internet nie może zatrzymać gry. */
 const zdjecieGotowe = () =>
   Promise.race([
-    document.querySelector<HTMLImageElement>('.gra-prawe img')?.decode().catch(() => {}),
-    new Promise((ok) => setTimeout(ok, 1500)),
+    Promise.all([...document.querySelectorAll<HTMLImageElement>('.gra .kadr img')].map((img) => img.decode().catch(() => {}))),
+    new Promise((ok) => setTimeout(ok, 4000)),
   ])
 
 /** Czeka, aż gracz będzie patrzył na grę. */
@@ -60,12 +61,19 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
   const [gra, setGra] = useState(nowa)
   const [start] = useState(() => Date.now())
   const zaczeta = useRef(false)
+  const odpowiedziana = useRef('') // id auta, przy którym już padła odpowiedź: dwa kliknięcia naraz liczą się raz
   const { lewe, prawe, kategoria, punkty, faza, naCzas } = gra
   const wynik =
     faza === 'dobrze' || gra.komplet || (faza === 'koniec' && gra.przebieg.at(-1)?.dobrze) ? 'dobrze' : faza === 'zle' || (faza === 'koniec' && !naCzas) ? 'zle' : undefined
   const wartoscPrawego = wartosc(prawe, kategoria.id)!
 
   useEffect(() => zanotujAuta([lewe.id, prawe.id]), [lewe.id, prawe.id])
+
+  // W wyścigu dnia wiadomo, jakie auto będzie następne.
+  const nastepne = gra.rundy?.[gra.przebieg.length + 1]?.prawe
+  useEffect(() => {
+    if (nastepne) wczytajZawczasu([nastepne])
+  }, [nastepne])
 
   const seria = faza === 'dobrze' && gra.seria % CO_ILE_SERIA === 0
 
@@ -152,7 +160,7 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
 
   const koniecOdliczania = useCallback(() => setGra(ujawnij), [])
   const wybierz = (wybor: Odpowiedz) => {
-    if (faza !== 'pytanie' || pauza) return
+    if (faza !== 'pytanie' || pauza || odpowiedziana.current === prawe.id) return
     const teraz = Date.now()
     const czas = limit === null ? null : biegPary ? Math.max(0, teraz - biegPary.od) : 0
     if (limit !== null && czas! >= limit) return koniecPary() // kliknięcie spóźnione o ułamek sekundy
@@ -162,13 +170,14 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
     setGra((g) => odpowiedz(g, wybor, czas))
   }
   const zanotuj = (wybor: Odpowiedz | null, dobrze: boolean, czas: number | null) => {
+    odpowiedziana.current = prawe.id
     zanotujOdpowiedz(prawe.id, dobrze)
     if (!zaczeta.current) onPierwsza?.()
     zaczeta.current = true
     onOdpowiedz?.([...gra.przebieg, { wybor, dobrze, ...(czas !== null && { czas }) }])
   }
   const koniecPary = () => {
-    if (faza !== 'pytanie' || limit === null) return
+    if (faza !== 'pytanie' || limit === null || odpowiedziana.current === prawe.id) return
     dzwiek.zaWolno()
     zanotuj(null, false, limit)
     setBieg((b) => b && { ...b, stop: b.od + limit })

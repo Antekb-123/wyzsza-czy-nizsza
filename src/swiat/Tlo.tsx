@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { malyRuch } from '../efekty/ruch'
 import { czyNagrywanie } from '../gra/nagrywanie'
 import '../efekty/monitor'
@@ -12,7 +12,8 @@ const ZAPAS = 8 // tyle pikseli wystaje z każdej strony, żeby przesuwanie nie 
 export function Tlo({ gra }: { gra: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  // Przed pokazaniem strony, inaczej tło skakałoby przy wczytywaniu.
+  useLayoutEffect(() => {
     const tlo = ref.current
     if (!tlo) return
     const plotna = [...tlo.querySelectorAll<HTMLCanvasElement>('.warstwa')]

@@ -1,7 +1,9 @@
+import { useEffect } from 'react'
+import { wczytajZawczasu } from '../efekty/zdjecia'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { Maskotka } from '../swiat/Maskotka'
 import { dzienPolski } from '../gra/czas'
-import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, punktyZ } from '../gra/dzien'
+import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, paryDnia, punktyZ } from '../gra/dzien'
 import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import { ileDni } from '../gra/udostepnij'
 import { Neon } from './Neon'
@@ -17,6 +19,12 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, 
   const wyscig = czytajWyscig(dzis)
   const koniec = wyscig !== null && czyKoniec(wyscig)
   const seria = czytajSerie(dzis)
+  const nrPary = koniec ? null : (wyscig?.przebieg.length ?? 0)
+  useEffect(() => {
+    if (nrPary === null) return
+    const { lewe, prawe } = paryDnia(dzis)[nrPary]
+    wczytajZawczasu([lewe, prawe])
+  }, [dzis, nrPary])
 
   return (
     <main className="relative mx-auto flex min-h-[calc(100dvh-var(--reklama,0px))] max-w-md flex-col justify-between gap-3 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] niski:pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-0 sm:pb-5">

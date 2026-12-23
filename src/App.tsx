@@ -12,7 +12,6 @@ import { EkranPaczek } from './ekrany/EkranPaczek'
 import { EkranPodziekowania } from './ekrany/EkranPodziekowania'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { Garaz } from './ekrany/Garaz'
-import { JakGrac } from './ekrany/JakGrac'
 import { OknoCookies } from './ekrany/OknoCookies'
 import { Pomoc } from './ekrany/Pomoc'
 import { Profil } from './ekrany/Profil'
@@ -39,7 +38,6 @@ import { graZRund, nowaGra, wartosc, type Gra, type Przejazd, type Runda } from 
 import { T } from './teksty'
 
 type Ekran =
-  | { typ: 'instrukcja' }
   | { typ: 'pomoc' }
   | { typ: 'start' }
   | { typ: 'profil' }
@@ -57,10 +55,10 @@ type Ekran =
   | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; archiwum: boolean; swiezo: boolean; fakt: Fakt | null }
 
 // Tu nigdy nie ma reklam: w grze łatwo je kliknąć przez przypadek, a obok zakupu i dokumentów tylko by przeszkadzały.
-const BEZ_REKLAM: Ekran['typ'][] = ['gra', 'graDnia', 'instrukcja', 'oferta', 'podziekowanie', 'dokument']
+const BEZ_REKLAM: Ekran['typ'][] = ['gra', 'graDnia', 'oferta', 'podziekowanie', 'dokument']
 
 /** Napis na przycisku powrotu. */
-const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: T.app.profil, oferta: T.app.bezLimitu, archiwum: T.app.archiwum, paczki: T.app.paczki, start: T.app.menu, instrukcja: T.app.gra }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? T.app.wroc
+const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: T.app.profil, oferta: T.app.bezLimitu, archiwum: T.app.archiwum, paczki: T.app.paczki, start: T.app.menu }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? T.app.wroc
 
 // „Zagraj z tym autem” na podstronie auta otwiera grę z ?auto=lexus-lfa. Adres od razu czyścimy, żeby odświeżenie nie zaczynało od nowa.
 const zAdresu = new URL(window.location.href)
@@ -78,11 +76,10 @@ function graZAutem(pierwsze: Auto): Ekran {
 }
 
 function pierwszyEkran(): Ekran {
-  if (autoZAdresu && czytaj('zna-zasady')) return graZAutem(autoZAdresu)
-  const start: Ekran = { typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }
+  if (autoZAdresu) return graZAutem(autoZAdresu)
   // Bezpośredni adres dokumentu, np. do wpisania u operatora płatności: ?strona=regulamin
   const strona = new URLSearchParams(window.location.search).get('strona')
-  return strona === 'regulamin' || strona === 'prywatnosc' ? { typ: 'dokument', ktory: strona, skad: start } : start
+  return strona === 'regulamin' || strona === 'prywatnosc' ? { typ: 'dokument', ktory: strona, skad: { typ: 'start' } } : { typ: 'start' }
 }
 
 export default function App() {
@@ -120,11 +117,6 @@ export default function App() {
     window.addEventListener('keydown', klawisz)
     return () => window.removeEventListener('keydown', klawisz)
   }, [])
-  const poInstrukcji = () => {
-    zapisz('zna-zasady', '1')
-    if (autoZAdresu) idz(graZAutem(autoZAdresu))
-    else menu()
-  }
 
   const pokazWynik = (wyscig: Wyscig) => {
     const pary = zapisanePary(wyscig)
@@ -160,8 +152,6 @@ export default function App() {
 
   const tresc = () => {
     switch (ekran.typ) {
-      case 'instrukcja':
-        return <JakGrac onDalej={poInstrukcji} />
       case 'start':
         return (
           <EkranStartu

@@ -20,8 +20,11 @@ function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
         </div>
       )}
       {zdjecie?.zrodlo === 'commons' && (
-        <a href={zdjecie.link} target="_blank" rel="noreferrer" className="block truncate pt-1 text-xs text-przygaszony hover:underline">
-          {T.szczegolyAut.fot} {zdjecie.autor}, {zdjecie.licencja}
+        <a href={zdjecie.link} target="_blank" rel="noreferrer" className="flex pt-1 text-xs text-przygaszony hover:underline">
+          <span className="truncate">
+            {T.szczegolyAut.fot} {zdjecie.autor}
+          </span>
+          <span className="shrink-0 whitespace-pre">, {zdjecie.licencja}</span>
         </a>
       )}
       <h3 className="mt-2 text-3xl leading-none tytul">

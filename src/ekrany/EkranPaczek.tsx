@@ -29,7 +29,7 @@ export function EkranPaczek({ naCzas, onPaczka, onOferta, onMenu }: Props) {
             >
               <IkonaPaczki paczka={p} className="size-10 shrink-0" />
               <span className="min-w-0 flex-1">
-                <span className="block text-2xl leading-tight tytul">{p.nazwa}</span>
+                <span className="block text-[min(1.5rem,5.3vw)] leading-tight tytul">{p.nazwa}</span>
                 <span className="block text-lg leading-tight font-semibold text-przygaszony max-[359px]:hidden">{p.opis}</span>
               </span>
               {zamknieta ? (
