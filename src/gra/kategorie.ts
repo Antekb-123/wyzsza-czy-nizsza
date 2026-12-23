@@ -112,4 +112,5 @@ export type Tryb = {
   kategorie: Kategoria[]
   auta: Auto[]
   naCzas?: boolean
+  spokojny?: boolean // bez limitu czasu na odpowiedź
 }

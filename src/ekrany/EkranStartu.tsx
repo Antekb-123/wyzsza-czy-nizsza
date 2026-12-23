@@ -59,7 +59,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, 
           {koniec && (
             <p className="mt-2 text-lg leading-tight font-bold malutki:mt-1">
               <span className="text-dobrze">
-                {T.ekranStartu.twojWynik} {punktyZ(wyscig.przebieg)}/{ILE_PAR}
+                {T.ekranStartu.twojWynik} {punktyZ(wyscig.przebieg)} {T.wspolne.pkt}
               </span>
               <span className="font-semibold text-przygaszony">
                 {' '}

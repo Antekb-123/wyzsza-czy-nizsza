@@ -20,6 +20,7 @@ export type Wynik = {
   nowyRekord: boolean
   komplet: boolean
   pomylki: number
+  zaWolno: boolean
   fakt: Fakt | null
   para: Runda // ostatnia para, żeby gracz zobaczył, na czym poległ
 }
@@ -27,7 +28,7 @@ export type Wynik = {
 type Props = { wynik: Wynik; onJeszczeRaz: () => void; onOferta: () => void; onKategorie: () => void; onMenu: () => void }
 
 export function EkranKonca({ wynik, onJeszczeRaz, onOferta, onKategorie, onMenu }: Props) {
-  const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } = wynik
+  const { tryb, punkty, rekord, nowyRekord, komplet, pomylki, zaWolno, para, fakt } = wynik
   return (
     <main className="panel relative mx-auto flex max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-center">
       {nowyRekord && <Konfetti />}
@@ -35,7 +36,7 @@ export function EkranKonca({ wynik, onJeszczeRaz, onOferta, onKategorie, onMenu 
         <PrzyciskDzwieku />
       </div>
       <div>
-        <h1 className="text-4xl tytul">{komplet ? T.ekranKonca.kompletAutaSieSkonczyly : tryb.naCzas ? T.ekranKonca.koniecCzasu : T.ekranKonca.koniecGry}</h1>
+        <h1 className="text-4xl tytul">{komplet ? T.ekranKonca.kompletAutaSieSkonczyly : tryb.naCzas ? T.ekranKonca.koniecCzasu : zaWolno ? T.limit.zaWolno : T.ekranKonca.koniecGry}</h1>
         <p className="text-2xl text-przygaszony">{tryb.pelnaNazwa}</p>
         <p className="ramka-led wyskok mx-1 mt-5 w-fit origin-left px-4 py-3 text-8xl leading-none">
           <Wyswietlacz liczba={punkty} miejsca={2} />

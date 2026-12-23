@@ -123,6 +123,75 @@
     background: #0f0b26eb;
     box-shadow: 0 -3px var(--kategoria), 0 3px var(--kategoria), -3px 0 var(--kategoria), 3px 0 var(--kategoria);
   }
+  /* Wskaźnik paliwa: ile czasu zostało na odpowiedź */
+  .paliwo {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    gap: calc(8 * var(--s));
+    color: #6fdcff;
+  }
+  .paliwo > svg {
+    flex: none;
+    width: calc(19 * var(--s));
+  }
+  .paliwo-bak {
+    flex: 1;
+    height: calc(15 * var(--s));
+    background: #05030c;
+    box-shadow: 0 0 0 calc(2 * var(--s)) #3d3370;
+  }
+  .paliwo-bak > div {
+    height: 100%;
+    background: repeating-linear-gradient(90deg, currentColor 0 calc(9 * var(--s)), transparent calc(9 * var(--s)) calc(12 * var(--s)));
+  }
+  .paliwo .led {
+    font-size: max(20px, 27 * var(--s));
+  }
+  .paliwo-malo {
+    color: #ff5c6c;
+  }
+  .paliwo-malo .led-swieci {
+    fill: #ff5c6c;
+  }
+  .paliwo-tyka {
+    animation: paliwo-puls 1s ease-in-out infinite;
+  }
+  @keyframes paliwo-puls {
+    50% {
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paliwo-tyka {
+      animation: none;
+    }
+  }
+  .gra-limit {
+    flex-wrap: wrap;
+    row-gap: calc(7 * var(--s));
+  }
+  .gra-limit > .gra-tresc {
+    flex: 1;
+    min-width: 0;
+  }
+  .pauza {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    background: #0b0b2b;
+    color: var(--color-tekst);
+    text-align: center;
+  }
+  .pauza[open] {
+    display: grid;
+    place-items: center;
+  }
+  .pauza > div {
+    width: min(100% - 2.5rem, 22rem);
+  }
+
   .swiatla {
     display: flex;
     flex: none;
@@ -300,6 +369,11 @@
     line-height: 1;
     color: var(--color-tlo);
   }
+  .karta-premia {
+    right: calc(12 * var(--s));
+    left: auto;
+    background: #6fdcff;
+  }
   .karta-dane {
     --liczba: min(56 * var(--s), 26cqh, 50cqw / var(--szer-wartosci));
     display: flex;
@@ -417,6 +491,14 @@
       margin-block: 0 calc(12 * var(--s));
       padding: calc(12 * var(--s)) calc(10 * var(--s)) calc(10 * var(--s));
       text-align: center;
+    }
+    .gra-limit {
+      flex-wrap: nowrap;
+    }
+    .gra-limit > .gra-tresc,
+    .paliwo {
+      flex: none;
+      width: 100%;
     }
     .swiatla {
       flex-direction: row;

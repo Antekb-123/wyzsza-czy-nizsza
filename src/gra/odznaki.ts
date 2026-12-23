@@ -8,6 +8,7 @@ import { T } from '../teksty'
 const TRYBY = PACZKI.flatMap((p) => dostepneTryby(p).map((t) => t.id))
 
 const najlepszy = (tryby: string[]) => Math.max(...tryby.map(czytajRekord))
+const spokojne = TRYBY.map((id) => `spokojny:${id}`)
 const naCzas = TRYBY.map((id) => `czas:${id}`)
 const pomylkiPrzy = (s: Statystyki, marka: string) =>
   AUTA.filter((a) => a.marka === marka).reduce((suma, a) => suma + (s.pomylki[a.id] ?? 0), 0)
@@ -27,7 +28,7 @@ const punktowa = (id: string, ikona: string, nazwa: string, cel: number): Odznak
   nazwa,
   opis: T.odznaki.zdobadzPktWJednej(cel),
   cel,
-  ile: () => najlepszy([...TRYBY, ...naCzas]),
+  ile: () => najlepszy([...TRYBY, ...spokojne, ...naCzas]),
 })
 
 // Nowe osiągnięcie = nowy wpis tutaj. Nie zmieniaj id, bo po nim gra pamięta, co zdobyto.

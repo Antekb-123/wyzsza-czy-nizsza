@@ -5,7 +5,7 @@ import { KATEGORIE } from './kategorie'
 import { czytajJson, zapisz } from './pamiec'
 import { czytajRekord, zapiszRekord } from './rekord'
 import { czytajStatystyki, zanotujGre, zmienStatystyki } from './statystyki'
-import { czyTrafi, type Przejazd, type Runda, ulozRundy, wartosc } from './zasady'
+import { czyPremia, czyTrafi, type Przejazd, type Runda, ulozRundy, wartosc } from './zasady'
 
 export const ILE_PAR = 15
 
@@ -26,7 +26,19 @@ export type SeriaDni = { dni: number; ostatni: string }
 // Pary zapisujemy razem z odpowiedziami, żeby dziennik zgadzał się nawet po zmianie bazy aut.
 export type Wyscig = { data: string; pary: [lewe: string, prawe: string, kategoria: string][]; przebieg: Przejazd[]; archiwum?: true } // archiwum = odrobiony po czasie
 
-export const punktyZ = (przebieg: Przejazd[]) => przebieg.filter((p) => p.dobrze).length
+/** Dobre odpowiedzi, najwyżej tyle, ile jest par. Od nich zależy osiągnięcie za komplet. */
+export const dobreZ = (przebieg: Przejazd[]) => przebieg.filter((p) => p.dobrze).length
+export const premieZ = (przebieg: Przejazd[]) => przebieg.filter(czyPremia).length
+/** Wynik wyścigu: dobre odpowiedzi i premie za szybkość. */
+export const punktyZ = (przebieg: Przejazd[]) => dobreZ(przebieg) + premieZ(przebieg)
+/** Średni czas odpowiedzi w milisekundach. Null dla wyścigów sprzed limitu. */
+export function sredniCzas(przebieg: Przejazd[]): number | null {
+  const czasy = przebieg.flatMap((p) => p.czas ?? [])
+  return czasy.length ? czasy.reduce((a, b) => a + b, 0) / czasy.length : null
+}
+/** Najlepszy wynik z premiami. Najdawniejsze wyścigi znamy tylko z rekordu. */
+export const najlepszyWyscig = () =>
+  Math.max(czytajRekord('dzien'), ...Object.values(czytajWyscigi()).filter(czyKoniec).map((w) => punktyZ(w.przebieg)))
 export const czyKoniec = ({ przebieg }: Wyscig) => przebieg.length >= ILE_PAR
 
 /** Wyścig z podanego dnia albo null, jeśli gracz jeszcze nie zaczął. */
@@ -99,7 +111,7 @@ export function zapiszPrzebieg(data: string, rundy: Runda[], przebieg: Przejazd[
   if (!archiwum) zapisz('dzien', JSON.stringify(wyscig)) // osobno, bo dzisiejsza próba przetrwa reset postępów
   if (!czyKoniec(wyscig)) return
 
-  const punkty = punktyZ(przebieg)
+  const punkty = dobreZ(przebieg)
   if (!archiwum) {
     // Serię buduje tylko jazda na czas, nie odrabianie z archiwum.
     const seria = nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)
@@ -120,6 +132,6 @@ export function dziennik(dzis: string) {
     // Dni sprzed zapisywania historii znamy tylko z najdłuższej serii.
     rozegrane: Math.max(wyniki.length, czytajStatystyki().najdluzszaSeria),
     srednia: wyniki.length ? wyniki.reduce((a, b) => a + b, 0) / wyniki.length : null,
-    najlepszy: czytajRekord('dzien'),
+    najlepszy: najlepszyWyscig(),
   }
 }

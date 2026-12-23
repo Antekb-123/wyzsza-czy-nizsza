@@ -18,7 +18,7 @@ const czyWyscig = (x: unknown) =>
   x.pary.every((p) => Array.isArray(p) && p.length === 3 && p.every(napis)) &&
   Array.isArray(x.przebieg) &&
   x.przebieg.length <= x.pary.length &&
-  x.przebieg.every((p) => obiekt(p) && (p.wybor === 'wiecej' || p.wybor === 'mniej') && typeof p.dobrze === 'boolean')
+  x.przebieg.every((p) => obiekt(p) && (p.wybor === 'wiecej' || p.wybor === 'mniej' || (p.wybor === null && !p.dobrze)) && typeof p.dobrze === 'boolean' && (p.czas === undefined || liczba(p.czas)))
 
 const LISTY = ['widziane', 'odznaki']
 const czyStatystyki = (x: unknown) =>
@@ -45,6 +45,7 @@ const ZASADY: Record<string, (tekst: string) => boolean> = {
   'zna-zasady': przelacznik,
   wyciszone: przelacznik,
   monitor: przelacznik,
+  spokojny: przelacznik,
   paczka: (t) => /^[a-z]{1,20}$/.test(t),
   licencja: (t) => /^[A-Z0-9-]{1,60}$/.test(t),
 }

@@ -24,3 +24,6 @@ export const naCzas = (tryb: Tryb): Tryb => ({
   pelnaNazwa: T.tryby.naCzas(tryb.pelnaNazwa),
   naCzas: true,
 })
+
+/** Ten sam tryb bez limitu czasu na odpowiedź, też z własnym rekordem. */
+export const spokojny = (tryb: Tryb): Tryb => ({ ...tryb, id: `spokojny:${tryb.id}`, pelnaNazwa: T.limit.spokojnyTryb(tryb.pelnaNazwa), spokojny: true })

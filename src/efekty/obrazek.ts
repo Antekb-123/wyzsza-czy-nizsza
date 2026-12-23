@@ -1,5 +1,5 @@
 // Obrazek z wynikiem wyścigu dnia, w tym samym świecie co gra.
-import { ILE_PAR, punktyZ } from '../gra/dzien'
+import { dobreZ, ILE_PAR, premieZ } from '../gra/dzien'
 import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import { ileDni, link } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
@@ -82,10 +82,13 @@ export async function narysujWynik(format: Format, { data, przebieg, seria }: Wy
 
   napis(T.obrazek.wyscig(numerWyscigu(data)), format === '9:16' ? 110 : 84, srodek, f.wyscig, '#ffd23f')
   napis(`${nazwaDnia(data)} · ${dlugaData(data)}`, 46, srodek, f.wyscig + (format === '9:16' ? 80 : 62), '#c3bbea')
-  const komplet = punktyZ(przebieg) === ILE_PAR
+  const komplet = dobreZ(przebieg) === ILE_PAR
+  const premie = premieZ(przebieg)
+  const zPremia = premie ? ` · ${T.limit.premiaRazem(premie)}` : ''
   const zSeria = seria > 1 ? ` · seria ${ileDni(seria)}` : ''
-  napis(`${punktyZ(przebieg)}/${ILE_PAR}`, format === '9:16' ? 280 : 200, srodek, f.tablica + (format === '9:16' ? 150 : 95), '#ff9d2e')
-  if (komplet || zSeria) napis(komplet ? `Komplet!${zSeria}` : zSeria.slice(3), 50, srodek, f.siatka - 45, '#4ade80')
+  napis(`${dobreZ(przebieg)}/${ILE_PAR}`, format === '9:16' ? 280 : 200, srodek, f.tablica + (format === '9:16' ? 150 : 95), '#ff9d2e')
+  const podpis = `${komplet ? ' · Komplet!' : ''}${zPremia}${zSeria}`.slice(3)
+  if (podpis) napis(podpis, 50, srodek, f.siatka - 45, '#4ade80')
 
   // siatka odpowiedzi: ptaszek i krzyżyk, żeby nie polegać na samym kolorze
   const [bok, odstep] = [56, 14]
@@ -101,7 +104,7 @@ export async function narysujWynik(format: Format, { data, przebieg, seria }: Wy
   })
 
   const maly = plotno(SZER, WYS)
-  narysujMalucha(maly.ctx, komplet ? 'szaleje' : punktyZ(przebieg) >= ILE_PAR / 2 ? 'cieszy' : 'smuci')
+  narysujMalucha(maly.ctx, komplet ? 'szaleje' : dobreZ(przebieg) >= ILE_PAR / 2 ? 'cieszy' : 'smuci')
   ctx.drawImage(maly.p, format === '9:16' ? srodek - (SZER * f.skala) / 2 : 60, f.maluch, SZER * f.skala, WYS * f.skala)
 
   const adres = link().replace(/^https?:\/\/|\/$/g, '')

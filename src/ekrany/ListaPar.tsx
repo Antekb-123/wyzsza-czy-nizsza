@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import type { Auto } from '../gra/typy'
-import { type Przejazd, type Runda, wartosc } from '../gra/zasady'
+import { czyPremia, type Przejazd, type Runda, wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
 import { SzczegolyAut } from './SzczegolyAut'
+import { naSekundy } from '../gra/sekundy'
 import { T } from '../teksty'
 
 type Props = { pary: (Runda | null)[]; przebieg: Przejazd[] }
@@ -51,12 +52,18 @@ export function ListaPar({ pary, przebieg }: Props) {
                 {wiersz(para.prawe)}
                 <span className="mt-0.5 flex items-center justify-between gap-3 text-base leading-tight">
                   <span>
-                    <span className="text-przygaszony">{T.listaPar.twojaOdpowiedz}</span> {k[jazda.wybor].duzy.toLowerCase()}{' '}
+                    <span className="text-przygaszony">{T.listaPar.twojaOdpowiedz}</span> {jazda.wybor ? k[jazda.wybor].duzy.toLowerCase() : T.limit.bezOdpowiedzi}{' '}
                     <span role="img" aria-label={jazda.dobrze ? T.listaPar.dobrze : T.listaPar.zle}>
                       {jazda.dobrze ? '✅' : '❌'}
                     </span>
+                    {jazda.wybor === null ? (
+                      <strong className="ml-2 whitespace-nowrap text-akcent">{T.limit.zaWolno}</strong>
+                    ) : (
+                      jazda.czas !== undefined && <span className="ml-2 whitespace-nowrap">{naSekundy(jazda.czas)}</span>
+                    )}
+                    {czyPremia(jazda) && <strong className="ml-2 whitespace-nowrap text-[#6fdcff]">{T.limit.premia}</strong>}
                   </span>
-                  <span className="text-przygaszony underline underline-offset-2">{T.listaPar.szczegoly}</span>
+                  <span className="shrink-0 text-przygaszony underline underline-offset-2">{T.listaPar.szczegoly}</span>
                 </span>
               </button>
             </li>

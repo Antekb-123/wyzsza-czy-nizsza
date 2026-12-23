@@ -13,9 +13,11 @@ type Props = {
   ukryjRok: boolean
   szybko: boolean
   stan?: 'dobrze' | 'zle'
+  zaWolno?: boolean
+  premia?: boolean
 }
 
-export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan }: Props) {
+export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan, zaWolno, premia }: Props) {
   // Przy pytaniu o rok premiery nie wolno go podpowiadać.
   const rok = !ukryjRok && !auto.do_sprawdzenia.includes('rok') && auto.rok
   // Bez internetu zdjęcia, którego gracz jeszcze nie widział, nie ma skąd wziąć. Wtedy zostaje samo tło w kolorze marki.
@@ -37,7 +39,12 @@ export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan }:
     >
       <div className="karta-foto">
         {zdjecie && <Kadr zdjecie={zdjecie} kadr={auto.kadr} onBlad={() => setBrakPliku(true)} />}
-        {stan && <span className={`karta-stempel wyskok tytul ${stan === 'dobrze' ? 'bg-dobrze' : 'bg-zle'}`}>{stan === 'dobrze' ? T.kartaAuta.dobrze : T.kartaAuta.pudlo}</span>}
+        {(stan || zaWolno) && (
+          <span className={`karta-stempel wyskok tytul ${zaWolno ? 'bg-akcent' : stan === 'dobrze' ? 'bg-dobrze' : 'bg-zle'}`}>
+            {zaWolno ? T.limit.zaWolno : stan === 'dobrze' ? T.kartaAuta.dobrze : T.kartaAuta.pudlo}
+          </span>
+        )}
+        {premia && <span className="karta-stempel karta-premia wyskok tytul">{T.limit.premia}</span>}
         {zdjecie?.zrodlo === 'commons' && (
           <a href={zdjecie.link} target="_blank" rel="noreferrer" className="karta-autor">
             {T.kartaAuta.fot} {zdjecie.autor}, {zdjecie.licencja}

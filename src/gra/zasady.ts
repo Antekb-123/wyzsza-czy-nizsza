@@ -11,8 +11,8 @@ export type Runda = {
 // Jokery: true = jeszcze do użycia. Każdy działa raz na grę.
 export type Jokery = { podpowiedz: boolean; pomin: boolean; szansa: boolean }
 
-// Jedna odpowiedź w wyścigu dnia
-export type Przejazd = { wybor: Odpowiedz; dobrze: boolean }
+// Jedna odpowiedź w wyścigu dnia. `wybor` null = za wolno, `czas` w milisekundach (brak = gra bez limitu albo sprzed jego wprowadzenia).
+export type Przejazd = { wybor: Odpowiedz | null; dobrze: boolean; czas?: number }
 
 export type Gra = Runda & {
   kategorie: Kategoria[] // z czego losujemy (w zwykłym trybie tylko jedna)
@@ -24,6 +24,8 @@ export type Gra = Runda & {
   // dobrze/zle → widać wynik, koniec → ekran końca gry
   faza: 'pytanie' | 'odliczanie' | 'dobrze' | 'zle' | 'koniec'
   wybor: Odpowiedz | null // co gracz kliknął w tej rundzie
+  zaWolno: boolean // skończył się czas na tę parę
+  czas: number | null // ile milisekund trwała odpowiedź w tej rundzie
   widziane: Auto[] // wszystkie auta, które pojawiły się w tej grze
   komplet: boolean // gracz przeszedł wszystkie auta
   seria: number // dobre odpowiedzi z rzędu
@@ -103,7 +105,7 @@ function nastepnaRunda(lewe: Auto, talia: Auto[], kategorie: Kategoria[], { popr
 const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
   auta.filter((a) => kategorie.some((k) => wartosc(a, k.id) !== null))
 
-const START = { faza: 'pytanie', wybor: null, komplet: false, podpowiedz: null, uratowany: false } as const
+const START = { faza: 'pytanie', wybor: null, zaWolno: false, czas: null, komplet: false, podpowiedz: null, uratowany: false } as const
 
 const LICZNIKI = {
   rundy: null,
@@ -170,16 +172,25 @@ export function czyTrafi({ lewe, prawe, kategoria }: Runda, wybor: Odpowiedz): b
   return czyDobrze(wartosc(lewe, kategoria.id)!, wartosc(prawe, kategoria.id)!, wybor)
 }
 
-export function odpowiedz(gra: Gra, wybor: Odpowiedz): Gra {
+export function odpowiedz(gra: Gra, wybor: Odpowiedz, czas: number | null = null): Gra {
   if (gra.faza !== 'pytanie') return gra // chroni przed podwójnym kliknięciem
-  return { ...gra, faza: 'odliczanie', wybor }
+  return { ...gra, faza: 'odliczanie', wybor, czas }
 }
+
+/** Czas na parę minął bez odpowiedzi: pokazujemy wartość i liczymy pomyłkę. */
+export function zaWolno(gra: Gra, czas: number): Gra {
+  return gra.faza === 'pytanie' ? { ...gra, faza: 'odliczanie', zaWolno: true, czas } : gra
+}
+
+const PREMIA_PONIZEJ = 3_000
+/** Premia w wyścigu dnia: dobra odpowiedź w mniej niż 3 sekundy. Samo szybkie klikanie nic nie daje. */
+export const czyPremia = ({ dobrze, czas }: Przejazd) => dobrze && czas !== undefined && czas < PREMIA_PONIZEJ
 
 /** Koniec odliczania: sprawdzamy odpowiedź. */
 export function ujawnij(gra: Gra): Gra {
   if (gra.faza !== 'odliczanie') return gra
-  const dobrze = czyTrafi(gra, gra.wybor!)
-  if (gra.rundy) gra = { ...gra, przebieg: [...gra.przebieg, { wybor: gra.wybor!, dobrze }] }
+  const dobrze = gra.wybor !== null && czyTrafi(gra, gra.wybor)
+  if (gra.rundy) gra = { ...gra, przebieg: [...gra.przebieg, { wybor: gra.wybor, dobrze, ...(gra.czas !== null && { czas: gra.czas }) }] }
   if (dobrze) {
     const punkty = gra.punkty + 1
     const wszystkieJokery = gra.jokery !== null && Object.values(gra.jokery).every(Boolean)

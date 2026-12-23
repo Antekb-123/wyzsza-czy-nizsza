@@ -2,13 +2,14 @@ import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
-import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, punktyZ } from '../gra/dzien'
+import { czyKoniec, czytajSerie, czytajWyscig, dobreZ, ILE_PAR, premieZ, punktyZ, sredniCzas } from '../gra/dzien'
 import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import type { Przejazd, Runda } from '../gra/zasady'
 import { Maskotka } from '../swiat/Maskotka'
 import { Ciekawostka } from './Ciekawostka'
 import { Dziennik } from './Dziennik'
 import { czyZgloszenia } from '../gra/zgloszenia'
+import { naSekundy } from '../gra/sekundy'
 import { ListaPar } from './ListaPar'
 import { Odliczanie } from './Odliczanie'
 import { UdostepnijWyscig } from './UdostepnijWyscig'
@@ -34,7 +35,10 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
   const dzis = dzienPolski(chwila)
   const punkty = punktyZ(przebieg)
   const dzisiejszy = czytajWyscig(dzis)
-  const komplet = punkty === ILE_PAR
+  const dobre = dobreZ(przebieg)
+  const premie = premieZ(przebieg)
+  const czas = sredniCzas(przebieg)
+  const komplet = dobre === ILE_PAR
 
   return (
     <main className="panel relative mx-auto flex max-w-xl flex-col gap-6 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -50,7 +54,7 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
           <p className={`${swiezo ? 'wyskok' : ''} ramka-led mx-1 flex w-fit origin-left items-end gap-3 px-4 py-3 text-7xl leading-none`}>
             <Wyswietlacz liczba={punkty} miejsca={2} />
-            <span className="text-3xl text-[#ffc58a] tytul">{T.ekranDnia.z} {ILE_PAR}</span>
+            <span className="text-3xl text-[#ffc58a] tytul">{T.wspolne.pkt}</span>
           </p>
           <div>
             {komplet && <p className="mb-1 text-2xl leading-none tytul text-dobrze">{T.ekranDnia.komplet}</p>}
@@ -63,6 +67,15 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
             </div>
           </div>
         </div>
+        <p className="mt-4 text-xl leading-snug">
+          {T.limit.trafienia(dobre, ILE_PAR)}
+          {premie > 0 && <strong className="ml-3 whitespace-nowrap text-[#6fdcff]">{T.limit.premiaRazem(premie)}</strong>}
+          {czas !== null && (
+            <span className="block">
+              {T.limit.sredniCzas} <strong className="text-akcent">{naSekundy(czas)}</strong>
+            </span>
+          )}
+        </p>
       </section>
 
       <section className="flex flex-col gap-3">
@@ -96,7 +109,7 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
           {T.ekranDnia.menu}
         </button>
       </div>
-      <Maskotka mina={komplet ? 'szaleje' : punkty > ILE_PAR / 2 ? 'cieszy' : 'smuci'} />
+      <Maskotka mina={komplet ? 'szaleje' : dobre > ILE_PAR / 2 ? 'cieszy' : 'smuci'} />
     </main>
   )
 }

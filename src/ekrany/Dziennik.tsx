@@ -1,4 +1,4 @@
-import { dziennik, ILE_PAR } from '../gra/dzien'
+import { dziennik } from '../gra/dzien'
 import { ileDni } from '../gra/udostepnij'
 import { JEZYK, T } from '../teksty'
 
@@ -10,7 +10,7 @@ export function Dziennik({ dzis }: { dzis: string }) {
     [T.dziennik.seria, ileDni(d.seria)],
     [T.dziennik.rozegrane, d.rozegrane],
     [T.dziennik.sredniWynik, d.srednia === null ? '–' : srednia.format(d.srednia)],
-    [T.dziennik.najlepszy, `${d.najlepszy}/${ILE_PAR}`],
+    [T.dziennik.najlepszy, `${d.najlepszy} ${T.wspolne.pkt}`],
   ]
   return (
     <section>

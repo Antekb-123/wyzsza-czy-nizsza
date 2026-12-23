@@ -1,5 +1,5 @@
 import type { Przejazd } from './zasady'
-import { ILE_PAR, punktyZ } from './dzien'
+import { dobreZ, ILE_PAR, premieZ, punktyZ } from './dzien'
 import { numerWyscigu } from './kalendarz'
 import { T } from '../teksty'
 
@@ -18,7 +18,7 @@ export const tekstWyscigu = (data: string, przebieg: Przejazd[], seria: number) 
   [
     T.udostepnij.wyzszaCzyNizszaWyscig(numerWyscigu(data)),
     siatka(przebieg),
-    `${punktyZ(przebieg)}/${ILE_PAR}${seria > 1 ? ` | seria 🔥 ${ileDni(seria)}` : ''}`,
+    `${dobreZ(przebieg)}/${ILE_PAR}${premieZ(przebieg) ? ` + ⚡${premieZ(przebieg)} = ${punktyZ(przebieg)} ${T.wspolne.pkt}` : ''}${seria > 1 ? ` | seria 🔥 ${ileDni(seria)}` : ''}`,
     link(),
   ].join('\n')
 

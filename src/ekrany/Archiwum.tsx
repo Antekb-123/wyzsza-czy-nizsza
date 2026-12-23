@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { czyKoniec, czytajWyscigi, ILE_PAR, punktyZ } from '../gra/dzien'
+import { czyKoniec, czytajWyscigi, punktyZ } from '../gra/dzien'
 import { dlugaData, dniMiesiaca, nazwaDnia, nazwaMiesiaca, numerWyscigu, PIERWSZY_WYSCIG, przesunMiesiac } from '../gra/kalendarz'
 import { czyDarmowa } from '../gra/sprzedaz'
 import { Maskotka } from '../swiat/Maskotka'
@@ -64,7 +64,7 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onOferta, onMenu }
             const koniec = wyscig && czyKoniec(wyscig)
             const punkty = koniec ? punktyZ(wyscig.przebieg) : 0
             const zamkniety = darmowa && !wyscig && data < dzis // zaczęty wyścig zawsze można dokończyć
-            const stan = zamkniety ? T.archiwum.dostepnyWWersjiBez : koniec ? T.archiwum.twojWynikZ(punkty, ILE_PAR) : wyscig ? T.archiwum.przerwanyNaParze(wyscig.przebieg.length + 1) : T.archiwum.jeszczeNiezagrany
+            const stan = zamkniety ? T.archiwum.dostepnyWWersjiBez : koniec ? T.archiwum.twojWynikZ(punkty) : wyscig ? T.archiwum.przerwanyNaParze(wyscig.przebieg.length + 1) : T.archiwum.jeszczeNiezagrany
             return (
               <li key={data} style={styl}>
                 <button
@@ -77,7 +77,7 @@ export function Archiwum({ dzis, miesiac, onMiesiac, onDzien, onOferta, onMenu }
                 >
                   <span className="text-lg leading-tight">{dzien}</span>
                   <span className={`text-xl leading-tight tytul ${koniec ? 'text-dobrze' : 'text-akcent'}`}>
-                    {zamkniety ? <Klodka className="mt-0.5 size-5" /> : koniec ? `${punkty}/${ILE_PAR}` : wyscig ? '…' : '▶'}
+                    {zamkniety ? <Klodka className="mt-0.5 size-5" /> : koniec ? punkty : wyscig ? '…' : '▶'}
                   </span>
                 </button>
               </li>

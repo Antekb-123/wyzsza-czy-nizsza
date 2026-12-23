@@ -21,13 +21,14 @@ import { Toast } from './ekrany/Toast'
 import { ZrodlaZdjec } from './ekrany/ZrodlaZdjec'
 import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
 import { czySymulacja, dzisiaj } from './gra/czas'
-import { czyKoniec, czytajWyscig, ILE_PAR, paryDnia, type Wyscig, zapisanePary, zapiszPrzebieg } from './gra/dzien'
+import { czyKoniec, czytajWyscig, ILE_PAR, paryDnia, punktyZ, type Wyscig, zapisanePary, zapiszPrzebieg } from './gra/dzien'
 import type { Tryb } from './gra/kategorie'
 import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { zdarzenie } from './gra/pomiar'
-import { dostepneTryby } from './gra/tryby'
+import { czySpokojny } from './gra/limit'
+import { dostepneTryby, spokojny } from './gra/tryby'
 import { czyDarmowa, czyTest, ileGierZostalo, zuzyjGre } from './gra/sprzedaz'
 import { czyReklamy, czytajZgode } from './gra/reklamy'
 import { zanotujGre } from './gra/statystyki'
@@ -73,7 +74,7 @@ if (autoZAdresu) {
 /** Gra bez końca, w której znaną wartość ma na początku podane auto. */
 function graZAutem(pierwsze: Auto): Ekran {
   const tryb = dostepneTryby(PACZKI[0]).find((t) => t.id !== 'mix' && wartosc(pierwsze, t.kategorie[0].id) !== null)
-  return tryb && ileGierZostalo() > 0 ? { typ: 'gra', tryb, pierwsze } : { typ: 'start' }
+  return tryb && ileGierZostalo() > 0 ? { typ: 'gra', tryb: czySpokojny() ? spokojny(tryb) : tryb, pierwsze } : { typ: 'start' }
 }
 
 function pierwszyEkran(): Ekran {
@@ -142,7 +143,7 @@ export default function App() {
   const archiwum = (data = dzisiaj()) => idzNaGore({ typ: 'archiwum', miesiac: data.slice(0, 7) })
 
   const zakoncz = useCallback((tryb: Tryb, gra: Gra) => {
-    const { punkty, komplet, pomylki, lewe, prawe, kategoria, widziane } = gra
+    const { punkty, komplet, pomylki, zaWolno, lewe, prawe, kategoria, widziane } = gra
     const poprzedni = czytajRekord(tryb.id)
     const nowyRekord = punkty > poprzedni
     if (nowyRekord) {
@@ -154,7 +155,7 @@ export default function App() {
     const rekord = Math.max(punkty, poprzedni)
     const para = { lewe, prawe, kategoria }
     const fakt = losujCiekawostke(widziane)
-    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, para, fakt } })
+    setEkran({ typ: 'koniec', wynik: { tryb, punkty, rekord, nowyRekord, komplet, pomylki, zaWolno, para, fakt } })
   }, [sprawdzOdznaki])
 
   const tresc = () => {
@@ -231,6 +232,7 @@ export default function App() {
           <EkranGry
             nowa={() => nowaGra(tryb.auta, tryb.kategorie, tryb.naCzas, pierwsze)}
             rekord={rekord}
+            spokojny={tryb.spokojny}
             onPierwsza={() => {
               zuzyjGre()
               zdarzenie('gra_start', { tryb: tryb.naCzas ? 'na czas' : 'bez końca' })
@@ -279,13 +281,14 @@ export default function App() {
           <EkranGry
             nowa={() => graZRund(pary, przebieg)}
             zIlu={ILE_PAR}
+            wyscig={data}
             onOdpowiedz={(nowy) => {
               zapiszPrzebieg(data, pary, nowy, odrabiany)
               if (nowy.length === 1 && !odrabiany) zdarzenie('wyscig_start')
             }}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
-              if (!odrabiany) zdarzenie('wyscig_koniec', { punkty: gra.punkty })
+              if (!odrabiany) zdarzenie('wyscig_koniec', { punkty: punktyZ(gra.przebieg) })
               sprawdzOdznaki() // grę policzyło już zapiszPrzebieg
               setEkran({ typ: 'wynikDnia', data, pary, przebieg: gra.przebieg, archiwum: odrabiany, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
               window.scrollTo(0, 0)

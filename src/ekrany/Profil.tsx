@@ -2,13 +2,14 @@ import { useRef, useState } from 'react'
 import { czyMonitor, ustawMonitor } from '../efekty/monitor'
 import { PACZKI } from '../dane/paczki'
 import { dzisiaj } from '../gra/czas'
-import { czytajSerie, ILE_PAR } from '../gra/dzien'
+import { czytajSerie, najlepszyWyscig } from '../gra/dzien'
 import { ILE_AUT, ileSpotkanych, najtrudniejszeAuto, ODZNAKI } from '../gra/odznaki'
 import { czytajRekord } from '../gra/rekord'
 import { czyReklamy } from '../gra/reklamy'
 import { czyTest, czytajKod, ustawTest } from '../gra/sprzedaz'
 import { czytajStatystyki } from '../gra/statystyki'
-import { dostepneTryby, naCzas } from '../gra/tryby'
+import { czySpokojny, ustawSpokojny } from '../gra/limit'
+import { dostepneTryby, naCzas, spokojny } from '../gra/tryby'
 import { ileDni } from '../gra/udostepnij'
 import type { Dokument } from './Dokumenty'
 import { KodLicencji } from './KodLicencji'
@@ -22,6 +23,7 @@ type Props = { onReset: () => void; onZrodla: () => void; onOferta: () => void; 
 export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZmiana, onMenu }: Props) {
   const [paczka, setPaczka] = useState(PACZKI[0])
   const [monitor, setMonitor] = useState(czyMonitor)
+  const [spokoj, setSpokoj] = useState(czySpokojny)
   const pytanie = useRef<HTMLDialogElement>(null)
   const s = czytajStatystyki()
   const test = czyTest()
@@ -33,6 +35,8 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
     [T.profil.najdluzszaSeria, ileDni(Math.max(s.najdluzszaSeria, czytajSerie(dzisiaj())))],
     [T.profil.spotkaneAuta, `${ileSpotkanych(s)}/${ILE_AUT}`],
   ]
+  // Kolumna pojawia się dopiero, gdy jest potrzebna.
+  const zeSpokojnym = spokoj || PACZKI.some((p) => dostepneTryby(p).some((t) => czytajRekord(spokojny(t).id) > 0))
   const wynik = (id: string) => czytajRekord(id) || '–'
 
   return (
@@ -74,6 +78,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
             <tr>
               <th className="py-1 text-left font-semibold">{T.profil.kategoria}</th>
               <th className="py-1 text-right font-semibold">{T.profil.bezKonca}</th>
+              {zeSpokojnym && <th className="py-1 text-right font-semibold">{T.limit.spokojnie}</th>}
               <th className="py-1 text-right font-semibold">{T.profil.naCzas}</th>
             </tr>
           </thead>
@@ -82,13 +87,14 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
               <tr key={tryb.id} className="border-t border-powierzchnia">
                 <th className="py-2 text-left font-semibold">{tryb.nazwa}</th>
                 <td className="py-2 text-right text-2xl tytul">{wynik(tryb.id)}</td>
+                {zeSpokojnym && <td className="py-2 text-right text-2xl tytul">{wynik(spokojny(tryb).id)}</td>}
                 <td className="py-2 text-right text-2xl tytul">{wynik(naCzas(tryb).id)}</td>
               </tr>
             ))}
             <tr className="border-t border-powierzchnia">
               <th className="py-2 text-left font-semibold">{T.profil.wyscigDnia}</th>
-              <td colSpan={2} className="py-2 text-right text-2xl tytul">
-                {czytajRekord('dzien') ? `${czytajRekord('dzien')}/${ILE_PAR}` : '–'}
+              <td colSpan={zeSpokojnym ? 3 : 2} className="py-2 text-right text-2xl tytul">
+                {najlepszyWyscig() ? `${najlepszyWyscig()} ${T.wspolne.pkt}` : '–'}
               </td>
             </tr>
           </tbody>
@@ -160,6 +166,18 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
             className="size-6 accent-akcent"
           />
           {T.profil.efektStaregoMonitoraLinie}
+        </label>
+        <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-xl leading-snug">
+          <input
+            type="checkbox"
+            checked={spokoj}
+            onChange={(e) => {
+              ustawSpokojny(e.target.checked)
+              setSpokoj(e.target.checked)
+            }}
+            className="size-6 shrink-0 accent-akcent"
+          />
+          {T.limit.spokojnyOpis}
         </label>
         {czyReklamy() && (
           <button type="button" onClick={onCookies} className="przycisk przycisk-ciemny mt-3 min-h-12 px-4 text-xl tytul">

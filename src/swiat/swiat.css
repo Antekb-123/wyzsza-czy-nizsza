@@ -169,6 +169,9 @@
   .maskotka-smuci {
     animation: siadl 500ms ease-out both;
   }
+  .maskotka-zaspal {
+    animation: silnik 1800ms steps(2, jump-none) infinite;
+  }
   .maskotka-szaleje {
     animation: szal 700ms ease-in-out infinite;
   }

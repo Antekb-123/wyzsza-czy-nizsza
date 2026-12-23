@@ -58,6 +58,10 @@ export const dzwiek = {
       { od: 660, czas: 0.12 },
       { od: 990, start: 0.08, czas: 0.22 },
     ]),
+  /** Ostatnie sekundy na odpowiedź. */
+  tik: () => zagraj([{ od: 1500, do: 1100, czas: 0.035, glosnosc: 0.05, barwa: 'square' }]),
+  /** Silnik, który zgasł na starcie. */
+  zaWolno: () => zagraj([330, 247, 165].map((od, i) => ({ od, do: od * 0.8, start: i * 0.13, czas: 0.14, glosnosc: 0.08, barwa: 'square' }))),
   zle: () =>
     zagraj([
       { od: 220, do: 90, czas: 0.4, glosnosc: 0.14, barwa: 'sawtooth' },

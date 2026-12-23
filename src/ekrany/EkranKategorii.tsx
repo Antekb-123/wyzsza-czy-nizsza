@@ -1,6 +1,7 @@
 import type { Tryb } from '../gra/kategorie'
 import { czytajRekord } from '../gra/rekord'
-import { dostepneTryby, naCzas as wersjaNaCzas } from '../gra/tryby'
+import { czySpokojny } from '../gra/limit'
+import { dostepneTryby, naCzas as wersjaNaCzas, spokojny } from '../gra/tryby'
 import type { Paczka } from '../gra/typy'
 import { Maskotka } from '../swiat/Maskotka'
 import { IkonaPaczki } from './IkonaPaczki'
@@ -25,12 +26,12 @@ export function EkranKategorii({ naCzas, paczka, onWybor, onPaczki, onOferta }: 
         onPowrot={onPaczki}
       >
         <p className="mt-2 text-xl leading-snug">
-          {naCzas ? T.ekranKategorii.masz60SekundKazda : T.ekranKategorii.imDalejTymTrudniej}
+          {naCzas ? T.ekranKategorii.masz60SekundKazda : czySpokojny() ? T.limit.kategorieSpokojny : T.limit.kategorieLimit}
         </p>
       </Naglowek>
       <LimitGier onOferta={onOferta}>
         <div className="flex flex-col gap-2.5">
-          {(naCzas ? tryby.map(wersjaNaCzas) : tryby).map((tryb, i) => (
+          {(naCzas ? tryby.map(wersjaNaCzas) : czySpokojny() ? tryby.map(spokojny) : tryby).map((tryb, i) => (
             <button
               key={tryb.id}
               type="button"

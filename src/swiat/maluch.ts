@@ -2,7 +2,7 @@
 import { pedzel } from './piksele'
 import { SEZON } from './sezon'
 
-export type Mina = 'czeka' | 'mruga' | 'cieszy' | 'smuci' | 'szaleje'
+export type Mina = 'czeka' | 'mruga' | 'cieszy' | 'smuci' | 'szaleje' | 'zaspal'
 
 export const SZER = 30
 export const WYS = 32
@@ -44,6 +44,9 @@ export function narysujMalucha(ctx: CanvasRenderingContext2D, mina: Mina) {
     } else if (mina === 'smuci') {
       p(x + 3, y + 11, 3, 3, ZRENICA)
       p(x + 1, y + 8, 6, 2, CIEN) // opadnięta powieka
+    } else if (mina === 'zaspal') {
+      p(x + 1, y + 8, 6, 5, CIEN) // oczy zamknięte do połowy
+      p(x + 1, y + 12, 6, 1, ZRENICA)
     } else if (mina === 'szaleje') {
       p(x + 3, y + 8, 2, 6, '#ff2f92') // gwiazdy w oczach
       p(x + 1, y + 10, 6, 2, '#ff2f92')
@@ -63,8 +66,19 @@ export function narysujMalucha(ctx: CanvasRenderingContext2D, mina: Mina) {
   }
   if (mina === 'smuci') p(5, y + 15, 2, 3, '#7fd4ff') // łza
 
+  if (mina === 'zaspal') {
+    // „Z” nad dachem i otwarta z chrapania buzia
+    for (const [x, g] of [[1, 5], [0, 0]]) {
+      p(x, g, 4, 1, '#7fe9ff')
+      p(x + 2, g + 1, 1, 1, '#7fe9ff')
+      p(x + 1, g + 2, 1, 1, '#7fe9ff')
+      p(x, g + 3, 4, 1, '#7fe9ff')
+    }
+  }
+
   // usta
-  if (mina === 'smuci') {
+  if (mina === 'zaspal') p(14, y + 11, 3, 3, KRESKA)
+  else if (mina === 'smuci') {
     p(13, y + 11, 4, 1, KRESKA)
     p(12, y + 12, 1, 1, KRESKA)
     p(17, y + 12, 1, 1, KRESKA)
