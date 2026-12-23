@@ -34,7 +34,7 @@ import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
 import type { Auto, Paczka } from './gra/typy'
 import { Tlo } from './swiat/Tlo'
-import { graZRund, nowaGra, wartosc, type Gra, type Przejazd, type Runda } from './gra/zasady'
+import { graZRund, doPytania, nowaGra, type Gra, type Przejazd, type Runda } from './gra/zasady'
 import { T } from './teksty'
 
 type Ekran =
@@ -71,7 +71,7 @@ if (autoZAdresu) {
 
 /** Gra bez końca, w której znaną wartość ma na początku podane auto. */
 function graZAutem(pierwsze: Auto): Ekran {
-  const tryb = dostepneTryby(PACZKI[0]).find((t) => t.id !== 'mix' && wartosc(pierwsze, t.kategorie[0].id) !== null)
+  const tryb = dostepneTryby(PACZKI[0]).find((t) => t.id !== 'mix' && doPytania(pierwsze, t.kategorie[0].id) !== null)
   return tryb && ileGierZostalo() > 0 ? { typ: 'gra', tryb: czySpokojny() ? spokojny(tryb) : tryb, pierwsze } : { typ: 'start' }
 }
 

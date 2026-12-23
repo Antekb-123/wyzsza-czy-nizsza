@@ -43,6 +43,17 @@ export function wartosc(auto: Auto, pole: PoleLiczbowe): number | null {
   return auto.do_sprawdzenia.includes(pole) ? null : auto[pole]
 }
 
+// Masa supersamochodów bywa podana raz na sucho, raz z płynami, więc nie da się ich uczciwie porównać.
+// Gdy będzie ujednolicona (PRZEGLAD_DANYCH.md), wystarczy zmienić to na true.
+const PYTAJ_O_MASE_SUPERSAMOCHODOW = false
+const czySupersamochod = (auto: Auto) => auto.paczki.includes('super')
+
+/** Wartość, o którą wolno zapytać w nowej parze. Dane auta i zapisane wyścigi korzystają z `wartosc`. */
+export function doPytania(auto: Auto, pole: PoleLiczbowe): number | null {
+  if (pole === 'masa' && !PYTAJ_O_MASE_SUPERSAMOCHODOW && czySupersamochod(auto)) return null
+  return wartosc(auto, pole)
+}
+
 export function potasuj<T>(lista: T[], losuj: () => number = Math.random): T[] {
   const wynik = [...lista]
   for (let i = wynik.length - 1; i > 0; i--) {
@@ -65,8 +76,8 @@ const wzgledna = (x: number, y: number) => Math.abs(x - y) / Math.max(x, y)
 
 /** Jak bardzo para odbiega od ideału. Zero = pasuje, null = brak danych. */
 function ocenPare(a: Auto, b: Auto, k: Kategoria, punkty: number | null): number | null {
-  const x = wartosc(a, k.id)
-  const y = wartosc(b, k.id)
+  const x = doPytania(a, k.id)
+  const y = doPytania(b, k.id)
   if (x === null || y === null) return null
   if (x === y) return 1e6 // remis to ostateczność
   if (wzgledna(x, y) < (k.minRoznica ?? 0)) return 1e5
@@ -103,7 +114,7 @@ function nastepnaRunda(lewe: Auto, talia: Auto[], kategorie: Kategoria[], { popr
 }
 
 const zDanymi = (auta: Auto[], kategorie: Kategoria[]) =>
-  auta.filter((a) => kategorie.some((k) => wartosc(a, k.id) !== null))
+  auta.filter((a) => kategorie.some((k) => doPytania(a, k.id) !== null))
 
 const START = { faza: 'pytanie', wybor: null, zaWolno: false, czas: null, komplet: false, podpowiedz: null, uratowany: false } as const
 

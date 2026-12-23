@@ -22,7 +22,7 @@ Znalezione przez porównanie mocy z pojemnością, przyspieszenia z mocą i mas�
 | **Łada Niva** | 1.6 4x4 | Moc (KM) | 80 | Dla silnika 1.6 spotyka się wartości od 73 do 80 KM, zależnie od normy. | |
 | **Nissan Pulsar GTI-R** | 2.0 Turbo | 0–100 (s) | 5,4 | Dane z jednego źródła. | |
 
-**Masa na sucho czy z płynami?** Przy supersamochodach producenci podają raz jedną, raz drugą, a różnica to nawet 100–200 kg. Najlepiej wybrać jedną i trzymać się jej wszędzie.
+**Masa na sucho czy z płynami?** Przy supersamochodach producenci podają raz jedną, raz drugą, a różnica to nawet 100–200 kg. Najlepiej wybrać jedną i trzymać się jej wszędzie. **Do tego czasu gra nie pyta o masę supersamochodów.** Pytania włączysz z powrotem w `src/gra/zasady.ts`, zmieniając `PYTAJ_O_MASE_SUPERSAMOCHODOW` na `true`.
 
 ## 2. Odstają, ale mają wyjaśnienie
 

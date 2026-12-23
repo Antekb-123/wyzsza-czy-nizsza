@@ -1,13 +1,13 @@
 import { KATEGORIE, type Tryb } from './kategorie'
 import type { Paczka } from './typy'
-import { wartosc } from './zasady'
+import { doPytania } from './zasady'
 import { T } from '../teksty'
 
 const MIN_AUT = 12
 
 /** Tryby, w które da się zagrać daną paczką: kategoria z garstką aut się nie pokazuje. */
 export function dostepneTryby({ id, nazwa, auta }: Paczka): Tryb[] {
-  const kategorie = KATEGORIE.filter((k) => auta.filter((a) => wartosc(a, k.id) !== null).length >= MIN_AUT)
+  const kategorie = KATEGORIE.filter((k) => auta.filter((a) => doPytania(a, k.id) !== null).length >= MIN_AUT)
   const tryb = (t: Pick<Tryb, 'id' | 'nazwa' | 'opis' | 'kategorie'>): Tryb =>
     // Każda paczka ma osobne rekordy. „Wszystkie” bez przedrostka, żeby zostały stare rekordy.
     id === 'wszystkie' ? { ...t, auta, pelnaNazwa: t.nazwa } : { ...t, auta, id: `${id}:${t.id}`, pelnaNazwa: `${nazwa}, ${t.nazwa}` }
