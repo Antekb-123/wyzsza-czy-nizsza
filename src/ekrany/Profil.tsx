@@ -5,6 +5,7 @@ import { dzisiaj } from '../gra/czas'
 import { czytajSerie, ILE_PAR } from '../gra/dzien'
 import { ILE_AUT, ileSpotkanych, najtrudniejszeAuto, ODZNAKI } from '../gra/odznaki'
 import { czytajRekord } from '../gra/rekord'
+import { czyReklamy } from '../gra/reklamy'
 import { czyTest, czytajKod, ustawTest } from '../gra/sprzedaz'
 import { czytajStatystyki } from '../gra/statystyki'
 import { dostepneTryby, naCzas } from '../gra/tryby'
@@ -15,9 +16,9 @@ import { KopiaPostepow } from './KopiaPostepow'
 import { PanelTestowy } from './PanelTestowy'
 import { WyborPaczki } from './WyborPaczki'
 
-type Props = { onReset: () => void; onZrodla: () => void; onOferta: () => void; onDokument: (ktory: Dokument) => void; onZmiana: () => void; onMenu: () => void }
+type Props = { onReset: () => void; onZrodla: () => void; onOferta: () => void; onDokument: (ktory: Dokument) => void; onCookies: () => void; onZmiana: () => void; onMenu: () => void }
 
-export function Profil({ onReset, onZrodla, onOferta, onDokument, onZmiana, onMenu }: Props) {
+export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZmiana, onMenu }: Props) {
   const [paczka, setPaczka] = useState(PACZKI[0])
   const [monitor, setMonitor] = useState(czyMonitor)
   const pytanie = useRef<HTMLDialogElement>(null)
@@ -159,6 +160,11 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onZmiana, onMe
           />
           Efekt starego monitora (linie na tle)
         </label>
+        {czyReklamy() && (
+          <button type="button" onClick={onCookies} className="przycisk przycisk-ciemny mt-3 min-h-12 px-4 text-xl tytul">
+            Cookies i reklamy
+          </button>
+        )}
         {import.meta.env.DEV && !test && (
           <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-xl">
             <input

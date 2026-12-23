@@ -72,7 +72,7 @@ const DOKUMENTY: Record<Dokument, Tresc> = {
       [
         '2. Co zapisuje gra',
         [
-          'Gra zapisuje w Twojej przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia, ustawienia, dzienny limit gier i kod licencyjny. Nie wysyła ich na żaden serwer.',
+          'Gra zapisuje w Twojej przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia, ustawienia, dzienny limit gier, decyzję o cookies i kod licencyjny. Nie wysyła ich na żaden serwer.',
           'Postępy możesz skasować w Profilu. Kod i ustawienia znikną, gdy wyczyścisz dane strony w przeglądarce.',
           'Plik z postępami powstaje na Twoim urządzeniu i tylko Ty decydujesz, komu go dasz.',
         ],
@@ -88,7 +88,15 @@ const DOKUMENTY: Record<Dokument, Tresc> = {
           'Od operatora dostajemy [lista danych, np. e-mail i numer zamówienia], żeby wysłać kod i obsłużyć reklamacje. Przechowujemy je przez [okres].',
         ],
       ],
-      ['5. Reklamy i statystyki', ['Gra nie ma teraz reklam ani statystyk odwiedzin. [Uzupełnij przed włączeniem reklam: dostawca, cookies, zgody. To samo przed włączeniem statystyk.]']],
+      [
+        '5. Reklamy, cookies i statystyki',
+        [
+          'W wersji darmowej mogą pojawiać się reklamy. Zanim załaduje się pierwsza, gra pyta, czy zgadzasz się na cookies do dobierania reklam. Bez Twojej zgody reklamy nie są dobierane do Ciebie i nie używają cookies reklamowych.',
+          'Twoją decyzję gra zapisuje w przeglądarce na rok. Zmienisz ją w Profilu przyciskiem „Cookies i reklamy”. Wersja Bez limitu nie ma reklam ani tego pytania.',
+          '[Uzupełnij przed włączeniem reklam: nazwa dostawcy, lista jego partnerów, jakie cookies zapisują i na jak długo. Sprawdź, czy dostawca naprawdę potrafi działać bez cookies.]',
+          'Gra nie zbiera teraz statystyk odwiedzin. [Uzupełnij przed ich włączeniem.]',
+        ],
+      ],
       [
         '6. Twoje prawa',
         [

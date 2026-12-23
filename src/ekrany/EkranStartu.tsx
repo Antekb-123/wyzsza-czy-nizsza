@@ -18,7 +18,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, 
   const seria = czytajSerie(dzis)
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-3 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] niski:pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-0 sm:pb-5">
+    <main className="relative mx-auto flex min-h-[calc(100dvh-var(--reklama,0px))] max-w-md flex-col justify-between gap-3 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] niski:pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-0 sm:pb-5">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 flex">
         <button
           type="button"

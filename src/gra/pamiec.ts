@@ -50,7 +50,7 @@ export function czytajJson<T>(klucz: string): T | null {
 }
 
 // Ustawienia gracza i licencja to nie postępy. Dzisiejsza próba i limit zostają, żeby reset nie dawał drugiej szansy.
-const ZOSTAJE = ['zna-zasady', 'wyciszone', 'monitor', 'paczka', 'dzien', 'licencja', 'limit', 'tryb-testowy', 'kadr-auto']
+const ZOSTAJE = ['zna-zasady', 'wyciszone', 'monitor', 'paczka', 'dzien', 'licencja', 'limit', 'tryb-testowy', 'zgoda', 'kadr-auto']
 
 /** Kasuje rekordy, statystyki, osiągnięcia i serię dni. */
 export function usunPostepy() {

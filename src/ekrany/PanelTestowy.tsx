@@ -1,3 +1,4 @@
+import { czytajZgode, usunZgode } from '../gra/reklamy'
 import { czytajKod, GRY_DZIENNIE, ustawTest, ustawZuzyte, usunKod } from '../gra/sprzedaz'
 
 /** Skróty dla autora gry. Widać je tylko w trybie testowym. */
@@ -24,6 +25,7 @@ export function PanelTestowy({ onZmiana }: { onZmiana: () => void }) {
         {skrot('Zużyj dzisiejsze gry', () => ustawZuzyte(GRY_DZIENNIE))}
         {skrot('Odnów dzisiejsze gry', () => ustawZuzyte(0))}
         {czytajKod() && skrot('Usuń kod', usunKod)}
+        {czytajZgode() && skrot('Zapytaj znów o cookies', usunZgode)}
         {skrot('Wyłącz tryb testowy', () => ustawTest(false))}
       </div>
     </section>

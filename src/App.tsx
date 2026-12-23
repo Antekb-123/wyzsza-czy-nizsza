@@ -13,7 +13,9 @@ import { EkranPodziekowania } from './ekrany/EkranPodziekowania'
 import { EkranStartu } from './ekrany/EkranStartu'
 import { Garaz } from './ekrany/Garaz'
 import { JakGrac } from './ekrany/JakGrac'
+import { OknoCookies } from './ekrany/OknoCookies'
 import { Profil } from './ekrany/Profil'
+import { Reklamy } from './ekrany/Reklamy'
 import { Toast } from './ekrany/Toast'
 import { ZrodlaZdjec } from './ekrany/ZrodlaZdjec'
 import { losujCiekawostke, type Fakt } from './gra/ciekawostki'
@@ -24,6 +26,7 @@ import { odblokujNowe, type Odznaka } from './gra/odznaki'
 import { czytaj, usunPostepy, zapisz } from './gra/pamiec'
 import { czytajRekord, zapiszRekord } from './gra/rekord'
 import { czyDarmowa, czyTest, zuzyjGre } from './gra/sprzedaz'
+import { czyReklamy, czytajZgode } from './gra/reklamy'
 import { zanotujGre } from './gra/statystyki'
 import { czyNagrywanie } from './gra/nagrywanie'
 import type { Paczka } from './gra/typy'
@@ -47,6 +50,9 @@ type Ekran =
   | { typ: 'graDnia'; data: string; pary: Runda[]; przebieg: Przejazd[]; archiwum: boolean }
   | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; archiwum: boolean; swiezo: boolean; fakt: Fakt | null }
 
+// Tu nigdy nie ma reklam: w grze łatwo je kliknąć przez przypadek, a obok zakupu i dokumentów tylko by przeszkadzały.
+const BEZ_REKLAM: Ekran['typ'][] = ['gra', 'graDnia', 'instrukcja', 'oferta', 'podziekowanie', 'dokument']
+
 /** Napis na przycisku powrotu. */
 const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: 'Profil', oferta: 'Bez limitu', archiwum: 'Archiwum', paczki: 'Paczki', start: 'Menu', instrukcja: 'Gra' }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? 'Wróć'
 
@@ -60,6 +66,7 @@ function pierwszyEkran(): Ekran {
 export default function App() {
   const [ekran, setEkran] = useState(pierwszyEkran)
   const [paczka, setPaczka] = useState(() => PACZKI.find((p) => p.id === czytaj('paczka')) ?? PACZKI[0])
+  const [cookies, setCookies] = useState(false) // okno zgody otwarte przez gracza
   const [toasty, setToasty] = useState<Odznaka[]>([]) // pokazujemy po jednym
   const sprawdzOdznaki = useCallback(() => {
     const nowe = odblokujNowe()
@@ -171,6 +178,7 @@ export default function App() {
           <Profil
             onOferta={oferta}
             onDokument={dokument}
+            onCookies={() => setCookies(true)}
             onZmiana={() => setEkran({ typ: 'profil' })}
             onZrodla={() => idzNaGore({ typ: 'zrodla' })}
             onReset={() => {
@@ -261,11 +269,23 @@ export default function App() {
 
   // W trakcie gry powiadomienia czekają, bo zasłoniłyby przyciski odpowiedzi.
   const wGrze = ekran.typ === 'gra' || ekran.typ === 'graDnia'
+  const reklamy = !czyNagrywanie && !BEZ_REKLAM.includes(ekran.typ) && czyReklamy()
+  const zgoda = czytajZgode()
 
   return (
-    <div className={czyNagrywanie ? 'ramka-nagrywania' : 'contents'}>
+    <div className={czyNagrywanie ? 'ramka-nagrywania' : `contents ${reklamy ? 'z-reklamami' : ''}`}>
       <Tlo gra={wGrze} />
       {tresc()}
+      {reklamy && <Reklamy zgoda={zgoda} />}
+      {reklamy && (zgoda === null || cookies) && (
+        <OknoCookies
+          onDecyzja={() => {
+            setCookies(false)
+            setEkran({ ...ekran }) // odczytuje nową decyzję
+          }}
+          onPrywatnosc={() => dokument('prywatnosc')}
+        />
+      )}
       <div role="status">
         {toasty[0] && !wGrze && <Toast key={toasty[0].id} odznaka={toasty[0]} onKoniec={() => setToasty((t) => t.slice(1))} />}
       </div>
