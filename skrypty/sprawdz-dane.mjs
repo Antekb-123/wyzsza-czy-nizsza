@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { wolnaLicencja } from './commons.mjs'
 
-const PACZKI = ['ulice', 'klasyki', 'super', 'prl', 'elektryki']
+const PACZKI = ['ulice', 'klasyki', 'super', 'prl', 'elektryki', 'rajdy']
 const licznik = Object.fromEntries(PACZKI.map((p) => [p, 0]))
 const widziane = new Set() // wspólne dla wszystkich plików
 const folder = new URL('../src/dane/paczki/', import.meta.url)
@@ -27,6 +27,7 @@ for (const plik of readdirSync(folder).filter((p) => p.endsWith('.json'))) {
     widziane.add(nazwa).add(a.id)
     for (const p of a.paczki) if (p in licznik) licznik[p]++
       else blad(`${nazwa}: nieznana paczka „${p}”`)
+    if (a.od !== undefined && !/^\d{4}-\d\d-\d\d$/.test(a.od)) blad(`${nazwa}: pole „od” ma być datą, np. 2027-01-01`)
     if (!a.rok) blad(`${nazwa}: brak roku`)
     if (a.cena !== null && !a.cena_zrodlo) blad(`${nazwa}: cena bez źródła`)
     for (const pole of a.do_sprawdzenia) if (!(pole in POLA)) blad(`${nazwa}: nieznane pole „${pole}” w do_sprawdzenia`)

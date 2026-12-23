@@ -2,7 +2,7 @@ import { Konfetti } from '../efekty/Konfetti'
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import type { Fakt } from '../gra/ciekawostki'
 import { dzienPolski } from '../gra/czas'
-import { czytajSerie, ILE_PAR, punktyZ } from '../gra/dzien'
+import { czyKoniec, czytajSerie, czytajWyscig, ILE_PAR, punktyZ } from '../gra/dzien'
 import { dlugaData, nazwaDnia, numerWyscigu } from '../gra/kalendarz'
 import type { Przejazd, Runda } from '../gra/zasady'
 import { Maskotka } from '../swiat/Maskotka'
@@ -19,16 +19,19 @@ type Props = {
   pary: (Runda | null)[]
   przebieg: Przejazd[]
   fakt: Fakt | null
+  archiwum: boolean // odrobiony po czasie
   swiezo: boolean // prosto po grze, a nie przy ponownym zajrzeniu
   onNowe: () => void
+  onArchiwum: () => void
   onMenu: () => void
 }
 
 /** Podsumowanie wyścigu dnia. */
-export function EkranDnia({ data, pary, przebieg, fakt, swiezo, onNowe, onMenu }: Props) {
+export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe, onArchiwum, onMenu }: Props) {
   const chwila = useZegar()
   const dzis = dzienPolski(chwila)
   const punkty = punktyZ(przebieg)
+  const dzisiejszy = czytajWyscig(dzis)
   const komplet = punkty === ILE_PAR
 
   return (
@@ -61,8 +64,8 @@ export function EkranDnia({ data, pary, przebieg, fakt, swiezo, onNowe, onMenu }
       </section>
 
       <section className="flex flex-col gap-3">
-        <UdostepnijWyscig data={data} przebieg={przebieg} seria={czytajSerie(data)} />
-        {dzis !== data ? (
+        <UdostepnijWyscig data={data} przebieg={przebieg} seria={archiwum ? 0 : czytajSerie(data)} />
+        {dzis !== data && !(dzisiejszy && czyKoniec(dzisiejszy)) ? (
           <button type="button" onClick={onNowe} className="przycisk min-h-16 text-3xl tytul">
             Jedź w Wyścigu #{numerWyscigu(dzis)}
           </button>
@@ -82,9 +85,14 @@ export function EkranDnia({ data, pary, przebieg, fakt, swiezo, onNowe, onMenu }
       </section>
       <Dziennik dzis={dzis} />
       {fakt && <Ciekawostka {...fakt} />}
-      <button type="button" onClick={onMenu} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
-        Menu
-      </button>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={onArchiwum} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
+          Archiwum
+        </button>
+        <button type="button" onClick={onMenu} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
+          Menu
+        </button>
+      </div>
       <Maskotka mina={komplet ? 'szaleje' : punkty > ILE_PAR / 2 ? 'cieszy' : 'smuci'} />
     </main>
   )

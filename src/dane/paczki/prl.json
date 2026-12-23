@@ -394,7 +394,7 @@
       "model": "Niva",
       "wersja": "1.6 4x4",
       "segment": "klasyk",
-      "paczki": ["prl"],
+      "paczki": ["prl", "rajdy"],
       "rok": 1977,
       "moc": 80,
       "przyspieszenie": null,

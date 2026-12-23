@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { Kadr as KadrAuta, Zdjecie } from '../gra/typy'
 
-type Props = { zdjecie: Zdjecie; kadr?: KadrAuta; onBlad?: () => void }
+type Props = { zdjecie: Zdjecie; kadr?: KadrAuta; onBlad?: () => void; miniatura?: boolean } // miniatura = zawsze mniejszy plik, wczytany dopiero na ekranie
 
 /**
  * Zdjęcie ustawione tak, żeby auto było w środku i w całości.
@@ -9,7 +9,7 @@ type Props = { zdjecie: Zdjecie; kadr?: KadrAuta; onBlad?: () => void }
  * widać trochę więcej zdjęcia. Zdjęcie jest zawsze ostre: bez masek, rozmycia i winiet.
  * Liczenie jest w CSS (.kadr), dlatego działa w ramce o każdym rozmiarze.
  */
-export function Kadr({ zdjecie, kadr, onBlad }: Props) {
+export function Kadr({ zdjecie, kadr, onBlad, miniatura }: Props) {
   // Własny render nie musi mieć wpisanych proporcji: wtedy odczytujemy je z pliku.
   const [zPliku, setZPliku] = useState(1.5)
   const folder = `${import.meta.env.BASE_URL}auta/`
@@ -22,7 +22,8 @@ export function Kadr({ zdjecie, kadr, onBlad }: Props) {
       <img
         // Przeglądarka sama bierze większą wersję, gdy karta jest duża albo ekran ma gęste piksele (Retina).
         sizes={`(orientation: landscape) ${Math.ceil(40 * Math.max(zoom, 1))}vw, ${Math.ceil(95 * Math.max(zoom, 1))}vw`}
-        srcSet={zdjecie.szerokosc && zdjecie.szerokosc > 800 ? `${folder}${zdjecie.plik} 800w, ${folder}duze/${zdjecie.plik} ${zdjecie.szerokosc}w` : undefined}
+        loading={miniatura ? 'lazy' : undefined}
+        srcSet={!miniatura && zdjecie.szerokosc && zdjecie.szerokosc > 800 ? `${folder}${zdjecie.plik} 800w, ${folder}duze/${zdjecie.plik} ${zdjecie.szerokosc}w` : undefined}
         src={folder + zdjecie.plik}
         alt=""
         className="kadr-zdjecie"

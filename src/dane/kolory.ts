@@ -49,6 +49,8 @@ const KOLORY: Record<string, string> = {
   Renault: '#735700',
   Rimac: '#2f5d8f',
   'Rolls-Royce': '#4b3b5e',
+  Saab: '#35586b',
+  Subaru: '#1f3f9a',
   Suzuki: '#21598c',
   Tatra: '#6a2437',
   Tesla: '#8e1f2a',

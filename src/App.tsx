@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useEffectEvent, useState } from 'react'
 import { PACZKI } from './dane/paczki'
 import { dzwiek } from './efekty/dzwiek'
+import { Archiwum } from './ekrany/Archiwum'
 import { EkranDnia } from './ekrany/EkranDnia'
 import { EkranGry } from './ekrany/EkranGry'
 import { EkranKategorii } from './ekrany/EkranKategorii'
 import { EkranKonca, type Wynik } from './ekrany/EkranKonca'
+import { EkranPaczek } from './ekrany/EkranPaczek'
 import { EkranStartu } from './ekrany/EkranStartu'
+import { Garaz } from './ekrany/Garaz'
 import { JakGrac } from './ekrany/JakGrac'
 import { Profil } from './ekrany/Profil'
 import { Toast } from './ekrany/Toast'
@@ -28,20 +31,18 @@ type Ekran =
   | { typ: 'start' }
   | { typ: 'profil' }
   | { typ: 'zrodla' }
+  | { typ: 'garaz' }
+  | { typ: 'archiwum'; miesiac: string }
+  | { typ: 'paczki'; naCzas: boolean }
   | { typ: 'kategorie'; naCzas: boolean }
   | { typ: 'gra'; tryb: Tryb }
   | { typ: 'koniec'; wynik: Wynik }
-  | { typ: 'graDnia'; data: string; pary: Runda[]; przebieg: Przejazd[] }
-  | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; swiezo: boolean; fakt: Fakt | null }
+  | { typ: 'graDnia'; data: string; pary: Runda[]; przebieg: Przejazd[]; archiwum: boolean }
+  | { typ: 'wynikDnia'; data: string; pary: (Runda | null)[]; przebieg: Przejazd[]; archiwum: boolean; swiezo: boolean; fakt: Fakt | null }
 
 export default function App() {
   const [ekran, setEkran] = useState<Ekran>(() => ({ typ: czytaj('zna-zasady') ? 'start' : 'instrukcja' }))
   const [paczka, setPaczka] = useState(() => PACZKI.find((p) => p.id === czytaj('paczka')) ?? PACZKI[0])
-  const wybierzPaczke = (nowa: Paczka) => {
-    dzwiek.klik()
-    zapisz('paczka', nowa.id)
-    setPaczka(nowa)
-  }
   const [toasty, setToasty] = useState<Odznaka[]>([]) // pokazujemy po jednym
   const sprawdzOdznaki = useCallback(() => {
     const nowe = odblokujNowe()
@@ -51,6 +52,15 @@ export default function App() {
   const idz = (nowy: Ekran) => {
     dzwiek.klik()
     setEkran(nowy)
+  }
+  const idzNaGore = (nowy: Ekran) => {
+    idz(nowy)
+    window.scrollTo(0, 0)
+  }
+  const wybierzPaczke = (nowa: Paczka, naCzas: boolean) => {
+    zapisz('paczka', nowa.id)
+    setPaczka(nowa)
+    idzNaGore({ typ: 'kategorie', naCzas })
   }
   const menu = () => {
     sprawdzOdznaki() // np. ostatnie brakujące auto w przerwanej grze
@@ -72,15 +82,15 @@ export default function App() {
   const pokazWynik = (wyscig: Wyscig) => {
     const pary = zapisanePary(wyscig)
     const fakt = losujCiekawostke(pary.flatMap((r) => (r ? [r.lewe, r.prawe] : [])))
-    idz({ typ: 'wynikDnia', data: wyscig.data, pary, przebieg: wyscig.przebieg, swiezo: false, fakt })
-    window.scrollTo(0, 0)
+    idzNaGore({ typ: 'wynikDnia', data: wyscig.data, pary, przebieg: wyscig.przebieg, archiwum: !!wyscig.archiwum, swiezo: false, fakt })
   }
-  const otworzDzien = () => {
-    const data = dzisiaj()
+  const otworzDzien = (data = dzisiaj()) => {
     const wyscig = czytajWyscig(data)
     if (wyscig && czyKoniec(wyscig)) pokazWynik(wyscig)
-    else idz({ typ: 'graDnia', data, pary: paryDnia(data), przebieg: wyscig?.przebieg ?? [] })
+    else idz({ typ: 'graDnia', data, pary: paryDnia(data), przebieg: wyscig?.przebieg ?? [], archiwum: data !== dzisiaj() })
   }
+
+  const archiwum = (data = dzisiaj()) => idzNaGore({ typ: 'archiwum', miesiac: data.slice(0, 7) })
 
   const zakoncz = useCallback((tryb: Tryb, gra: Gra) => {
     const { punkty, komplet, pomylki, lewe, prawe, kategoria, widziane } = gra
@@ -105,24 +115,40 @@ export default function App() {
       case 'start':
         return (
           <EkranStartu
-            onDzien={otworzDzien}
-            onBezKonca={() => idz({ typ: 'kategorie', naCzas: false })}
-            onNaCzas={() => idz({ typ: 'kategorie', naCzas: true })}
+            onDzien={() => otworzDzien()}
+            onBezKonca={() => idzNaGore({ typ: 'paczki', naCzas: false })}
+            onNaCzas={() => idzNaGore({ typ: 'paczki', naCzas: true })}
             onProfil={() => {
               sprawdzOdznaki()
               idz({ typ: 'profil' })
             }}
-            onZrodla={() => {
-              idz({ typ: 'zrodla' })
-              window.scrollTo(0, 0)
+            onGaraz={() => {
+              sprawdzOdznaki()
+              idzNaGore({ typ: 'garaz' })
             }}
+            onArchiwum={() => archiwum()}
           />
         )
+      case 'garaz':
+        return <Garaz onMenu={menu} />
+      case 'archiwum':
+        return (
+          <Archiwum
+            dzis={dzisiaj()}
+            miesiac={ekran.miesiac}
+            onMiesiac={(miesiac) => idz({ typ: 'archiwum', miesiac })}
+            onDzien={otworzDzien}
+            onMenu={menu}
+          />
+        )
+      case 'paczki':
+        return <EkranPaczek naCzas={ekran.naCzas} onPaczka={(p) => wybierzPaczke(p, ekran.naCzas)} onMenu={menu} />
       case 'zrodla':
         return <ZrodlaZdjec onMenu={menu} />
       case 'profil':
         return (
           <Profil
+            onZrodla={() => idzNaGore({ typ: 'zrodla' })}
             onReset={() => {
               usunPostepy()
               setToasty([])
@@ -136,9 +162,8 @@ export default function App() {
           <EkranKategorii
             naCzas={ekran.naCzas}
             paczka={paczka}
-            onPaczka={wybierzPaczke}
             onWybor={(tryb) => idz({ typ: 'gra', tryb })}
-            onMenu={menu}
+            onPaczki={() => idzNaGore({ typ: 'paczki', naCzas: ekran.naCzas })}
           />
         )
       case 'gra': {
@@ -166,16 +191,16 @@ export default function App() {
       }
       case 'graDnia': {
         // Data jest zapamiętana na starcie, więc północ w trakcie gry niczego nie psuje.
-        const { data, pary, przebieg } = ekran
+        const { data, pary, przebieg, archiwum: odrabiany } = ekran
         return (
           <EkranGry
             nowa={() => graZRund(pary, przebieg)}
             zIlu={ILE_PAR}
-            onOdpowiedz={(nowy) => zapiszPrzebieg(data, pary, nowy)}
+            onOdpowiedz={(nowy) => zapiszPrzebieg(data, pary, nowy, odrabiany)}
             onKoniec={(gra) => {
               if (gra.komplet) dzwiek.rekord()
               sprawdzOdznaki() // grę policzyło już zapiszPrzebieg
-              setEkran({ typ: 'wynikDnia', data, pary, przebieg: gra.przebieg, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
+              setEkran({ typ: 'wynikDnia', data, pary, przebieg: gra.przebieg, archiwum: odrabiany, swiezo: true, fakt: losujCiekawostke(gra.widziane) })
               window.scrollTo(0, 0)
             }}
             onMenu={menu}
@@ -183,7 +208,7 @@ export default function App() {
         )
       }
       case 'wynikDnia':
-        return <EkranDnia {...ekran} onNowe={otworzDzien} onMenu={menu} />
+        return <EkranDnia {...ekran} onNowe={() => otworzDzien()} onArchiwum={() => archiwum(ekran.data)} onMenu={menu} />
     }
   }
 

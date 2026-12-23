@@ -156,3 +156,18 @@ Gra pomija te wartości. Po sprawdzeniu popraw liczbę i usuń nazwę pola z `do
 - [ ] **Łada Samara** 1.3: 900 kg
 - [ ] **Łada 2107** 1.5: 150 km/h, 1030 kg
 - [ ] **GAZ 69** 2.1 4x4: 1525 kg
+
+## rajdy.json
+
+- [ ] **Peugeot 205 Turbo 16** 1.8 Turbo: 6 s do 100 km/h, 210 km/h, 1145 kg
+- [ ] **Lancia Rally 037** 2.0 z kompresorem: 220 km/h, 1170 kg
+- [ ] **Lancia Delta S4** 1.8, wersja drogowa: 6 s do 100 km/h, 225 km/h
+- [ ] **Ford RS200** 1.8 Turbo: 6.1 s do 100 km/h, 230 km/h, 1180 kg
+- [ ] **MG Metro 6R4** 3.0 V6 Clubman: 1985 (rok premiery), 1040 kg
+- [ ] **Subaru Impreza WRX STI** 2.0 Turbo: 5.5 s do 100 km/h, 244 km/h, 1470 kg
+- [ ] **Toyota Celica GT-Four** 2.0 Turbo: 5.9 s do 100 km/h, 245 km/h
+- [ ] **Ford Escort RS Cosworth** 2.0 Turbo: 6.1 s do 100 km/h, 232 km/h
+- [ ] **Fiat 131 Abarth Rally** 2.0 16V: 190 km/h, 980 kg
+- [ ] **Opel Ascona 400** 2.4 16V: 200 km/h
+- [ ] **Lancia Fulvia Coupé** 1.6 HF: 180 km/h, 850 kg
+- [ ] **Hyundai i20 N** 1.6 Turbo: 6.2 s do 100 km/h

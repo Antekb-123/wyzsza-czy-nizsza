@@ -235,5 +235,20 @@
   "lada-samara": {"kategorie":["Lada 2108"],"szukaj":"Lada Samara VAZ-2108","plik":"File:1987 VAZ-2108 Olympic red front.jpg","do_wymiany":"nieostre, choć plik jest duży"},
   "lada-2107": {"kategorie":["VAZ-2107"],"szukaj":"Lada VAZ-2107","plik":"File:2012 VAZ 210740 silver front.jpg"},
   "tatra-613": {"kategorie":["Tatra 613"],"plik":"File:1976TatraT-613.jpg"},
-  "gaz-69": {"kategorie":["GAZ-69"],"szukaj":"GAZ-69","plik":"File:IMFT 6 2015 329.jpeg"}
+  "gaz-69": {"kategorie":["GAZ-69"],"szukaj":"GAZ-69","plik":"File:IMFT 6 2015 329.jpeg"},
+  "peugeot-205-turbo-16": {"kategorie": ["Peugeot 205 Turbo 16"], "plik": "File:1985 Peugeot Turbo 16, front right, trackside.jpg"},
+  "lancia-rally-037": {"kategorie": ["Lancia 037"], "plik": "File:Lancia 037 Stradale.jpg"},
+  "lancia-delta-s4": {"kategorie": ["Lancia Delta S4 \"Stradale\""], "plik": "File:Lancia Delta S4 Stradale 2014-04-26.jpg"},
+  "ford-rs200": {"kategorie": ["Ford RS200"], "plik": "File:White Ford RS200.jpg"},
+  "mg-metro-6r4": {"kategorie": ["MG Metro 6R4 Clubman"], "plik": "File:6r4clubman (cropped).jpg", "do_wymiany": "człowiek zasłania przód auta"},
+  "subaru-impreza-wrx-sti": {"kategorie": ["Subaru Impreza GD WRX STI"], "plik": "File:04-05 Subaru WRX STi 1.jpg"},
+  "toyota-celica-gt-four": {"kategorie": ["Toyota Celica ST205"], "plik": "File:Celica 06-15-2019 Queen Street Cruise.jpg"},
+  "ford-escort-rs-cosworth": {"kategorie": ["Ford Escort RS Cosworth"], "plik": "File:1992 Ford Escort RS Cosworth Luxury (14958375416).jpg"},
+  "fiat-131-abarth": {"kategorie": ["Fiat 131 Abarth"], "plik": "File:1976 Fiat 131 Abarth Rally Stradale in Rosso Aranci, front right.jpg"},
+  "opel-ascona-400": {"kategorie": ["Opel Ascona 400"], "plik": "File:Vanhojen ralliautojen näytösajo Suomen rallissa 2010 - 7.jpg", "uwaga": "auto rajdowe z numerami startowymi"},
+  "saab-96": {"kategorie": ["Saab 96"], "plik": "File:1960 Saab 96 pic1.JPG"},
+  "lancia-fulvia": {"kategorie": ["Lancia Fulvia Coupé"], "plik": "File:Autoitalia Brooklands 30th April 2011 DSC 5857 (5674130490).jpg"},
+  "mitsubishi-pajero-evolution": {"kategorie": ["Mitsubishi Pajero Evolution (E-V55W)"], "plik": "File:1998 Mitsubishi Pajero Evolution in Munich Silver Metallic, front left.jpg"},
+  "nissan-pulsar-gti-r": {"kategorie": ["Nissan Pulsar GTI-R"], "plik": "File:1990-1994 Nissan Pulsar (N14) GTI-R 3-door hatchback 01.jpg"},
+  "hyundai-i20-n": {"kategorie": ["Hyundai i20 N"], "plik": "File:Hyundai i20 N IMG 0028.jpg"}
 }

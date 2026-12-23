@@ -10,9 +10,9 @@ import { dostepneTryby, naCzas } from '../gra/tryby'
 import { ileDni } from '../gra/udostepnij'
 import { WyborPaczki } from './WyborPaczki'
 
-type Props = { onReset: () => void; onMenu: () => void }
+type Props = { onReset: () => void; onZrodla: () => void; onMenu: () => void }
 
-export function Profil({ onReset, onMenu }: Props) {
+export function Profil({ onReset, onZrodla, onMenu }: Props) {
   const [paczka, setPaczka] = useState(PACZKI[0])
   const [monitor, setMonitor] = useState(czyMonitor)
   const pytanie = useRef<HTMLDialogElement>(null)
@@ -133,6 +133,9 @@ export function Profil({ onReset, onMenu }: Props) {
         </label>
       </section>
 
+      <button type="button" onClick={onZrodla} className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
+        Źródła zdjęć
+      </button>
       <button
         type="button"
         onClick={() => pytanie.current?.showModal()}
@@ -149,7 +152,7 @@ export function Profil({ onReset, onMenu }: Props) {
           Skasować postępy?
         </h2>
         <p className="mt-2 text-xl leading-snug">
-          Znikną statystyki, rekordy, osiągnięcia, seria dni i historia wyścigów. Tego nie da się cofnąć. Dzisiejszy Wyścig dnia zostanie taki, jaki jest.
+          Znikną statystyki, rekordy, osiągnięcia, seria dni, archiwum i garaż. Tego nie da się cofnąć. Dzisiejszy Wyścig dnia zostanie taki, jaki jest.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk przycisk-cyjan min-h-14 text-2xl tytul">

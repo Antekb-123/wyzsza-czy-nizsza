@@ -1,0 +1,368 @@
+{
+  "id": "rajdy",
+  "nazwa": "Legendy rajdów",
+  "auta": [
+    {
+      "id": "peugeot-205-turbo-16",
+      "marka": "Peugeot",
+      "model": "205 Turbo 16",
+      "wersja": "1.8 Turbo",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1984,
+      "moc": 200,
+      "przyspieszenie": 6.0,
+      "vmax": 210,
+      "masa": 1145,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"peugeot-205-turbo-16.webp","autor":"Rmoffen","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1985_Peugeot_Turbo_16,_front_right,_trackside.jpg","proporcje":1.333,"szerokosc":1600},
+      "kadr": {"x": 48.1, "y": 65.3, "zoom": 1.6, "niepewny": true},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax",
+        "masa"
+      ],
+      "ciekawostka": "Wygrał rajdowe mistrzostwa świata konstruktorów w 1985 i 1986 roku."
+    },
+    {
+      "id": "lancia-rally-037",
+      "marka": "Lancia",
+      "model": "Rally 037",
+      "wersja": "2.0 z kompresorem",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1982,
+      "moc": 205,
+      "przyspieszenie": null,
+      "vmax": 220,
+      "masa": 1170,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lancia-rally-037.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Lancia_037_Stradale.jpg","proporcje":2.01,"szerokosc":1600},
+      "kadr": {"x": 49.5, "y": 49.7, "zoom": 1.01},
+      "do_sprawdzenia": [
+        "vmax",
+        "masa"
+      ],
+      "ciekawostka": "Ostatnie auto z napędem na tylną oś, które dało marce rajdowe mistrzostwo świata."
+    },
+    {
+      "id": "lancia-delta-s4",
+      "marka": "Lancia",
+      "model": "Delta S4",
+      "wersja": "1.8, wersja drogowa",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1985,
+      "moc": 250,
+      "przyspieszenie": 6.0,
+      "vmax": 225,
+      "masa": 1200,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lancia-delta-s4.webp","autor":"Eduardo Parise","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Lancia_Delta_S4_Stradale_2014-04-26.jpg","proporcje":1.778,"szerokosc":1600},
+      "kadr": {"x": 50.3, "y": 50.1, "zoom": 1.09},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax"
+      ],
+      "ciekawostka": "Silnik miał jednocześnie kompresor i turbosprężarkę."
+    },
+    {
+      "id": "ford-rs200",
+      "marka": "Ford",
+      "model": "RS200",
+      "wersja": "1.8 Turbo",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1984,
+      "moc": 250,
+      "przyspieszenie": 6.1,
+      "vmax": 230,
+      "masa": 1180,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-rs200.webp","autor":"MrWalkr","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:White_Ford_RS200.jpg","proporcje":1.648,"szerokosc":1600},
+      "kadr": {"x": 49.7, "y": 48.2, "zoom": 0.99},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax",
+        "masa"
+      ],
+      "ciekawostka": "Powstał specjalnie do rajdowej Grupy B, a nie na bazie zwykłego Forda."
+    },
+    {
+      "id": "mg-metro-6r4",
+      "marka": "MG",
+      "model": "Metro 6R4",
+      "wersja": "3.0 V6 Clubman",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1985,
+      "moc": 253,
+      "przyspieszenie": null,
+      "vmax": null,
+      "masa": 1040,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mg-metro-6r4.webp","autor":"Ed Callow","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:6r4clubman_(cropped).jpg","proporcje":1.778,"szerokosc":1600,"do_wymiany":"człowiek zasłania przód auta"},
+      "kadr": {"x": 49.3, "y": 49.4, "zoom": 1.02},
+      "do_sprawdzenia": [
+        "rok",
+        "masa"
+      ],
+      "ciekawostka": "Nazwa oznacza sześć cylindrów, rajdy i napęd na cztery koła."
+    },
+    {
+      "id": "subaru-impreza-wrx-sti",
+      "marka": "Subaru",
+      "model": "Impreza WRX STI",
+      "wersja": "2.0 Turbo",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 2000,
+      "moc": 265,
+      "przyspieszenie": 5.5,
+      "vmax": 244,
+      "masa": 1470,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"subaru-impreza-wrx-sti.webp","autor":"IFCAR","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:04-05_Subaru_WRX_STi_1.jpg","proporcje":1.845,"szerokosc":1600},
+      "kadr": {"x": 50.1, "y": 50.3, "zoom": 1.01},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax",
+        "masa"
+      ]
+    },
+    {
+      "id": "toyota-celica-gt-four",
+      "marka": "Toyota",
+      "model": "Celica GT-Four",
+      "wersja": "2.0 Turbo",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1994,
+      "moc": 242,
+      "przyspieszenie": 5.9,
+      "vmax": 245,
+      "masa": 1390,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"toyota-celica-gt-four.webp","autor":"SsmIntrigue","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Celica_06-15-2019_Queen_Street_Cruise.jpg","proporcje":1.778,"szerokosc":1600},
+      "kadr": {"x": 49, "y": 47.6, "zoom": 0.99},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax"
+      ]
+    },
+    {
+      "id": "ford-escort-rs-cosworth",
+      "marka": "Ford",
+      "model": "Escort RS Cosworth",
+      "wersja": "2.0 Turbo",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1992,
+      "moc": 227,
+      "przyspieszenie": 6.1,
+      "vmax": 232,
+      "masa": 1275,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"ford-escort-rs-cosworth.webp","autor":"Kieran White from Manchester, England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1992_Ford_Escort_RS_Cosworth_Luxury_(14958375416).jpg","proporcje":1.778,"szerokosc":1600},
+      "kadr": {"x": 47.7, "y": 53, "zoom": 1.02},
+      "do_sprawdzenia": [
+        "przyspieszenie",
+        "vmax"
+      ]
+    },
+    {
+      "id": "fiat-131-abarth",
+      "marka": "Fiat",
+      "model": "131 Abarth Rally",
+      "wersja": "2.0 16V",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1976,
+      "moc": 140,
+      "przyspieszenie": null,
+      "vmax": 190,
+      "masa": 980,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"fiat-131-abarth.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1976_Fiat_131_Abarth_Rally_Stradale_in_Rosso_Aranci,_front_right.jpg","proporcje":1.522,"szerokosc":1600},
+      "kadr": {"x": 50, "y": 48.8, "zoom": 1.01},
+      "do_sprawdzenia": [
+        "vmax",
+        "masa"
+      ],
+      "ciekawostka": "Fiat zdobył nim rajdowe mistrzostwo świata w latach 1977, 1978 i 1980."
+    },
+    {
+      "id": "opel-ascona-400",
+      "marka": "Opel",
+      "model": "Ascona 400",
+      "wersja": "2.4 16V",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1979,
+      "moc": 144,
+      "przyspieszenie": null,
+      "vmax": 200,
+      "masa": null,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"opel-ascona-400.webp","autor":"kallerna","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Vanhojen_ralliautojen_n%C3%A4yt%C3%B6sajo_Suomen_rallissa_2010_-_7.jpg","proporcje":1.98,"szerokosc":1600},
+      "kadr": {"x": 53.5, "y": 45.8, "zoom": 1.19},
+      "do_sprawdzenia": [
+        "vmax"
+      ],
+      "ciekawostka": "Walter Röhrl został w niej rajdowym mistrzem świata w 1982 roku."
+    },
+    {
+      "id": "saab-96",
+      "marka": "Saab",
+      "model": "96",
+      "wersja": "0.84 dwusuw",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1960,
+      "moc": 38,
+      "przyspieszenie": null,
+      "vmax": null,
+      "masa": null,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"saab-96.webp","autor":"Alf van Beem","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:1960_Saab_96_pic1.JPG","proporcje":1.332,"szerokosc":1600},
+      "kadr": {"x": 49, "y": 52.8, "zoom": 1.03},
+      "do_sprawdzenia": [],
+      "ciekawostka": "Erik Carlsson wygrał nim Rajd Monte Carlo w 1962 i 1963 roku."
+    },
+    {
+      "id": "lancia-fulvia",
+      "marka": "Lancia",
+      "model": "Fulvia Coupé",
+      "wersja": "1.6 HF",
+      "segment": "klasyk",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1965,
+      "moc": 115,
+      "przyspieszenie": null,
+      "vmax": 180,
+      "masa": 850,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"lancia-fulvia.webp","autor":"Tony Harrison from Farnborough, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Autoitalia_Brooklands_30th_April_2011_DSC_5857_(5674130490).jpg","proporcje":1.505,"szerokosc":1600},
+      "kadr": {"x": 49.3, "y": 46.7, "zoom": 1.05},
+      "do_sprawdzenia": [
+        "vmax",
+        "masa"
+      ],
+      "ciekawostka": "W 1972 roku wygrała dla Lancii międzynarodowe mistrzostwa konstruktorów w rajdach."
+    },
+    {
+      "id": "mitsubishi-pajero-evolution",
+      "marka": "Mitsubishi",
+      "model": "Pajero Evolution",
+      "wersja": "3.5 V6",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1997,
+      "moc": 280,
+      "przyspieszenie": null,
+      "vmax": null,
+      "masa": 1970,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"mitsubishi-pajero-evolution.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1998_Mitsubishi_Pajero_Evolution_in_Munich_Silver_Metallic,_front_left.jpg","proporcje":1.471,"szerokosc":1600},
+      "kadr": {"x": 49.3, "y": 55.5, "zoom": 1},
+      "do_sprawdzenia": [],
+      "ciekawostka": "Powstał po to, żeby Mitsubishi mogło nim startować w Rajdzie Dakar."
+    },
+    {
+      "id": "nissan-pulsar-gti-r",
+      "marka": "Nissan",
+      "model": "Pulsar GTI-R",
+      "wersja": "2.0 Turbo",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 1990,
+      "moc": 230,
+      "przyspieszenie": 5.4,
+      "vmax": 232,
+      "masa": 1220,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"nissan-pulsar-gti-r.webp","autor":"OSX","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:1990-1994_Nissan_Pulsar_(N14)_GTI-R_3-door_hatchback_01.jpg","proporcje":1.9,"szerokosc":1600},
+      "kadr": {"x": 50.2, "y": 51.1, "zoom": 0.98},
+      "do_sprawdzenia": []
+    },
+    {
+      "id": "hyundai-i20-n",
+      "marka": "Hyundai",
+      "model": "i20 N",
+      "wersja": "1.6 Turbo",
+      "segment": "sportowe",
+      "paczki": [
+        "rajdy"
+      ],
+      "od": "2027-01-01",
+      "rok": 2020,
+      "moc": 204,
+      "przyspieszenie": 6.2,
+      "vmax": 230,
+      "masa": 1190,
+      "cena": null,
+      "cena_zrodlo": null,
+      "zdjecie": {"zrodlo":"commons","plik":"hyundai-i20-n.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Hyundai_i20_N_IMG_0028.jpg","proporcje":2.083,"szerokosc":1600},
+      "kadr": {"x": 50, "y": 51.4, "zoom": 1.02},
+      "do_sprawdzenia": [
+        "przyspieszenie"
+      ]
+    }
+  ]
+}

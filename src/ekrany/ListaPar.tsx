@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Auto } from '../gra/typy'
 import { type Przejazd, type Runda, wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
-import { SzczegolyPary } from './SzczegolyPary'
+import { SzczegolyAut } from './SzczegolyAut'
 
 type Props = { pary: (Runda | null)[]; przebieg: Przejazd[] }
 
@@ -62,7 +62,7 @@ export function ListaPar({ pary, przebieg }: Props) {
           )
         })}
       </ol>
-      {otwarta && <SzczegolyPary para={otwarta} onZamknij={() => setOtwarta(null)} />}
+      {otwarta && <SzczegolyAut auta={[otwarta.lewe, otwarta.prawe]} pytanie={otwarta.kategoria} onZamknij={() => setOtwarta(null)} />}
     </>
   )
 }

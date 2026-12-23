@@ -69,6 +69,32 @@
     background: rgb(5 3 20 / 0.8);
   }
 
+  /* Naklejki w garażu */
+  .naklejka {
+    content-visibility: auto; /* setki kart: przeglądarka rysuje tylko widoczne */
+    contain-intrinsic-size: auto 9rem;
+  }
+  .naklejka-auto,
+  .naklejka-pusta {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 3px solid;
+    text-align: left;
+  }
+  .naklejka-auto {
+    border-color: #a99be8 #5a4b9e #5a4b9e #a99be8;
+    background: #17132f;
+    cursor: pointer;
+  }
+  .naklejka-auto:hover {
+    border-color: #fff;
+  }
+  .naklejka-pusta {
+    border: 3px dashed #3b3078;
+  }
+
   /* Neonowy szyld z tytułem */
   .neon {
     width: fit-content;

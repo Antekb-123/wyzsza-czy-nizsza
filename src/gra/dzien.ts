@@ -24,7 +24,7 @@ export function losowanieZTekstu(tekst: string): () => number {
 export type SeriaDni = { dni: number; ostatni: string }
 
 // Pary zapisujemy razem z odpowiedziami, żeby dziennik zgadzał się nawet po zmianie bazy aut.
-export type Wyscig = { data: string; pary: [lewe: string, prawe: string, kategoria: string][]; przebieg: Przejazd[] }
+export type Wyscig = { data: string; pary: [lewe: string, prawe: string, kategoria: string][]; przebieg: Przejazd[]; archiwum?: true } // archiwum = odrobiony po czasie
 
 export const punktyZ = (przebieg: Przejazd[]) => przebieg.filter((p) => p.dobrze).length
 export const czyKoniec = ({ przebieg }: Wyscig) => przebieg.length >= ILE_PAR
@@ -32,12 +32,12 @@ export const czyKoniec = ({ przebieg }: Wyscig) => przebieg.length >= ILE_PAR
 /** Wyścig z podanego dnia albo null, jeśli gracz jeszcze nie zaczął. */
 export function czytajWyscig(data: string): Wyscig | null {
   const zapis = czytajJson<Wyscig | StaraProba>('dzien')
-  if (zapis?.data !== data) return czytajHistorie()[data] ?? null
+  if (zapis?.data !== data) return czytajWyscigi()[data] ?? null
   return 'przebieg' in zapis ? zapis : zeStarej(zapis)
 }
 
-/** Wszystkie skończone wyścigi, według daty. */
-export const czytajHistorie = () => czytajJson<Record<string, Wyscig>>('wyscigi') ?? {}
+/** Wszystkie zaczęte i skończone wyścigi, według daty. */
+export const czytajWyscigi = () => czytajJson<Record<string, Wyscig>>('wyscigi') ?? {}
 
 /** Pary z zapisu z danymi aut. Null, gdy któregoś auta nie ma już w bazie. */
 export const zapisanePary = ({ pary }: Wyscig): (Runda | null)[] =>
@@ -49,12 +49,15 @@ export const zapisanePary = ({ pary }: Wyscig): (Runda | null)[] =>
       : null
   })
 
+const wylosujPary = (data: string) =>
+  ulozRundy(AUTA.filter((a) => !a.od || a.od <= data), KATEGORIE, ILE_PAR, losowanieZTekstu(`wyzwanie ${data}`))
+
 /** Pary na dany dzień. Zaczęty wyścig ma zawsze te same, co na początku. */
 export function paryDnia(data: string): Runda[] {
   const zapis = czytajWyscig(data)
   const zapisane = zapis && zapisanePary(zapis)
   if (zapisane?.every((r) => r !== null)) return zapisane
-  return ulozRundy(AUTA, KATEGORIE, ILE_PAR, losowanieZTekstu(`wyzwanie ${data}`))
+  return wylosujPary(data)
 }
 
 const doZapisu = (rundy: Runda[]) => rundy.map((r) => [r.lewe.id, r.prawe.id, r.kategoria.id] satisfies Wyscig['pary'][number])
@@ -63,7 +66,7 @@ const doZapisu = (rundy: Runda[]) => rundy.map((r) => [r.lewe.id, r.prawe.id, r.
 // Kto zagrał po staremu, może dojechać do końca od następnej pary.
 type StaraProba = { data: string; punkty: number; koniec: boolean }
 function zeStarej({ data, punkty, koniec }: StaraProba): Wyscig {
-  const rundy = ulozRundy(AUTA, KATEGORIE, ILE_PAR, losowanieZTekstu(`wyzwanie ${data}`))
+  const rundy = wylosujPary(data)
   const ile = punkty + (koniec && punkty < ILE_PAR ? 1 : 0)
   const przebieg = rundy.slice(0, ile).map((r, i): Przejazd => {
     const dobrze = i < punkty
@@ -88,25 +91,30 @@ export function czytajSerie(dzis: string): number {
  * Zapisuje przebieg od razu po kliknięciu, jeszcze przed odsłonięciem wyniku.
  * Dzięki temu odświeżenie strony nie daje drugiej próby.
  */
-export function zapiszPrzebieg(data: string, rundy: Runda[], przebieg: Przejazd[]) {
-  const wyscig: Wyscig = { data, pary: doZapisu(rundy), przebieg }
-  zapisz('dzien', JSON.stringify(wyscig))
+export function zapiszPrzebieg(data: string, rundy: Runda[], przebieg: Przejazd[], archiwum = false) {
+  const wyscig: Wyscig = { data, pary: doZapisu(rundy), przebieg, ...(archiwum && { archiwum }) }
+  const wyscigi = czytajWyscigi()
+  if (wyscigi[data] && czyKoniec(wyscigi[data])) return // np. ten sam wyścig skończony w drugiej karcie
+  zapisz('wyscigi', JSON.stringify({ ...wyscigi, [data]: wyscig }))
+  if (!archiwum) zapisz('dzien', JSON.stringify(wyscig)) // osobno, bo dzisiejsza próba przetrwa reset postępów
   if (!czyKoniec(wyscig)) return
 
-  const historia = czytajHistorie()
-  if (historia[data]) return // np. ten sam wyścig skończony w drugiej karcie
-  zapisz('wyscigi', JSON.stringify({ ...historia, [data]: wyscig }))
   const punkty = punktyZ(przebieg)
-  const seria = nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)
-  zapisz('seria-dni', JSON.stringify(seria))
-  zmienStatystyki((s) => ({ najdluzszaSeria: Math.max(s.najdluzszaSeria, seria.dni) }))
+  if (!archiwum) {
+    // Serię buduje tylko jazda na czas, nie odrabianie z archiwum.
+    const seria = nastepnaSeria(czytajJson<SeriaDni>('seria-dni'), data)
+    zapisz('seria-dni', JSON.stringify(seria))
+    zmienStatystyki((s) => ({ najdluzszaSeria: Math.max(s.najdluzszaSeria, seria.dni) }))
+  }
   zanotujGre({ punkty, bezJokera: 0 }) // tu nie ma jokerów, więc ten wynik się nie liczy
   if (punkty > czytajRekord('dzien')) zapiszRekord('dzien', punkty)
 }
 
 /** Liczby do dziennika kierowcy. */
 export function dziennik(dzis: string) {
-  const wyniki = Object.values(czytajHistorie()).map((w) => punktyZ(w.przebieg))
+  const wyniki = Object.values(czytajWyscigi())
+    .filter(czyKoniec)
+    .map((w) => punktyZ(w.przebieg))
   return {
     seria: czytajSerie(dzis),
     // Dni sprzed zapisywania historii znamy tylko z najdłuższej serii.

@@ -8,9 +8,9 @@ import { Neon } from './Neon'
 import { Odliczanie } from './Odliczanie'
 import { useZegar } from './useZegar'
 
-type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void; onProfil: () => void; onZrodla: () => void }
+type Props = { onDzien: () => void; onBezKonca: () => void; onNaCzas: () => void; onProfil: () => void; onGaraz: () => void; onArchiwum: () => void }
 
-export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla }: Props) {
+export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onGaraz, onArchiwum }: Props) {
   const chwila = useZegar() // dzięki temu po północy przycisk sam się odblokuje
   const dzis = dzienPolski(chwila)
   const wyscig = czytajWyscig(dzis)
@@ -18,7 +18,7 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla 
   const seria = czytajSerie(dzis)
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-6 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:min-h-0">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-3 p-5 pt-[max(2rem,env(safe-area-inset-top))] malutki:gap-2 malutki:pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] niski:pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-0 sm:pb-5">
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 flex">
         <button
           type="button"
@@ -33,13 +33,13 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla 
         </button>
         <PrzyciskDzwieku />
       </div>
-      <div className="mt-8 text-center malutki:mt-7">
+      <div className="mt-7 text-center">
         <Neon />
         <p className="mx-auto mt-4 w-fit bg-[#0f0b26cc] px-3 py-1 text-xl leading-snug niski:text-lg malutki:hidden">Dwa auta, jedno pytanie. Które ma więcej?</p>
         {seria > 0 && <p className="mx-auto mt-2 w-fit bg-[#0f0b26cc] px-3 text-2xl tytul text-akcent malutki:mt-1 malutki:text-xl">🔥 Seria: {ileDni(seria)}</p>}
       </div>
 
-      <div className="flex flex-col gap-4 niski:gap-3 malutki:gap-2">
+      <div className="flex flex-col gap-3 malutki:gap-2">
         <section aria-labelledby="wyscig-dnia" className="ramka-led mx-1 px-4 pt-3 pb-3 text-center malutki:pt-2 malutki:pb-1">
           <h2 id="wyscig-dnia" className="text-5xl leading-none tytul text-akcent niski:text-4xl">
             Wyścig #{numerWyscigu(dzis)}
@@ -73,17 +73,22 @@ export function EkranStartu({ onDzien, onBezKonca, onNaCzas, onProfil, onZrodla 
         </section>
         <button type="button" onClick={onBezKonca} className={`przycisk min-h-20 flex-col gap-1 px-5 niski:min-h-16 ${koniec ? '' : 'przycisk-roz'}`}>
           <span className="text-3xl leading-none tytul">Gra bez końca</span>
-          <span className="text-lg leading-tight font-semibold">Wybierz kategorię i bij rekord</span>
+          <span className="text-lg leading-tight font-semibold">Wybierz paczkę i bij rekord</span>
         </button>
         <button type="button" onClick={onNaCzas} className="przycisk przycisk-cyjan min-h-18 flex-col px-5 niski:min-h-14">
           <span className="text-3xl leading-none tytul">Na czas</span>
           <span className="text-lg leading-tight font-semibold">60 sekund, ile zdążysz?</span>
         </button>
-        <button type="button" onClick={onZrodla} className="min-h-11 cursor-pointer self-center bg-[#0f0b26cc] px-4 text-base text-przygaszony hover:text-tekst">
-          Źródła zdjęć
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={onGaraz} className="przycisk przycisk-ciemny min-h-14 flex-col text-2xl leading-none tytul malutki:min-h-11">
+            Mój garaż
+          </button>
+          <button type="button" onClick={onArchiwum} className="przycisk przycisk-ciemny min-h-14 text-2xl leading-none tytul malutki:min-h-11">
+            Archiwum
+          </button>
+        </div>
       </div>
-      <Maskotka mina="czeka" />
+      <Maskotka mina="czeka" className="max-sm:niski:hidden" />
     </main>
   )
 }

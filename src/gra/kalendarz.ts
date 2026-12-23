@@ -5,6 +5,7 @@ const DOBA = 86_400_000
 const swieta: Record<string, string> = dane.swieta
 const ruchome: Record<string, string> = dane.dniOdWielkanocy
 
+export const PIERWSZY_WYSCIG = dane.wyscigNr1
 export const numerWyscigu = (data: string) => Math.round((Date.parse(data) - Date.parse(dane.wyscigNr1)) / DOBA) + 1
 
 /** Niedziela wielkanocna (algorytm Gaussa w wersji Meeusa), jako chwila w UTC. */
@@ -27,3 +28,22 @@ export function nazwaDnia(data: string): string {
 const DLUGA = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 /** Np. „środa, 23 grudnia”. */
 export const dlugaData = (data: string) => DLUGA.format(Date.parse(data))
+
+const MIESIAC = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+/** Np. „grudzień 2026” dla „2026-12”. */
+export const nazwaMiesiaca = (miesiac: string) => MIESIAC.format(Date.parse(`${miesiac}-01`))
+
+export function przesunMiesiac(miesiac: string, o: number): string {
+  const [rok, m] = miesiac.split('-').map(Number)
+  return new Date(Date.UTC(rok, m - 1 + o, 1)).toISOString().slice(0, 7)
+}
+
+/** Dni miesiąca i to, ile pustych pól jest przed pierwszym (tydzień zaczyna się w poniedziałek). */
+export function dniMiesiaca(miesiac: string) {
+  const [rok, m] = miesiac.split('-').map(Number)
+  const ile = new Date(Date.UTC(rok, m, 0)).getUTCDate()
+  return {
+    puste: (new Date(Date.UTC(rok, m - 1, 1)).getUTCDay() + 6) % 7,
+    dni: Array.from({ length: ile }, (_, i) => `${miesiac}-${String(i + 1).padStart(2, '0')}`),
+  }
+}

@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { KATEGORIE, type Kategoria } from '../gra/kategorie'
 import type { Auto } from '../gra/typy'
 import { opisWersji } from '../gra/wersja'
-import { type Runda, wartosc } from '../gra/zasady'
+import { wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
 import { Kadr } from './Kadr'
 
 /** Zdjęcie i wszystkie znane dane auta. `pytanie` = kategoria, która ma być wyróżniona. */
-export function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
+function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
   const [brakPliku, setBrakPliku] = useState(false)
   const zdjecie = brakPliku ? null : auto.zdjecie
   return (
@@ -48,22 +48,23 @@ export function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria })
   )
 }
 
-/** Okno ze szczegółami obu aut z jednej pary. */
-export function SzczegolyPary({ para, onZamknij }: { para: Runda; onZamknij: () => void }) {
+/** Okno z danymi jednego auta (garaż) albo obu aut z pary (dziennik wyścigu). */
+export function SzczegolyAut({ auta, pytanie, onZamknij }: { auta: Auto[]; pytanie?: Kategoria; onZamknij: () => void }) {
   const okno = useRef<HTMLDialogElement>(null)
   useEffect(() => okno.current?.showModal(), [])
   return (
     <dialog
       ref={okno}
-      aria-label="Szczegóły pary"
+      aria-label={auta.map((a) => `${a.marka} ${a.model}`).join(' i ')}
       onClose={onZamknij}
       onClick={(e) => e.target === e.currentTarget && okno.current?.close()}
-      className="okno"
+      className={`okno ${auta.length === 1 ? 'max-w-md!' : ''}`}
     >
       <div className="p-4 sm:p-5">
-        <div className="grid gap-7 sm:grid-cols-2">
-          <DaneAuta auto={para.lewe} pytanie={para.kategoria} />
-          <DaneAuta auto={para.prawe} pytanie={para.kategoria} />
+        <div className={`grid gap-7 ${auta.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+          {auta.map((auto) => (
+            <DaneAuta key={auto.id} auto={auto} pytanie={pytanie} />
+          ))}
         </div>
         <div className="sticky bottom-0 -mx-4 mt-4 -mb-4 bg-[#0f0b26] p-3 sm:-mx-5 sm:-mb-5">
           <button type="button" autoFocus onClick={() => okno.current?.close()} className="przycisk przycisk-ciemny min-h-12 w-[calc(100%-8px)] text-2xl tytul">
