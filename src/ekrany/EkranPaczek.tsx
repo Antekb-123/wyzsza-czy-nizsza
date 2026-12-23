@@ -6,6 +6,7 @@ import { Maskotka } from '../swiat/Maskotka'
 import { IkonaPaczki } from './IkonaPaczki'
 import { Klodka } from './Klodka'
 import { Naglowek } from './Naglowek'
+import { T } from '../teksty'
 
 type Props = { naCzas: boolean; onPaczka: (paczka: Paczka) => void; onOferta: () => void; onMenu: () => void }
 
@@ -13,8 +14,8 @@ export function EkranPaczek({ naCzas, onPaczka, onOferta, onMenu }: Props) {
   const widziane = new Set(czytajStatystyki().widziane)
   return (
     <main className="panel relative mx-auto flex max-w-xl flex-col gap-5 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-      <Naglowek tytul={naCzas ? 'Na czas' : 'Gra bez końca'} onPowrot={onMenu}>
-        <p className="mt-2 text-xl leading-snug">Wybierz paczkę aut.</p>
+      <Naglowek tytul={naCzas ? T.ekranPaczek.naCzas : T.ekranPaczek.graBezKonca} onPowrot={onMenu}>
+        <p className="mt-2 text-xl leading-snug">{T.ekranPaczek.wybierzPaczkeAut}</p>
       </Naglowek>
       <ul className="flex flex-col gap-2.5">
         {PACZKI.map((p) => {
@@ -34,11 +35,11 @@ export function EkranPaczek({ naCzas, onPaczka, onOferta, onMenu }: Props) {
               {zamknieta ? (
                 <span className="flex shrink-0 flex-col items-center gap-1 text-base leading-tight font-semibold text-akcent">
                   <Klodka className="size-7" />
-                  <span className="max-[359px]:sr-only">Bez limitu</span>
+                  <span className="max-[359px]:sr-only">{T.ekranPaczek.bezLimitu}</span>
                 </span>
               ) : (
                 <span className="shrink-0 text-right text-base leading-tight font-semibold text-przygaszony">
-                  <span className="max-[359px]:sr-only">w garażu</span>
+                  <span className="max-[359px]:sr-only">{T.ekranPaczek.wGarazu}</span>
                   <span className="block text-2xl leading-tight tytul text-tekst">
                     {p.auta.filter((a) => widziane.has(a.id)).length}/{p.auta.length}
                   </span>

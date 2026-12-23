@@ -35,6 +35,7 @@ import { czyNagrywanie } from './gra/nagrywanie'
 import type { Auto, Paczka } from './gra/typy'
 import { Tlo } from './swiat/Tlo'
 import { graZRund, nowaGra, wartosc, type Gra, type Przejazd, type Runda } from './gra/zasady'
+import { T } from './teksty'
 
 type Ekran =
   | { typ: 'instrukcja' }
@@ -58,7 +59,7 @@ type Ekran =
 const BEZ_REKLAM: Ekran['typ'][] = ['gra', 'graDnia', 'instrukcja', 'oferta', 'podziekowanie', 'dokument']
 
 /** Napis na przycisku powrotu. */
-const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: 'Profil', oferta: 'Bez limitu', archiwum: 'Archiwum', paczki: 'Paczki', start: 'Menu', instrukcja: 'Gra' }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? 'Wróć'
+const nazwaPowrotu = ({ typ }: Ekran) => (({ profil: T.app.profil, oferta: T.app.bezLimitu, archiwum: T.app.archiwum, paczki: T.app.paczki, start: T.app.menu, instrukcja: T.app.gra }) as Partial<Record<Ekran['typ'], string>>)[typ] ?? T.app.wroc
 
 // „Zagraj z tym autem” na podstronie auta otwiera grę z ?auto=lexus-lfa. Adres od razu czyścimy, żeby odświeżenie nie zaczynało od nowa.
 const zAdresu = new URL(window.location.href)

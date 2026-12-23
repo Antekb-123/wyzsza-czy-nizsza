@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Zgoda } from '../gra/reklamy'
 import { czyTest } from '../gra/sprzedaz'
+import { T } from '../teksty'
 
 // Boki mieszczą się obok najszerszego ekranu (garaż). Na niskich oknach, np. telefon w poziomie, reklam nie ma.
 const BOKI = window.matchMedia('(min-width: 1280px) and (min-height: 720px)')
@@ -26,10 +27,10 @@ function useUklad(): 'boki' | 'dol' | 'brak' {
  */
 function Miejsce({ gdzie, zgoda }: { gdzie: 'lewa' | 'prawa' | 'dol'; zgoda: Zgoda | null }) {
   return (
-    <aside aria-label="Reklama" className={`reklama reklama-${gdzie}`}>
-      <p className="reklama-podpis">Reklama</p>
+    <aside aria-label={T.reklamy.reklama} className={`reklama reklama-${gdzie}`}>
+      <p className="reklama-podpis">{T.reklamy.reklama}</p>
       <div className="reklama-pole">
-        {czyTest() && <p>{zgoda === null ? 'czeka na decyzję' : zgoda.personalizowane ? 'personalizowana' : 'bez personalizacji'}</p>}
+        {czyTest() && <p>{zgoda === null ? T.reklamy.czekaNaDecyzje : zgoda.personalizowane ? T.reklamy.personalizowana : T.reklamy.bezPersonalizacji}</p>}
       </div>
     </aside>
   )

@@ -4,6 +4,7 @@ import type { Auto } from '../gra/typy'
 import { opisWersji } from '../gra/wersja'
 import { wartosc } from '../gra/zasady'
 import { czyZgloszenia, wyslijZgloszenie } from '../gra/zgloszenia'
+import { T } from '../teksty'
 
 /** Przycisk pod danymi auta, który rozwija krótki formularz. */
 export function ZglosBlad({ auto, pytanie }: { auto: Auto; pytanie?: string }) {
@@ -22,7 +23,7 @@ export function ZglosBlad({ auto, pytanie }: { auto: Auto; pytanie?: string }) {
         auto: `${auto.marka} ${auto.model}, ${opisWersji(auto.wersja)}`,
         id: auto.id,
         co: k?.nazwa ?? co,
-        w_grze: k ? (w === null ? 'brak danych' : `${k.formatuj(w!)} ${k.jednostka}`) : '-',
+        w_grze: k ? (w === null ? T.zglosBlad.brakDanych : `${k.formatuj(w!)} ${k.jednostka}`) : '-',
         uwagi: uwagi.trim(),
       }),
     )
@@ -31,41 +32,41 @@ export function ZglosBlad({ auto, pytanie }: { auto: Auto; pytanie?: string }) {
   if (stan === 'zwiniety')
     return (
       <button type="button" onClick={() => setStan('formularz')} className="mt-2 min-h-11 cursor-pointer text-lg text-przygaszony underline underline-offset-4 hover:text-tekst">
-        Zgłoś błąd w danych
+        {T.zglosBlad.zglosBladWDanych}
       </button>
     )
   if (stan === 'wyslane' || stan === 'proba')
     return (
       <p role="status" className="mt-3 text-lg leading-snug font-bold text-dobrze">
-        {stan === 'wyslane' ? 'Dzięki! Sprawdzimy to.' : 'Tryb testowy: formularz działa, ale nic nie zostało wysłane.'}
+        {stan === 'wyslane' ? T.zglosBlad.dziekiSprawdzimyTo : T.zglosBlad.trybTestowyFormularzDziala}
       </p>
     )
   return (
     <form onSubmit={wyslij} className="mt-3 flex flex-col gap-3 bg-powierzchnia p-3 text-lg">
       <label>
-        Co się nie zgadza?
+        {T.zglosBlad.coSieNieZgadza}
         <select value={co} onChange={(e) => setCo(e.target.value)} className="mt-1 block min-h-11 w-full bg-[#0f0b26] px-2">
           {KATEGORIE.map((k) => (
             <option key={k.id} value={k.id}>
               {k.nazwa}
             </option>
           ))}
-          <option value="zdjecie">Zdjęcie</option>
-          <option value="inne">Coś innego</option>
+          <option value="zdjecie">{T.zglosBlad.zdjecie}</option>
+          <option value="inne">{T.zglosBlad.cosInnego}</option>
         </select>
       </label>
       <label>
-        Jak powinno być i skąd to wiesz?
+        {T.zglosBlad.jakPowinnoBycI}
         <textarea required rows={3} maxLength={500} value={uwagi} onChange={(e) => setUwagi(e.target.value)} className="mt-1 block w-full bg-[#0f0b26] p-2" />
       </label>
-      <p className="text-base leading-snug text-przygaszony">Nie podawaj swoich danych. Zgłoszenie jest anonimowe, więc nie odpiszemy.</p>
+      <p className="text-base leading-snug text-przygaszony">{T.zglosBlad.niePodawajSwoichDanych}</p>
       {stan === 'blad' && (
         <p role="alert" className="font-bold text-zle">
-          Nie udało się wysłać. Spróbuj jeszcze raz za chwilę.
+          {T.zglosBlad.nieUdaloSieWyslac}
         </p>
       )}
       <button type="submit" disabled={stan === 'wysylam'} className="przycisk przycisk-cyjan min-h-12 text-xl tytul">
-        {stan === 'wysylam' ? 'Wysyłam…' : 'Wyślij zgłoszenie'}
+        {stan === 'wysylam' ? T.zglosBlad.wysylam : T.zglosBlad.wyslijZgloszenie}
       </button>
     </form>
   )

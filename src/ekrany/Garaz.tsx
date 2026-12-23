@@ -8,6 +8,7 @@ import { Naglowek } from './Naglowek'
 import { Sylwetka } from './Sylwetka'
 import { SzczegolyAut } from './SzczegolyAut'
 import { WyborPaczki } from './WyborPaczki'
+import { T } from '../teksty'
 
 const NUMERY = new Map(AUTA.map((a, i) => [a.id, String(i + 1).padStart(3, '0')]))
 
@@ -20,8 +21,8 @@ export function Garaz({ onMenu }: { onMenu: () => void }) {
 
   return (
     <main className="panel relative mx-auto flex max-w-4xl flex-col gap-5 p-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5">
-      <Naglowek tytul="Mój garaż" onPowrot={onMenu}>
-        <p className="mt-2 text-xl leading-snug">Auto trafia tu, gdy spotkasz je w grze.</p>
+      <Naglowek tytul={T.garaz.mojGaraz} onPowrot={onMenu}>
+        <p className="mt-2 text-xl leading-snug">{T.garaz.autoTrafiaTuGdy}</p>
       </Naglowek>
       <WyborPaczki wybrana={paczka} onWybor={setPaczka} />
       <div>
@@ -29,7 +30,7 @@ export function Garaz({ onMenu }: { onMenu: () => void }) {
           <strong className="text-5xl leading-none tytul text-akcent">
             {zebrane}/{paczka.auta.length}
           </strong>{' '}
-          {zebrane === paczka.auta.length ? 'Komplet!' : 'zebranych aut'}
+          {zebrane === paczka.auta.length ? 'Komplet!' : T.garaz.zebranychAut}
         </p>
         <div aria-hidden="true" className="ramka-led relative mx-1 mt-3 h-4">
           <div className="h-full bg-akcent" style={{ width: `${(100 * zebrane) / paczka.auta.length}%` }} />
@@ -54,7 +55,7 @@ export function Garaz({ onMenu }: { onMenu: () => void }) {
                     <Sylwetka rodzaj={a.segment} className="w-3/4 text-[#3b3078]" />
                   </span>
                   <span className="block px-2 pt-1.5 pb-2 text-xl leading-tight tytul text-przygaszony">
-                    ???<span className="sr-only"> jeszcze niespotkane</span>
+                    ???<span className="sr-only"> {T.garaz.jeszczeNiespotkane}</span>
                   </span>
                 </div>
               )}

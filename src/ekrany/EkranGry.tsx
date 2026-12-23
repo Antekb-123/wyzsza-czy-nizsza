@@ -15,6 +15,7 @@ import { Licznik } from './Licznik'
 import { Obrotomierz, Wyswietlacz } from './Wyswietlacz'
 import { Swiatla } from './Swiatla'
 import { ZegarGry } from './ZegarGry'
+import { T } from '../teksty'
 
 const CO_ILE_SERIA = 5
 export const CZAS_GRY = 60_000
@@ -111,13 +112,13 @@ export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec
     <div className="ekran-gry">
       {wynik && <div aria-hidden="true" className={`blysk ${wynik === 'dobrze' ? 'bg-[#22c55e]' : 'bg-[#ff1f1f]'}`} />}
       {seria && (
-        <p role="status" aria-label={`Seria ${gra.seria}`} className="seria" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
-          🔥 x{gra.seria}
+        <p role="status" aria-label={T.ekranGry.seria(gra.seria)} className="seria" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
+          {T.ekranGry.x}{gra.seria}
         </p>
       )}
       {faza === 'zle' && gra.uratowany && !gra.rundy && (
         <p role="status" className="seria text-4xl!" style={{ animationDuration: `${Math.min(ileWyniku, 1100)}ms` }}>
-          {naCzas ? `−${KARA / 1000} s` : '❤️ Druga szansa!'}
+          {naCzas ? `−${KARA / 1000} s` : T.ekranGry.drugaSzansa}
         </p>
       )}
       <main className={`gra ${wynik === 'zle' ? 'wstrzas' : ''} ${czyNagrywanie ? 'gra-nagrywanie' : ''}`} style={{ '--kategoria': kategoria.kolor } as CSSProperties}>
@@ -126,7 +127,7 @@ export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec
             <Obrotomierz postep={punkty / (zIlu ?? Math.max(rekord ?? 0, 10))} />
             <Wyswietlacz key={punkty} liczba={punkty} miejsca={zIlu ? 2 : 3} className="wyskok" />
             <p>
-              <span className="gra-punkty-opis">{zIlu ? 'wyścig dnia' : 'pkt'}</span>
+              <span className="gra-punkty-opis">{zIlu ? T.ekranGry.wyscigDnia : T.wspolne.pkt}</span>
               <small>{zIlu ? `para ${nrPary} z ${zIlu}` : `rekord ${Math.max(rekord ?? 0, punkty)}`}</small>
             </p>
           </div>
@@ -140,11 +141,11 @@ export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec
           )}
           {!czyNagrywanie && (
             <div className="-mr-2 flex items-center">
-              <button type="button" onClick={onMenu} aria-label="Menu" className="flex min-h-11 min-w-10 cursor-pointer items-center justify-center gap-2 text-lg text-przygaszony hover:text-tekst">
+              <button type="button" onClick={onMenu} aria-label={T.ekranGry.menu} className="flex min-h-11 min-w-10 cursor-pointer items-center justify-center gap-2 text-lg text-przygaszony hover:text-tekst">
                 <svg viewBox="0 0 10 9" aria-hidden="true" className="w-5" fill="currentColor" shapeRendering="crispEdges">
                   <path d="M0 0h10v2H0zM0 3.500h10v2H0zM0 7h10v2H0z" />
                 </svg>
-                <span className="joker-nazwa">Menu</span>
+                <span className="joker-nazwa">{T.ekranGry.menu}</span>
               </button>
               <PrzyciskDzwieku />
             </div>
@@ -172,7 +173,7 @@ export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec
               {po === '?' ? po : ` ${po}`}
             </h1>
             <p>
-              niż {lewe.marka} {lewe.model}
+              {T.ekranGry.niz} {lewe.marka} {lewe.model}
               {kategoria.wskazowka && (
                 <>
                   {' · '}
@@ -190,7 +191,7 @@ export function EkranGry({ nowa, rekord, zIlu, onPierwsza, onOdpowiedz, onKoniec
               : pokaz(tekstPrawego, tekstPrawego, faza === 'pytanie' && przedzial ? 'wyskok origin-right' : '')}
             {/* Wynik dla czytników ekranu, bez odczytywania każdej cyfry odliczania. */}
             <p aria-live="polite" className="sr-only">
-              {wynik && `${wynik === 'dobrze' ? 'Dobrze' : 'Pudło'}: ${kategoria.formatuj(wartoscPrawego)} ${kategoria.jednostka}`}
+              {wynik && `${wynik === 'dobrze' ? T.ekranGry.dobrze : T.ekranGry.pudlo}: ${kategoria.formatuj(wartoscPrawego)} ${kategoria.jednostka}`}
             </p>
           </KartaAuta>
         </div>

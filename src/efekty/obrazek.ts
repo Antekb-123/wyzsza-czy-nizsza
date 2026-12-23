@@ -5,11 +5,12 @@ import { ileDni, link } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
 import { narysujMalucha, SZER, WYS } from '../swiat/maluch'
 import { WARSTWY } from '../swiat/miasto'
+import { T } from '../teksty'
 
 // 9:16 ma puste brzegi u góry i na dole, bo zasłaniają je przyciski Instagrama i TikToka.
 export const FORMATY = {
-  '9:16': { opis: 'Relacja', wys: 1920, ziemia: 0.8, tytul: 330, wyscig: 660, tablica: 830, siatka: 1190, adres: 1480, maluch: 1500, skala: 9 },
-  '1:1': { opis: 'Post', wys: 1080, ziemia: 0.86, tytul: 100, wyscig: 345, tablica: 455, siatka: 700, adres: 1000, maluch: 920, skala: 5 },
+  '9:16': { opis: T.obrazek.relacja, wys: 1920, ziemia: 0.8, tytul: 330, wyscig: 660, tablica: 830, siatka: 1190, adres: 1480, maluch: 1500, skala: 9 },
+  '1:1': { opis: T.obrazek.post, wys: 1080, ziemia: 0.86, tytul: 100, wyscig: 345, tablica: 455, siatka: 700, adres: 1000, maluch: 920, skala: 5 },
 } as const
 export type Format = keyof typeof FORMATY
 
@@ -72,14 +73,14 @@ export async function narysujWynik(format: Format, { data, przebieg, seria }: Wy
 
   // szyld
   if (format === '9:16') {
-    napis('WYŻSZA', 170, srodek, f.tytul + 40, '#ffe3f1', '#ff2f92')
-    napis('CZY NIŻSZA', 170, srodek, f.tytul + 185, '#e2fbff', '#0a9fd0')
+    napis(T.obrazek.wyzsza, 170, srodek, f.tytul + 40, '#ffe3f1', '#ff2f92')
+    napis(T.obrazek.czyNizsza, 170, srodek, f.tytul + 185, '#e2fbff', '#0a9fd0')
   } else {
-    napis('WYŻSZA', 112, srodek, f.tytul + 25, '#ffe3f1', '#ff2f92')
-    napis('CZY NIŻSZA', 112, srodek, f.tytul + 125, '#e2fbff', '#0a9fd0')
+    napis(T.obrazek.wyzsza, 112, srodek, f.tytul + 25, '#ffe3f1', '#ff2f92')
+    napis(T.obrazek.czyNizsza, 112, srodek, f.tytul + 125, '#e2fbff', '#0a9fd0')
   }
 
-  napis(`Wyścig #${numerWyscigu(data)}`, format === '9:16' ? 110 : 84, srodek, f.wyscig, '#ffd23f')
+  napis(T.obrazek.wyscig(numerWyscigu(data)), format === '9:16' ? 110 : 84, srodek, f.wyscig, '#ffd23f')
   napis(`${nazwaDnia(data)} · ${dlugaData(data)}`, 46, srodek, f.wyscig + (format === '9:16' ? 80 : 62), '#c3bbea')
   const komplet = punktyZ(przebieg) === ILE_PAR
   const zSeria = seria > 1 ? ` · seria ${ileDni(seria)}` : ''

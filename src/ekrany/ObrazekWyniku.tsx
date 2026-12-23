@@ -4,6 +4,7 @@ import { numerWyscigu } from '../gra/kalendarz'
 import { zdarzenie } from '../gra/pomiar'
 import { oknoUdostepniania } from '../gra/udostepnij'
 import type { Przejazd } from '../gra/zasady'
+import { T } from '../teksty'
 
 type Props = { data: string; przebieg: Przejazd[]; seria: number; onZamknij: () => void }
 
@@ -48,9 +49,9 @@ export function ObrazekWyniku({ data, przebieg, seria, onZamknij }: Props) {
     >
       <div className="flex flex-col gap-3 p-4">
         <h2 id="obrazek-tytul" className="text-3xl leading-none tytul">
-          Obrazek z wynikiem
+          {T.obrazekWyniku.obrazekZWynikiem}
         </h2>
-        <div role="group" aria-label="Kształt obrazka" className="grid grid-cols-2 gap-2">
+        <div role="group" aria-label={T.obrazekWyniku.ksztaltObrazka} className="grid grid-cols-2 gap-2">
           {(Object.keys(FORMATY) as Format[]).map((f) => (
             <button
               key={f}
@@ -65,28 +66,28 @@ export function ObrazekWyniku({ data, przebieg, seria, onZamknij }: Props) {
         </div>
         <div className="grid h-[min(50dvh,30rem)] place-items-center">
           {obraz ? (
-            <img src={obraz.adres} alt="Podgląd obrazka z wynikiem" className="max-h-full min-h-0 max-w-full" />
+            <img src={obraz.adres} alt={T.obrazekWyniku.podgladObrazkaZWynikiem} className="max-h-full min-h-0 max-w-full" />
           ) : (
-            <p className="text-lg text-przygaszony">{blad ? 'Nie udało się narysować obrazka.' : 'Rysuję…'}</p>
+            <p className="text-lg text-przygaszony">{blad ? T.obrazekWyniku.nieUdaloSieNarysowac : T.obrazekWyniku.rysuje}</p>
           )}
         </div>
         {obraz && (
           <div className={`grid gap-2 ${mozna ? 'grid-cols-2' : ''}`}>
             <a href={obraz.adres} download={obraz.plik.name} onClick={() => zdarzenie('udostepnij', { co: 'zapis obrazka' })} className="przycisk min-h-14 text-2xl leading-none tytul">
-              Zapisz
+              {T.obrazekWyniku.zapisz}
             </a>
             {mozna && (
               <button type="button" onClick={() => {
                   zdarzenie('udostepnij', { co: 'obrazek' })
                   oknoUdostepniania(pliki)
                 }} className="przycisk przycisk-cyjan min-h-14 text-2xl leading-none tytul">
-                Udostępnij
+                {T.obrazekWyniku.udostepnij}
               </button>
             )}
           </div>
         )}
         <button type="button" onClick={() => okno.current?.close()} className="min-h-11 cursor-pointer text-lg text-przygaszony hover:text-tekst">
-          Zamknij
+          {T.obrazekWyniku.zamknij}
         </button>
       </div>
     </dialog>

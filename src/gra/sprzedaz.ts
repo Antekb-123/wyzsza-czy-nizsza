@@ -3,6 +3,7 @@
 //   włączenie:  ?test=1 w adresie albo przełącznik w Profilu (tylko przy `npm run dev`)
 //   wyłączenie: ?test=0 albo przycisk w panelu testowym
 import ustawienia from '../dane/sprzedaz.json'
+import { T } from '../teksty'
 import { dzisiaj } from './czas'
 import { czytaj, czytajJson, usun, zapisz } from './pamiec'
 
@@ -93,4 +94,4 @@ export function zuzyjGre() {
 export const ustawZuzyte = (gry: number) => zapisz('limit', JSON.stringify({ data: dzisiaj(), gry } satisfies Limit))
 
 /** „1 gra”, „2 gry”, „5 gier” */
-export const ileGier = (n: number) => `${n} ${n === 1 ? 'gra' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'gry' : 'gier'}`
+export const ileGier = T.wspolne.ileGier

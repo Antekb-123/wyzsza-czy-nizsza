@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import { dzwiek } from '../efekty/dzwiek'
 import type { Odznaka } from '../gra/odznaki'
+import { T } from '../teksty'
 
 type Props = { odznaka: Odznaka; onKoniec: () => void }
 
@@ -19,7 +20,7 @@ export function Toast({ odznaka, onKoniec }: Props) {
         {odznaka.ikona}
       </span>
       <p className="text-lg leading-tight">
-        Nowe osiągnięcie
+        {T.toast.noweOsiagniecie}
         <strong className="block text-2xl leading-tight tytul">{odznaka.nazwa}</strong>
         {odznaka.opis}
       </p>

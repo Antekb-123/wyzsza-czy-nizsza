@@ -6,6 +6,7 @@ import { Maskotka } from '../swiat/Maskotka'
 import { IkonaPaczki } from './IkonaPaczki'
 import { LimitGier } from './LimitGier'
 import { Naglowek } from './Naglowek'
+import { T } from '../teksty'
 
 type Props = { naCzas: boolean; paczka: Paczka; onWybor: (tryb: Tryb) => void; onPaczki: () => void; onOferta: () => void }
 
@@ -20,11 +21,11 @@ export function EkranKategorii({ naCzas, paczka, onWybor, onPaczki, onOferta }: 
             {paczka.nazwa}
           </span>
         }
-        powrot="Paczki"
+        powrot={T.ekranKategorii.paczki}
         onPowrot={onPaczki}
       >
         <p className="mt-2 text-xl leading-snug">
-          {naCzas ? 'Masz 60 sekund. Każda pomyłka zabiera 5.' : 'Im dalej, tym trudniej. Na całą grę masz trzy jokery.'}
+          {naCzas ? T.ekranKategorii.masz60SekundKazda : T.ekranKategorii.imDalejTymTrudniej}
         </p>
       </Naglowek>
       <LimitGier onOferta={onOferta}>
@@ -41,7 +42,7 @@ export function EkranKategorii({ naCzas, paczka, onWybor, onPaczki, onOferta }: 
                 <span className="block text-lg leading-tight font-semibold">{tryb.opis}</span>
               </span>
               <span className="shrink-0 text-right text-lg leading-tight font-semibold">
-                rekord <span className="block text-2xl tytul tabular-nums">{czytajRekord(tryb.id)}</span>
+                {T.ekranKategorii.rekord} <span className="block text-2xl tytul tabular-nums">{czytajRekord(tryb.id)}</span>
               </span>
             </button>
           ))}

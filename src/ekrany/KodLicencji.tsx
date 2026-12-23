@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { T } from '../teksty'
 
 /** Kod do przepisania na inne urządzenie. */
 export function KodLicencji({ kod }: { kod: string }) {
@@ -11,15 +12,15 @@ export function KodLicencji({ kod }: { kod: string }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(kod)
-            setStan('Skopiowano!')
+            setStan(T.wspolne.skopiowano)
           } catch {
-            setStan('Zaznacz kod i skopiuj go ręcznie')
+            setStan(T.kodLicencji.zaznaczKodISkopiuj)
           }
           setTimeout(() => setStan(''), 2500)
         }}
         className="przycisk przycisk-ciemny mt-4 min-h-12 w-[calc(100%-6px)] px-3 text-xl tytul"
       >
-        <span aria-live="polite">{stan || 'Kopiuj kod'}</span>
+        <span aria-live="polite">{stan || T.kodLicencji.kopiujKod}</span>
       </button>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { wpiszKod } from '../gra/sprzedaz'
+import { T } from '../teksty'
 
 export function FormularzKodu({ onOdblokowane }: { onOdblokowane: () => void }) {
   const [kod, setKod] = useState('')
@@ -19,10 +20,10 @@ export function FormularzKodu({ onOdblokowane }: { onOdblokowane: () => void }) 
           setKod(e.target.value)
           setZly(false)
         }}
-        aria-label="Kod licencyjny"
+        aria-label={T.formularzKodu.kodLicencyjny}
         aria-invalid={zly}
         aria-describedby={zly ? 'zly-kod' : undefined}
-        placeholder="TEST-XXXX-XXXX-XXXX"
+        placeholder={T.formularzKodu.testXxxxXxxxXxxx}
         autoComplete="off"
         autoCapitalize="characters"
         spellCheck={false}
@@ -31,11 +32,11 @@ export function FormularzKodu({ onOdblokowane }: { onOdblokowane: () => void }) 
         className="my-1 min-h-12 min-w-0 flex-[1_1_15rem] bg-powierzchnia px-3 text-lg uppercase placeholder:text-przygaszony"
       />
       <button type="submit" className="przycisk przycisk-cyjan min-h-12 flex-[1_0_auto] px-5 text-2xl tytul">
-        Odblokuj
+        {T.formularzKodu.odblokuj}
       </button>
       {zly && (
         <p id="zly-kod" role="alert" className="w-full text-lg leading-snug text-zle">
-          Ten kod nie działa. Sprawdź, czy nie ma w nim literówki.
+          {T.formularzKodu.tenKodNieDziala}
         </p>
       )}
     </form>

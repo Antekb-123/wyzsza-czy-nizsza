@@ -3,6 +3,7 @@ import { ILE_PAR } from './dzien'
 import { czytajRekord } from './rekord'
 import { czytajStatystyki, type Statystyki, zmienStatystyki } from './statystyki'
 import { dostepneTryby } from './tryby'
+import { T } from '../teksty'
 
 const TRYBY = PACZKI.flatMap((p) => dostepneTryby(p).map((t) => t.id))
 
@@ -24,28 +25,28 @@ const punktowa = (id: string, ikona: string, nazwa: string, cel: number): Odznak
   id,
   ikona,
   nazwa,
-  opis: `Zdobądź ${cel} pkt w jednej grze`,
+  opis: T.odznaki.zdobadzPktWJednej(cel),
   cel,
   ile: () => najlepszy([...TRYBY, ...naCzas]),
 })
 
 // Nowe osiągnięcie = nowy wpis tutaj. Nie zmieniaj id, bo po nim gra pamięta, co zdobyto.
 export const ODZNAKI: Odznaka[] = [
-  { id: 'pierwsza-krew', ikona: '🩸', nazwa: 'Pierwsza krew', opis: 'Zagraj pierwszą grę', cel: 1, ile: (s) => s.gry },
-  punktowa('mechanik', '🔧', 'Mechanik', 10),
-  punktowa('inzynier', '📐', 'Inżynier', 25),
-  punktowa('legenda', '🏆', 'Legenda', 50),
-  { id: 'tydzien', ikona: '🛣️', nazwa: 'Tydzień w trasie', opis: 'Jedź w Wyścigu dnia 7 dni z rzędu', cel: 7, ile: (s) => s.najdluzszaSeria },
-  { id: 'bez-jokerow', ikona: '🃏', nazwa: 'Bez jokerów', opis: 'Zdobądź 20 pkt, zanim zużyjesz pierwszego jokera', cel: 20, ile: (s) => s.bezJokera },
-  { id: 'kolekcjoner', ikona: '🗝️', nazwa: 'Kolekcjoner', opis: 'Spotkaj każde auto z bazy', cel: AUTA.length, ile: (s) => ileSpotkanych(s) },
-  { id: 'bezwypadkowy', ikona: '✨', nazwa: 'Bezwypadkowy', opis: `Zrób ${ILE_PAR}/${ILE_PAR} w Wyścigu dnia`, cel: ILE_PAR, ile: () => czytajRekord('dzien') },
-  { id: 'mandat', ikona: '🚨', nazwa: 'Mandat za prędkość', opis: 'Zdobądź 20 pkt w trybie Na czas', cel: 20, ile: () => najlepszy(naCzas) },
-  { id: 'przebieg', ikona: '🧭', nazwa: 'Duży przebieg', opis: 'Odpowiedz dobrze 1000 razy', cel: 1000, ile: (s) => s.dobre },
-  { id: 'zalany-silnik', ikona: '💦', nazwa: 'Zalany silnik', opis: 'Skończ grę z wynikiem 0 pkt', cel: 1, ile: (s) => s.gryNaZero },
-  { id: 'maluch', ikona: '🤏', nazwa: 'Mały, ale wredny', opis: 'Pomyl się przy Fiacie 126', cel: 1, ile: (s) => s.pomylki['fiat-126'] ?? 0 },
-  { id: 'kierunkowskaz', ikona: '↪️', nazwa: 'Bez kierunkowskazu', opis: 'Pomyl się 5 razy przy autach BMW', cel: 5, ile: (s) => pomylkiPrzy(s, 'BMW') },
-  { id: 'warsztat', ikona: '🛠️', nazwa: 'Stały klient warsztatu', opis: 'Pomyl się 100 razy', cel: 100, ile: (s) => s.odpowiedzi - s.dobre },
-  { id: 'nocna-zmiana', ikona: '🌙', nazwa: 'Nocna zmiana', opis: 'Skończ grę między północą a 4 rano', cel: 1, ile: (s) => s.gryNocne },
+  { id: 'pierwsza-krew', ikona: '🩸', nazwa: T.odznaki.pierwszaKrew, opis: T.odznaki.zagrajPierwszaGre, cel: 1, ile: (s) => s.gry },
+  punktowa('mechanik', '🔧', T.odznaki.mechanik, 10),
+  punktowa('inzynier', '📐', T.odznaki.inzynier, 25),
+  punktowa('legenda', '🏆', T.odznaki.legenda, 50),
+  { id: 'tydzien', ikona: '🛣️', nazwa: T.odznaki.tydzienWTrasie, opis: T.odznaki.jedzWWysciguDnia, cel: 7, ile: (s) => s.najdluzszaSeria },
+  { id: 'bez-jokerow', ikona: '🃏', nazwa: T.odznaki.bezJokerow, opis: T.odznaki.zdobadz20PktZanim, cel: 20, ile: (s) => s.bezJokera },
+  { id: 'kolekcjoner', ikona: '🗝️', nazwa: T.odznaki.kolekcjoner, opis: T.odznaki.spotkajKazdeAutoZ, cel: AUTA.length, ile: (s) => ileSpotkanych(s) },
+  { id: 'bezwypadkowy', ikona: '✨', nazwa: T.odznaki.bezwypadkowy, opis: T.odznaki.zrobWWysciguDnia(ILE_PAR, ILE_PAR), cel: ILE_PAR, ile: () => czytajRekord('dzien') },
+  { id: 'mandat', ikona: '🚨', nazwa: T.odznaki.mandatZaPredkosc, opis: T.odznaki.zdobadz20PktW, cel: 20, ile: () => najlepszy(naCzas) },
+  { id: 'przebieg', ikona: '🧭', nazwa: T.odznaki.duzyPrzebieg, opis: T.odznaki.odpowiedzDobrze1000Razy, cel: 1000, ile: (s) => s.dobre },
+  { id: 'zalany-silnik', ikona: '💦', nazwa: T.odznaki.zalanySilnik, opis: T.odznaki.skonczGreZWynikiem, cel: 1, ile: (s) => s.gryNaZero },
+  { id: 'maluch', ikona: '🤏', nazwa: T.odznaki.malyAleWredny, opis: T.odznaki.pomylSiePrzyFiacie, cel: 1, ile: (s) => s.pomylki['fiat-126'] ?? 0 },
+  { id: 'kierunkowskaz', ikona: '↪️', nazwa: T.odznaki.bezKierunkowskazu, opis: T.odznaki.pomylSie5Razy, cel: 5, ile: (s) => pomylkiPrzy(s, 'BMW') },
+  { id: 'warsztat', ikona: '🛠️', nazwa: T.odznaki.stalyKlientWarsztatu, opis: T.odznaki.pomylSie100Razy, cel: 100, ile: (s) => s.odpowiedzi - s.dobre },
+  { id: 'nocna-zmiana', ikona: '🌙', nazwa: T.odznaki.nocnaZmiana, opis: T.odznaki.skonczGreMiedzyPolnoca, cel: 1, ile: (s) => s.gryNocne },
 ]
 
 export const ILE_AUT = AUTA.length

@@ -1,4 +1,5 @@
 // Numer, nazwa i zapis daty wyścigu dnia. Święta zmienia się w src/dane/kalendarz.json.
+import { JEZYK } from '../teksty'
 import dane from '../dane/kalendarz.json'
 
 const DOBA = 86_400_000
@@ -25,11 +26,11 @@ export function nazwaDnia(data: string): string {
   return swieta[data.slice(5)] ?? ruchome[odWielkanocy] ?? dane.zwyklaNazwa
 }
 
-const DLUGA = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+const DLUGA = new Intl.DateTimeFormat(JEZYK, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 /** Np. „środa, 23 grudnia”. */
 export const dlugaData = (data: string) => DLUGA.format(Date.parse(data))
 
-const MIESIAC = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+const MIESIAC = new Intl.DateTimeFormat(JEZYK, { month: 'long', year: 'numeric', timeZone: 'UTC' })
 /** Np. „grudzień 2026” dla „2026-12”. */
 export const nazwaMiesiaca = (miesiac: string) => MIESIAC.format(Date.parse(`${miesiac}-01`))
 

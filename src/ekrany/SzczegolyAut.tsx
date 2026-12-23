@@ -6,6 +6,7 @@ import { wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
 import { ZglosBlad } from './ZglosBlad'
 import { Kadr } from './Kadr'
+import { T } from '../teksty'
 
 /** Zdjęcie i wszystkie znane dane auta. `pytanie` = kategoria, która ma być wyróżniona. */
 function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
@@ -20,7 +21,7 @@ function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
       )}
       {zdjecie?.zrodlo === 'commons' && (
         <a href={zdjecie.link} target="_blank" rel="noreferrer" className="block truncate pt-1 text-xs text-przygaszony hover:underline">
-          fot. {zdjecie.autor}, {zdjecie.licencja}
+          {T.szczegolyAut.fot} {zdjecie.autor}, {zdjecie.licencja}
         </a>
       )}
       <h3 className="mt-2 text-3xl leading-none tytul">
@@ -38,12 +39,12 @@ function DaneAuta({ auto, pytanie }: { auto: Auto; pytanie?: Kategoria }) {
                 </span>
                 {k.nazwa}
               </dt>
-              <dd className="shrink-0 text-2xl leading-tight tytul">{w === null ? <span className="text-przygaszony">brak danych</span> : `${k.formatuj(w)} ${k.jednostka}`}</dd>
+              <dd className="shrink-0 text-2xl leading-tight tytul">{w === null ? <span className="text-przygaszony">{T.szczegolyAut.brakDanych}</span> : `${k.formatuj(w)} ${k.jednostka}`}</dd>
             </div>
           )
         })}
       </dl>
-      {auto.cena_zrodlo && wartosc(auto, 'cena') !== null && <p className="mt-1 text-sm leading-tight text-przygaszony">Cena: {auto.cena_zrodlo}</p>}
+      {auto.cena_zrodlo && wartosc(auto, 'cena') !== null && <p className="mt-1 text-sm leading-tight text-przygaszony">{T.szczegolyAut.cena} {auto.cena_zrodlo}</p>}
       {auto.ciekawostka && <p className="mt-2 text-lg leading-snug">💡 {auto.ciekawostka}</p>}
       <ZglosBlad auto={auto} pytanie={pytanie?.id} />
     </article>
@@ -57,7 +58,7 @@ export function SzczegolyAut({ auta, pytanie, onZamknij }: { auta: Auto[]; pytan
   return (
     <dialog
       ref={okno}
-      aria-label={auta.map((a) => `${a.marka} ${a.model}`).join(' i ')}
+      aria-label={auta.map((a) => `${a.marka} ${a.model}`).join(` ${T.wspolne.i} `)}
       onClose={onZamknij}
       onClick={(e) => e.target === e.currentTarget && okno.current?.close()}
       className={`okno ${auta.length === 1 ? 'max-w-md!' : ''}`}
@@ -70,7 +71,7 @@ export function SzczegolyAut({ auta, pytanie, onZamknij }: { auta: Auto[]; pytan
         </div>
         <div className="sticky bottom-0 -mx-4 mt-4 -mb-4 bg-[#0f0b26] p-3 sm:-mx-5 sm:-mb-5">
           <button type="button" autoFocus onClick={() => okno.current?.close()} className="przycisk przycisk-ciemny min-h-12 w-[calc(100%-8px)] text-2xl tytul">
-            Zamknij
+            {T.szczegolyAut.zamknij}
           </button>
         </div>
       </div>

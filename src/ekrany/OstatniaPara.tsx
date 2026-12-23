@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { type Runda, wartosc } from '../gra/zasady'
 import { SzczegolyAut } from './SzczegolyAut'
+import { T } from '../teksty'
 
 /** Para, na której gracz się pomylił, z odsłoniętymi wartościami. */
 export function OstatniaPara({ lewe, prawe, kategoria }: Runda) {
@@ -20,7 +21,7 @@ export function OstatniaPara({ lewe, prawe, kategoria }: Runda) {
       ))}
       </dl>
       <button type="button" onClick={() => setOtwarte(true)} className="-mb-2 min-h-11 cursor-pointer text-lg text-przygaszony underline underline-offset-4 hover:text-tekst">
-        Zobacz dane obu aut
+        {T.ostatniaPara.zobaczDaneObuAut}
       </button>
       {otwarte && <SzczegolyAut auta={[lewe, prawe]} pytanie={kategoria} onZamknij={() => setOtwarte(false)} />}
     </div>

@@ -1,6 +1,7 @@
 import { PrzyciskDzwieku } from '../efekty/PrzyciskDzwieku'
 import { Maskotka } from '../swiat/Maskotka'
 import { Neon } from './Neon'
+import { T } from '../teksty'
 
 /** Pokazuje się tylko przy pierwszym wejściu do gry. */
 export function JakGrac({ onDalej }: { onDalej: () => void }) {
@@ -11,17 +12,16 @@ export function JakGrac({ onDalej }: { onDalej: () => void }) {
       </div>
       <div>
         <Neon />
-        <h2 className="mt-10 text-3xl tytul text-akcent niski:mt-6">Jak grać</h2>
+        <h2 className="mt-10 text-3xl tytul text-akcent niski:mt-6">{T.jakGrac.jakGrac}</h2>
         <p className="mt-2 text-2xl leading-snug">
-          Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej. Za dobrą odpowiedź
-          dostajesz punkt, a pomyłka kończy grę, chyba że uratuje Cię joker.
+          {T.jakGrac.widziszDwaAutaAle}
         </p>
         <p className="mt-3 text-xl leading-snug">
-          W codziennym Wyścigu dnia zawsze jedziesz wszystkie 15 par do końca. Każdy gracz ma te same pary i jedną próbę.
+          {T.jakGrac.wCodziennymWysciguDnia}
         </p>
       </div>
       <button type="button" onClick={onDalej} className="przycisk min-h-20 text-3xl tytul">
-        Zaczynamy
+        {T.jakGrac.zaczynamy}
       </button>
       <Maskotka mina="cieszy" />
     </main>

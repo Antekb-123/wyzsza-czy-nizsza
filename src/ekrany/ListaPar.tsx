@@ -3,6 +3,7 @@ import type { Auto } from '../gra/typy'
 import { type Przejazd, type Runda, wartosc } from '../gra/zasady'
 import { IkonaKategorii } from './IkonaKategorii'
 import { SzczegolyAut } from './SzczegolyAut'
+import { T } from '../teksty'
 
 type Props = { pary: (Runda | null)[]; przebieg: Przejazd[] }
 
@@ -18,7 +19,7 @@ export function ListaPar({ pary, przebieg }: Props) {
           if (!para)
             return (
               <li key={i} className="bg-powierzchnia px-3 py-2 text-lg text-przygaszony">
-                {i + 1}. Tego auta nie ma już w grze. {jazda.dobrze ? '✅' : '❌'}
+                {i + 1}{T.listaPar.tegoAutaNieMa} {jazda.dobrze ? '✅' : '❌'}
               </li>
             )
           const { kategoria: k } = para
@@ -50,12 +51,12 @@ export function ListaPar({ pary, przebieg }: Props) {
                 {wiersz(para.prawe)}
                 <span className="mt-0.5 flex items-center justify-between gap-3 text-base leading-tight">
                   <span>
-                    <span className="text-przygaszony">Twoja odpowiedź:</span> {k[jazda.wybor].duzy.toLowerCase()}{' '}
-                    <span role="img" aria-label={jazda.dobrze ? 'dobrze' : 'źle'}>
+                    <span className="text-przygaszony">{T.listaPar.twojaOdpowiedz}</span> {k[jazda.wybor].duzy.toLowerCase()}{' '}
+                    <span role="img" aria-label={jazda.dobrze ? T.listaPar.dobrze : T.listaPar.zle}>
                       {jazda.dobrze ? '✅' : '❌'}
                     </span>
                   </span>
-                  <span className="text-przygaszony underline underline-offset-2">szczegóły</span>
+                  <span className="text-przygaszony underline underline-offset-2">{T.listaPar.szczegoly}</span>
                 </span>
               </button>
             </li>

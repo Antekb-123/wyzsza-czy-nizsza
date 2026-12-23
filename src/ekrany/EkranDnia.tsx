@@ -14,6 +14,7 @@ import { Odliczanie } from './Odliczanie'
 import { UdostepnijWyscig } from './UdostepnijWyscig'
 import { useZegar } from './useZegar'
 import { Wyswietlacz } from './Wyswietlacz'
+import { T } from '../teksty'
 
 type Props = {
   data: string
@@ -42,17 +43,17 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
         <PrzyciskDzwieku />
       </div>
       <section>
-        <h1 className="pr-10 text-5xl leading-none tytul text-akcent">Wyścig #{numerWyscigu(data)}</h1>
+        <h1 className="pr-10 text-5xl leading-none tytul text-akcent">{T.ekranDnia.wyscig}{numerWyscigu(data)}</h1>
         <p className="mt-1 text-lg leading-tight">
           {nazwaDnia(data)} <span className="text-przygaszony">· {dlugaData(data)}</span>
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
           <p className={`${swiezo ? 'wyskok' : ''} ramka-led mx-1 flex w-fit origin-left items-end gap-3 px-4 py-3 text-7xl leading-none`}>
             <Wyswietlacz liczba={punkty} miejsca={2} />
-            <span className="text-3xl text-[#ffc58a] tytul">z {ILE_PAR}</span>
+            <span className="text-3xl text-[#ffc58a] tytul">{T.ekranDnia.z} {ILE_PAR}</span>
           </p>
           <div>
-            {komplet && <p className="mb-1 text-2xl leading-none tytul text-dobrze">Komplet!</p>}
+            {komplet && <p className="mb-1 text-2xl leading-none tytul text-dobrze">{T.ekranDnia.komplet}</p>}
             <div aria-hidden="true" className="grid w-fit grid-cols-5 gap-1">
               {przebieg.map((p, i) => (
                 <span key={i} className={`grid size-6 place-items-center text-sm leading-none font-bold text-tlo ${p.dobrze ? 'bg-dobrze' : 'bg-zle'}`}>
@@ -68,11 +69,11 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
         <UdostepnijWyscig data={data} przebieg={przebieg} seria={archiwum ? 0 : czytajSerie(data)} />
         {dzis !== data && !(dzisiejszy && czyKoniec(dzisiejszy)) ? (
           <button type="button" onClick={onNowe} className="przycisk min-h-16 text-3xl tytul">
-            Jedź w Wyścigu #{numerWyscigu(dzis)}
+            {T.ekranDnia.jedzWWyscigu}{numerWyscigu(dzis)}
           </button>
         ) : (
           <p className="text-center text-lg">
-            Następny wyścig za{' '}
+            {T.ekranDnia.nastepnyWyscigZa}{' '}
             <strong className="text-3xl tytul">
               <Odliczanie chwila={chwila} />
             </strong>
@@ -81,18 +82,18 @@ export function EkranDnia({ data, pary, przebieg, fakt, archiwum, swiezo, onNowe
       </section>
 
       <section>
-        <h2 className="text-3xl tytul">Przebieg wyścigu</h2>
-        {czyZgloszenia() && <p className="mt-1 text-lg leading-snug text-przygaszony">Widzisz błąd w danych? Kliknij parę i zgłoś go pod autem.</p>}
+        <h2 className="text-3xl tytul">{T.ekranDnia.przebiegWyscigu}</h2>
+        {czyZgloszenia() && <p className="mt-1 text-lg leading-snug text-przygaszony">{T.ekranDnia.widziszBladWDanych}</p>}
         <ListaPar pary={pary} przebieg={przebieg} />
       </section>
       <Dziennik dzis={dzis} />
       {fakt && <Ciekawostka {...fakt} />}
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={onArchiwum} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
-          Archiwum
+          {T.ekranDnia.archiwum}
         </button>
         <button type="button" onClick={onMenu} className="przycisk przycisk-ciemny min-h-14 text-2xl tytul">
-          Menu
+          {T.ekranDnia.menu}
         </button>
       </div>
       <Maskotka mina={komplet ? 'szaleje' : punkty > ILE_PAR / 2 ? 'cieszy' : 'smuci'} />

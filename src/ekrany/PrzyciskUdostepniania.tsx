@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { zdarzenie } from '../gra/pomiar'
 import { udostepnij } from '../gra/udostepnij'
+import { T } from '../teksty'
 
 type Props = { tekst: string; className?: string }
 
@@ -20,7 +21,7 @@ export function PrzyciskUdostepniania({ tekst, className = '' }: Props) {
     <>
       {stan === 'recznie' && (
         <label className="text-lg">
-          Nie udało się skopiować. Zaznacz i skopiuj tekst:
+          {T.przyciskUdostepniania.nieUdaloSieSkopiowac}
           <textarea
             readOnly
             rows={4}
@@ -31,7 +32,7 @@ export function PrzyciskUdostepniania({ tekst, className = '' }: Props) {
         </label>
       )}
       <button type="button" onClick={klik} className={`przycisk min-h-16 text-2xl tytul ${className}`}>
-        <span aria-live="polite">{stan === 'skopiowano' ? 'Skopiowano! Wklej znajomym' : 'Udostępnij wynik'}</span>
+        <span aria-live="polite">{stan === 'skopiowano' ? T.przyciskUdostepniania.skopiowanoWklejZnajomym : T.przyciskUdostepniania.udostepnijWynik}</span>
       </button>
     </>
   )

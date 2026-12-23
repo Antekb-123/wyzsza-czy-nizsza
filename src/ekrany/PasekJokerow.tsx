@@ -1,4 +1,5 @@
 import type { Jokery } from '../gra/zasady'
+import { T } from '../teksty'
 
 type Props = { jokery: Jokery; aktywne: boolean; onPodpowiedz: () => void; onPomin: () => void }
 
@@ -20,13 +21,13 @@ export function PasekJokerow({ jokery, aktywne, onPodpowiedz, onPomin }: Props) 
   // Na telefonie widać same ikony, a nazwy czyta tylko czytnik ekranu.
   return (
     <div className="jokery flex">
-      {przycisk(jokery.podpowiedz, onPodpowiedz, '💡', 'Podpowiedź')}
-      {przycisk(jokery.pomin, onPomin, '⏭️', 'Pomiń')}
+      {przycisk(jokery.podpowiedz, onPodpowiedz, '💡', T.pasekJokerow.podpowiedz)}
+      {przycisk(jokery.pomin, onPomin, '⏭️', T.pasekJokerow.pomin)}
       {/* To nie przycisk: druga szansa włącza się sama. */}
-      <p title="Druga szansa" className={`joker ${jokery.szansa ? '' : 'opacity-40'}`}>
+      <p title={T.pasekJokerow.drugaSzansa} className={`joker ${jokery.szansa ? '' : 'opacity-40'}`}>
         <span aria-hidden="true">❤️</span>
-        <span className="joker-nazwa">Druga szansa</span>
-        <span className="sr-only">{jokery.szansa ? ': masz' : ': zużyta'}</span>
+        <span className="joker-nazwa">{T.pasekJokerow.drugaSzansa}</span>
+        <span className="sr-only">{jokery.szansa ? ': masz' : T.pasekJokerow.zuzyta}</span>
       </p>
     </div>
   )

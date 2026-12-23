@@ -16,7 +16,7 @@ const wczytaj = async () => (await runnerImport<Modul>(MODUL, { configFile: fals
 
 function styl(adresCzcionki: (nazwa: string) => string) {
   let css = readFileSync(STYL, 'utf8')
-  for (const [znak, nazwa] of Object.entries(CZCIONKI)) css = css.replace(znak, adresCzcionki(nazwa))
+  for (const [znak, nazwa] of Object.entries(CZCIONKI)) css = css.replaceAll(znak, adresCzcionki(nazwa))
   return css
 }
 
@@ -46,7 +46,7 @@ export function podstrony(adres: string): Plugin {
         if (!/^\/(auto|jak-grac)(\/|$)/.test(sciezka)) return next()
         if (sciezka === '/auto/styl.css') {
           res.setHeader('Content-Type', 'text/css')
-          return res.end(styl((n) => `/@fs${znajdz.resolve(`@fontsource/${n.startsWith('jersey') ? 'jersey-25' : 'barlow'}/files/${n}.woff2`)}`))
+          return res.end(styl((n) => encodeURI(`/@fs${znajdz.resolve(`@fontsource/${n.startsWith('jersey') ? 'jersey-25' : 'barlow'}/files/${n}.woff2`)}`)))
         }
         if (!sciezka.endsWith('/')) return res.writeHead(302, { Location: `${sciezka}/` }).end()
         const tresc = ((await server.ssrLoadModule(MODUL)) as Modul).podstrony('')[`${sciezka.slice(1)}index.html`]

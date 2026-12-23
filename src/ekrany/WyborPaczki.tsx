@@ -1,11 +1,12 @@
 import { PACZKI } from '../dane/paczki'
 import type { Paczka } from '../gra/typy'
+import { T } from '../teksty'
 
 type Props = { wybrana: Paczka; onWybor: (paczka: Paczka) => void }
 
 export function WyborPaczki({ wybrana, onWybor }: Props) {
   return (
-    <div role="group" aria-label="Paczka aut" className="flex flex-wrap gap-2">
+    <div role="group" aria-label={T.wyborPaczki.paczkaAut} className="flex flex-wrap gap-2">
       {PACZKI.map((p) => (
         <button
           key={p.id}

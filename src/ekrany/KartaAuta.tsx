@@ -4,6 +4,7 @@ import type { Auto } from '../gra/typy'
 import { szerokoscNapisu } from '../gra/litery'
 import { opisWersji } from '../gra/wersja'
 import { Kadr } from './Kadr'
+import { T } from '../teksty'
 
 type Props = {
   auto: Auto
@@ -36,10 +37,10 @@ export function KartaAuta({ auto, children, szerokosc, ukryjRok, szybko, stan }:
     >
       <div className="karta-foto">
         {zdjecie && <Kadr zdjecie={zdjecie} kadr={auto.kadr} onBlad={() => setBrakPliku(true)} />}
-        {stan && <span className={`karta-stempel wyskok tytul ${stan === 'dobrze' ? 'bg-dobrze' : 'bg-zle'}`}>{stan === 'dobrze' ? 'Dobrze!' : 'Pudło!'}</span>}
+        {stan && <span className={`karta-stempel wyskok tytul ${stan === 'dobrze' ? 'bg-dobrze' : 'bg-zle'}`}>{stan === 'dobrze' ? T.kartaAuta.dobrze : T.kartaAuta.pudlo}</span>}
         {zdjecie?.zrodlo === 'commons' && (
           <a href={zdjecie.link} target="_blank" rel="noreferrer" className="karta-autor">
-            fot. {zdjecie.autor}, {zdjecie.licencja}
+            {T.kartaAuta.fot} {zdjecie.autor}, {zdjecie.licencja}
           </a>
         )}
       </div>

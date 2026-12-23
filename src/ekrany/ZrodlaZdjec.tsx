@@ -1,4 +1,5 @@
 import { AUTA } from '../dane/paczki'
+import { T } from '../teksty'
 
 const ZDJECIA = AUTA.flatMap(({ id, marka, model, zdjecie }) => (zdjecie?.zrodlo === 'commons' ? [{ id, nazwa: `${marka} ${model}`, ...zdjecie }] : [])).sort(
   (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl', { numeric: true }),
@@ -9,12 +10,11 @@ export function ZrodlaZdjec({ onMenu }: { onMenu: () => void }) {
   return (
     <main className="panel mx-auto max-w-2xl p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
-        ‹ Menu
+        {T.zrodlaZdjec.menu}
       </button>
-      <h1 className="tytul mt-2 text-5xl leading-none sm:text-6xl">Źródła zdjęć</h1>
+      <h1 className="tytul mt-2 text-5xl leading-none sm:text-6xl">{T.zrodlaZdjec.zrodlaZdjec}</h1>
       <p className="mt-3 max-w-prose text-lg leading-snug">
-        Zdjęcia pochodzą z Wikimedia Commons i są na wolnych licencjach. Na potrzeby gry zostały zmniejszone, skompresowane i są przycinane do
-        kształtu karty. Te wersje są dostępne na takich samych licencjach jak oryginały. Autorzy zdjęć nie są związani z grą.
+        {T.zrodlaZdjec.zdjeciaPochodzaZWikimedia}
       </p>
       <ul className="mt-5 divide-y divide-powierzchnia">
         {ZDJECIA.map((z) => (
@@ -23,7 +23,7 @@ export function ZrodlaZdjec({ onMenu }: { onMenu: () => void }) {
               {z.nazwa}
             </a>
             <span className="block text-base wrap-anywhere text-przygaszony">
-              fot. {z.autor},{' '}
+              {T.zrodlaZdjec.fot} {z.autor},{' '}
               {z.licencjaLink ? (
                 <a href={z.licencjaLink} target="_blank" rel="noreferrer" className={LINK}>
                   {z.licencja}

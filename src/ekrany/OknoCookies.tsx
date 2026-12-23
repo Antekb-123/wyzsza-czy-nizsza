@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { czytajZgode, zapiszZgode } from '../gra/reklamy'
+import { T } from '../teksty'
 
 /** Pytanie o reklamy personalizowane. Oba przyciski są takie same, a zamknięcie okna znaczy „nie”. */
 export function OknoCookies({ onDecyzja, onPrywatnosc }: { onDecyzja: () => void; onPrywatnosc: () => void }) {
@@ -24,29 +25,29 @@ export function OknoCookies({ onDecyzja, onPrywatnosc }: { onDecyzja: () => void
       className="okno max-w-md! p-5"
     >
       <h2 id="cookies-tytul" className="text-3xl leading-none tytul">
-        Cookies i reklamy
+        {T.oknoCookies.cookiesIReklamy}
       </h2>
       <p className="mt-3 text-lg leading-snug">
-        Darmowa gra utrzymuje się z reklam. Czy dostawca reklam może używać cookies, żeby dobierać je do Twoich zainteresowań?
+        {T.oknoCookies.darmowaGraUtrzymujeSie}
       </p>
       <p className="mt-2 text-lg leading-snug">
-        Jeśli się nie zgodzisz, reklamy będą, ale bez cookies reklamowych i bez dopasowania. Gra działa tak samo. Zdanie zmienisz w każdej chwili w Profilu.
+        {T.oknoCookies.jesliSieNieZgodzisz}
       </p>
       {obecna && (
         <p className="mt-2 text-lg leading-snug">
-          Teraz: <strong className="text-akcent">{obecna.personalizowane ? 'zgoda' : 'brak zgody'}</strong>
+          {T.oknoCookies.teraz} <strong className="text-akcent">{obecna.personalizowane ? T.oknoCookies.zgoda : T.oknoCookies.brakZgody}</strong>
         </p>
       )}
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button type="button" onClick={() => wybierz(false)} className="przycisk przycisk-cyjan min-h-14 px-2 text-2xl leading-none tytul">
-          Nie zgadzam się
+          {T.oknoCookies.nieZgadzamSie}
         </button>
         <button type="button" onClick={() => wybierz(true)} className="przycisk przycisk-cyjan min-h-14 px-2 text-2xl leading-none tytul">
-          Zgadzam się
+          {T.oknoCookies.zgadzamSie}
         </button>
       </div>
       <button type="button" onClick={onPrywatnosc} className="mt-2 min-h-11 w-full cursor-pointer text-lg text-przygaszony underline underline-offset-4 hover:text-tekst">
-        Prywatność: szczegóły
+        {T.oknoCookies.prywatnoscSzczegoly}
       </button>
     </dialog>
   )

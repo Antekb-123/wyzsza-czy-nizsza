@@ -1,6 +1,7 @@
 import { KATEGORIE, type Tryb } from './kategorie'
 import type { Paczka } from './typy'
 import { wartosc } from './zasady'
+import { T } from '../teksty'
 
 const MIN_AUT = 12
 
@@ -11,7 +12,7 @@ export function dostepneTryby({ id, nazwa, auta }: Paczka): Tryb[] {
     // Każda paczka ma osobne rekordy. „Wszystkie” bez przedrostka, żeby zostały stare rekordy.
     id === 'wszystkie' ? { ...t, auta, pelnaNazwa: t.nazwa } : { ...t, auta, id: `${id}:${t.id}`, pelnaNazwa: `${nazwa}, ${t.nazwa}` }
   return [
-    tryb({ id: 'mix', nazwa: 'Mix', opis: 'Co rundę inna kategoria', kategorie }),
+    tryb({ id: 'mix', nazwa: T.tryby.mix, opis: T.tryby.coRundeInnaKategoria, kategorie }),
     ...kategorie.map((k) => tryb({ id: k.id, nazwa: k.nazwa, opis: k.opis, kategorie: [k] })),
   ]
 }
@@ -20,6 +21,6 @@ export function dostepneTryby({ id, nazwa, auta }: Paczka): Tryb[] {
 export const naCzas = (tryb: Tryb): Tryb => ({
   ...tryb,
   id: `czas:${tryb.id}`,
-  pelnaNazwa: `Na czas: ${tryb.pelnaNazwa}`,
+  pelnaNazwa: T.tryby.naCzas(tryb.pelnaNazwa),
   naCzas: true,
 })

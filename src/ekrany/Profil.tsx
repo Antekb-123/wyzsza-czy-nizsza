@@ -15,6 +15,7 @@ import { KodLicencji } from './KodLicencji'
 import { KopiaPostepow } from './KopiaPostepow'
 import { PanelTestowy } from './PanelTestowy'
 import { WyborPaczki } from './WyborPaczki'
+import { T } from '../teksty'
 
 type Props = { onReset: () => void; onZrodla: () => void; onOferta: () => void; onDokument: (ktory: Dokument) => void; onCookies: () => void; onZmiana: () => void; onMenu: () => void }
 
@@ -27,10 +28,10 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
   const kod = test ? czytajKod() : null
   const trudne = najtrudniejszeAuto(s)
   const liczby = [
-    ['Rozegrane gry', s.gry],
-    ['Dobre odpowiedzi', s.odpowiedzi ? `${Math.round((100 * s.dobre) / s.odpowiedzi)}%` : '–'],
-    ['Najdłuższa seria', ileDni(Math.max(s.najdluzszaSeria, czytajSerie(dzisiaj())))],
-    ['Spotkane auta', `${ileSpotkanych(s)}/${ILE_AUT}`],
+    [T.profil.rozegraneGry, s.gry],
+    [T.profil.dobreOdpowiedzi, s.odpowiedzi ? `${Math.round((100 * s.dobre) / s.odpowiedzi)}%` : '–'],
+    [T.profil.najdluzszaSeria, ileDni(Math.max(s.najdluzszaSeria, czytajSerie(dzisiaj())))],
+    [T.profil.spotkaneAuta, `${ileSpotkanych(s)}/${ILE_AUT}`],
   ]
   const wynik = (id: string) => czytajRekord(id) || '–'
 
@@ -38,9 +39,9 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
     <main className="panel mx-auto flex max-w-2xl flex-col gap-8 p-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div>
         <button type="button" onClick={onMenu} className="-ml-3 min-h-11 cursor-pointer px-3 text-xl font-semibold text-przygaszony hover:text-tekst">
-          ‹ Menu
+          {T.profil.menu}
         </button>
-        <h1 className="mt-2 text-5xl leading-none sm:text-6xl tytul">Profil</h1>
+        <h1 className="mt-2 text-5xl leading-none sm:text-6xl tytul">{T.profil.profil}</h1>
       </div>
 
       <section>
@@ -55,25 +56,25 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
         <p className="mt-5 text-xl leading-snug">
           {trudne ? (
             <>
-              Najczęściej mylisz się przy: <strong className="font-bold text-akcent">{trudne.nazwa}</strong> ({trudne.ile}×)
+              {T.profil.najczesciejMyliszSiePrzy} <strong className="font-bold text-akcent">{trudne.nazwa}</strong> ({trudne.ile}×)
             </>
           ) : (
-            'Nie masz jeszcze żadnej pomyłki.'
+            T.profil.nieMaszJeszczeZadnej
           )}
         </p>
       </section>
 
       <section>
-        <h2 className="text-3xl tytul">Najlepsze wyniki</h2>
+        <h2 className="text-3xl tytul">{T.profil.najlepszeWyniki}</h2>
         <div className="mt-3">
           <WyborPaczki wybrana={paczka} onWybor={setPaczka} />
         </div>
         <table className="mt-2 w-full text-xl tabular-nums">
           <thead className="text-lg text-przygaszony">
             <tr>
-              <th className="py-1 text-left font-semibold">Kategoria</th>
-              <th className="py-1 text-right font-semibold">Bez końca</th>
-              <th className="py-1 text-right font-semibold">Na czas</th>
+              <th className="py-1 text-left font-semibold">{T.profil.kategoria}</th>
+              <th className="py-1 text-right font-semibold">{T.profil.bezKonca}</th>
+              <th className="py-1 text-right font-semibold">{T.profil.naCzas}</th>
             </tr>
           </thead>
           <tbody>
@@ -85,7 +86,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
               </tr>
             ))}
             <tr className="border-t border-powierzchnia">
-              <th className="py-2 text-left font-semibold">Wyścig dnia</th>
+              <th className="py-2 text-left font-semibold">{T.profil.wyscigDnia}</th>
               <td colSpan={2} className="py-2 text-right text-2xl tytul">
                 {czytajRekord('dzien') ? `${czytajRekord('dzien')}/${ILE_PAR}` : '–'}
               </td>
@@ -96,7 +97,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
 
       <section>
         <h2 className="text-3xl tytul">
-          Osiągnięcia{' '}
+          {T.profil.osiagniecia}{' '}
           <span className="text-przygaszony tabular-nums">
             {ODZNAKI.filter((o) => s.odznaki.includes(o.id)).length}/{ODZNAKI.length}
           </span>
@@ -112,7 +113,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
                 <p className="flex-1 text-lg leading-tight">
                   <strong className="block text-2xl leading-tight tytul">{o.nazwa}</strong>
                   {o.opis}
-                  <span className="sr-only">{zdobyta ? ' (zdobyte)' : ' (zablokowane)'}</span>
+                  <span className="sr-only"> {zdobyta ? T.profil.zdobyte : T.profil.zablokowane}</span>
                 </p>
                 {!zdobyta && o.cel > 1 && (
                   <span className="shrink-0 text-lg tabular-nums">
@@ -127,17 +128,17 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
 
       {test && (
         <section>
-          <h2 className="text-3xl tytul">Wersja gry</h2>
+          <h2 className="text-3xl tytul">{T.profil.wersjaGry}</h2>
           {kod ? (
             <>
-              <p className="mt-1 mb-4 text-xl leading-snug">Bez limitu. Tym kodem odblokujesz grę na innym urządzeniu:</p>
+              <p className="mt-1 mb-4 text-xl leading-snug">{T.profil.bezLimituTymKodem}</p>
               <KodLicencji kod={kod} />
             </>
           ) : (
             <>
-              <p className="mt-1 text-xl leading-snug">Darmowa</p>
+              <p className="mt-1 text-xl leading-snug">{T.profil.darmowa}</p>
               <button type="button" onClick={onOferta} className="przycisk przycisk-roz mt-3 min-h-14 w-[calc(100%-8px)] px-3 text-2xl tytul">
-                Bez limitu albo mam kod
+                {T.profil.bezLimituAlboMam}
               </button>
             </>
           )}
@@ -147,7 +148,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
       <KopiaPostepow />
 
       <section>
-        <h2 className="text-3xl tytul">Ustawienia</h2>
+        <h2 className="text-3xl tytul">{T.profil.ustawienia}</h2>
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-xl">
           <input
             type="checkbox"
@@ -158,11 +159,11 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
             }}
             className="size-6 accent-akcent"
           />
-          Efekt starego monitora (linie na tle)
+          {T.profil.efektStaregoMonitoraLinie}
         </label>
         {czyReklamy() && (
           <button type="button" onClick={onCookies} className="przycisk przycisk-ciemny mt-3 min-h-12 px-4 text-xl tytul">
-            Cookies i reklamy
+            {T.profil.cookiesIReklamy}
           </button>
         )}
         {import.meta.env.DEV && !test && (
@@ -186,20 +187,20 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
         <p className="-mb-6 flex flex-wrap justify-center gap-x-2">
           {(['regulamin', 'prywatnosc'] as const).map((d) => (
             <button key={d} type="button" onClick={() => onDokument(d)} className="min-h-12 cursor-pointer px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
-              {d === 'regulamin' ? 'Regulamin' : 'Prywatność'}
+              {d === 'regulamin' ? T.profil.regulamin : T.profil.prywatnosc}
             </button>
           ))}
         </p>
       )}
       <button type="button" onClick={onZrodla} className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
-        Źródła zdjęć
+        {T.profil.zrodlaZdjec}
       </button>
       <button
         type="button"
         onClick={() => pytanie.current?.showModal()}
         className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-zle hover:text-tekst"
       >
-        Resetuj postępy
+        {T.profil.resetujPostepy}
       </button>
       <dialog
         ref={pytanie}
@@ -207,14 +208,14 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
         className="m-auto w-[min(24rem,calc(100%-2.5rem))] bg-powierzchnia p-6 text-tekst backdrop:bg-black/70"
       >
         <h2 id="reset-tytul" className="text-3xl tytul">
-          Skasować postępy?
+          {T.profil.skasowacPostepy}
         </h2>
         <p className="mt-2 text-xl leading-snug">
-          Znikną statystyki, rekordy, osiągnięcia, seria dni, archiwum i garaż. Tego nie da się cofnąć. Dzisiejszy Wyścig dnia zostanie taki, jaki jest.
+          {T.profil.zniknaStatystykiRekordyOsiagniecia}
         </p>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button type="button" autoFocus onClick={() => pytanie.current?.close()} className="przycisk przycisk-cyjan min-h-14 text-2xl tytul">
-            Zostaw
+            {T.profil.zostaw}
           </button>
           <button
             type="button"
@@ -224,7 +225,7 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
             }}
             className="przycisk min-h-14 przycisk-czerwony text-2xl tytul"
           >
-            Skasuj
+            {T.profil.skasuj}
           </button>
         </div>
       </dialog>
