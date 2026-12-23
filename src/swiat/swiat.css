@@ -93,6 +93,7 @@
   /* Przewijane ekrany na telefonie: maskotka czeka pod tablicą, żeby nie zasłaniać listy. */
   @media (max-width: 639px) {
     .maskotka {
+      position: absolute; /* przewija się razem z ekranem, więc nie zasłania przycisków */
       width: clamp(3.25rem, 9dvh, 5rem);
     }
     .panel .maskotka {
