@@ -1,5 +1,6 @@
 // Same zasady gry, bez wyglądu. Żadna funkcja tutaj nie wie nic o ekranie.
 import type { Kategoria } from './kategorie'
+import { CZYTANIE, NA_PREMIE } from './limit'
 import type { Auto, Odpowiedz, PoleLiczbowe } from './typy'
 
 export type Runda = {
@@ -12,7 +13,8 @@ export type Runda = {
 export type Jokery = { podpowiedz: boolean; pomin: boolean; szansa: boolean }
 
 // Jedna odpowiedź w wyścigu dnia. `wybor` null = za wolno, `czas` w milisekundach (brak = gra bez limitu albo sprzed jego wprowadzenia).
-export type Przejazd = { wybor: Odpowiedz | null; dobrze: boolean; czas?: number }
+// `premia` zapisujemy razem z odpowiedzią, żeby zmiana progu nie zmieniała dawnych wyników.
+export type Przejazd = { wybor: Odpowiedz | null; dobrze: boolean; czas?: number; premia?: boolean }
 
 export type Gra = Runda & {
   kategorie: Kategoria[] // z czego losujemy (w zwykłym trybie tylko jedna)
@@ -193,15 +195,21 @@ export function zaWolno(gra: Gra, czas: number): Gra {
   return gra.faza === 'pytanie' ? { ...gra, faza: 'odliczanie', zaWolno: true, czas } : gra
 }
 
-const PREMIA_PONIZEJ = 3_000
-/** Premia w wyścigu dnia: dobra odpowiedź w mniej niż 3 sekundy. Samo szybkie klikanie nic nie daje. */
-export const czyPremia = ({ dobrze, czas }: Przejazd) => dobrze && czas !== undefined && czas < PREMIA_PONIZEJ
+/** Zapis odpowiedzi. Premia jest za dobrą odpowiedź w mniej niż 4 sekundy od pokazania pary. Samo szybkie klikanie nic nie daje. */
+export const przejazd = (wybor: Odpowiedz | null, dobrze: boolean, czas: number | null): Przejazd => ({
+  wybor,
+  dobrze,
+  ...(czas !== null && { czas, premia: dobrze && czas < NA_PREMIE - CZYTANIE }), // `czas` liczy się od końca czytania
+})
+
+const DAWNA_PREMIA = 3_000 // do 25 grudnia 2026 próg liczył się od zielonego, a premii nie zapisywaliśmy
+export const czyPremia = ({ dobrze, czas, premia }: Przejazd) => premia ?? (dobrze && czas !== undefined && czas < DAWNA_PREMIA)
 
 /** Koniec odliczania: sprawdzamy odpowiedź. */
 export function ujawnij(gra: Gra): Gra {
   if (gra.faza !== 'odliczanie') return gra
   const dobrze = gra.wybor !== null && czyTrafi(gra, gra.wybor)
-  if (gra.rundy) gra = { ...gra, przebieg: [...gra.przebieg, { wybor: gra.wybor, dobrze, ...(gra.czas !== null && { czas: gra.czas }) }] }
+  if (gra.rundy) gra = { ...gra, przebieg: [...gra.przebieg, przejazd(gra.wybor, dobrze, gra.czas)] }
   if (dobrze) {
     const punkty = gra.punkty + 1
     const wszystkieJokery = gra.jokery !== null && Object.values(gra.jokery).every(Boolean)

@@ -4,6 +4,7 @@ import type { Gra } from './zasady'
 
 export const CZYTANIE = 3_000 // na przeczytanie pytania, zanim ruszy czas; wtedy zapalają się światła
 export const LIMIT = 10_000
+export const NA_PREMIE = 4_000 // od pokazania pary, razem z czytaniem: światła i sekunda po zielonym
 const LIMIT_PO_15 = 6_000 // gra bez końca przyspiesza od 15. i od 30. punktu
 const LIMIT_PO_30 = 5_000
 const ZA_PODPOWIEDZ = 3_000

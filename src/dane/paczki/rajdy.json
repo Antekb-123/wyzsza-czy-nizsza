@@ -341,7 +341,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"nissan-pulsar-gti-r.webp","autor":"OSX","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:1990-1994_Nissan_Pulsar_(N14)_GTI-R_3-door_hatchback_01.jpg","proporcje":1.9,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 51.1, "zoom": 0.98},
-      "do_sprawdzenia": []
+      "do_sprawdzenia": ["przyspieszenie"]
     },
     {
       "id": "hyundai-i20-n",
