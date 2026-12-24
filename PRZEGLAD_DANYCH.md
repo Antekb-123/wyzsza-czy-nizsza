@@ -2,6 +2,25 @@
 
 Gdy potwierdzisz wartość, popraw ją przy aucie w `src/dane/paczki` i usuń nazwę pola z `do_sprawdzenia`.
 
+## 0. Sprawdzone w źródłach 25 grudnia 2026
+
+Wartość jest potwierdzona, gdy każdy odczytany katalog podaje to samo (różnica do 2%). Źródła to głównie auto-data.net i ultimatespecs.com. Część wartości potwierdza tylko jeden z nich.
+
+| Auto | Co | Było | Jest | Źródła |
+|---|---|---|---|---|
+| **Łada Niva** | Moc (KM) | 80 | 76 | [Wikipedia](https://en.wikipedia.org/wiki/VAZ-2121) (w tabeli obok ma 80), [Ultimate Specs](https://www.ultimatespecs.com/pl/samochody-dane-techniczne/Lada/667/Lada-Niva-16.html) |
+| **Dacia Spring** | Prędkość (km/h) | 130 | 125 | [broszura Dacia Polska](https://cdn.group.renault.com/dac/pl/pdf/broszury/spring-brochure.pdf) |
+| **Dacia Sandero** | 0–100 (s) | 9,7 | 9,7 | [ADAC](https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/sandero/3generation-facelift/347804/), [Dacia Finlandia](https://www.dacia.fi/mallisto/sandero/tekniset-tiedot-sandero/) |
+| **Jaguar E-Type** | Moc (KM) | 269 | 269 | [Wikipedia](https://en.wikipedia.org/wiki/Jaguar_xke): 265 bhp, 198 kW, czyli 269 KM. To moc brutto. |
+| **DeLorean DMC-12** | 0–100 (s) | 8,8 | poza grą | Fabryka 8,8 (do 60 mph), [testy](https://www.0-60specs.com/delorean/dmc-12-0-60-times) 9,5–10,5, [auto-data](https://www.auto-data.net/en/de-lorean-dmc-12-2.9-v6-132hp-1724) 9,4. |
+| **Nissan Pulsar GTI-R** | 0–100 (s) | 5,4 | poza grą | [Evo](https://www.evo.co.uk/nissan/207735/used-nissan-sunny-gti-r-1990-1994-review-and-specs-of-the-unknown-rally-special) podaje i 5,4, i 6,4. |
+| **Toyota Corolla** | 0–100 (s) | 9,1 | 9,2 | auto-data, Ultimate Specs |
+| **Volkswagen Polo VI** | Masa (kg) | 1105 | 1132 | auto-data (1132), Ultimate Specs (1133) |
+| **Volkswagen Golf I GTI** | 0–100 (s) | 9,2 | 9,1 | auto-data (9,0), Ultimate Specs (9,1) |
+| **Škoda Kodiaq RS** | Masa (kg) | 1780 | 1784 | auto-data |
+
+W części 3 potwierdzonych jest razem 40 wartości. Gra już ich używa, więc zniknęły z tamtej listy.
+
 ## 1. Podejrzane wartości, których gra **już używa**
 
 Znalezione przez porównanie mocy z pojemnością, przyspieszenia z mocą i masą oraz prędkości z mocą, a potem przejrzane. Uwagi bez linku są z mojej wiedzy, nie ze źródła.
@@ -15,12 +34,6 @@ Znalezione przez porównanie mocy z pojemnością, przyspieszenia z mocą i mas�
 | **Ferrari F40** | 2.9 V8 twin-turbo | Masa (kg) | 1254 | Na sucho podaje się ok. 1100 kg, więc to pewnie masa z płynami. | |
 | **Lamborghini Murciélago** | 6.2 V12 | Masa (kg) | 1841 | Cięższe o ponad 260 kg od Diablo i Aventadora. Tamte mają zapewne masę na sucho, a to z płynami. | |
 | **McLaren F1** | 6.1 V12 | Masa (kg) | 1138 | To masa na sucho, a McLaren P1 (1490 kg) ma raczej masę z płynami. | |
-| **Jaguar E-Type** | 3.8 | Moc (KM) | 269 | 269 KM to moc brutto, mierzona starą metodą. Według dzisiejszej metody byłoby wyraźnie mniej. | |
-| **DeLorean DMC-12** | 2.8 V6 | 0–100 (s) | 8,8 | 8,8 s to wynik fabryczny. Testy wersji z USA dawały ok. 10 s. | |
-| **Dacia Spring** | Essential | Prędkość (km/h) | 130 | Możliwe, że wszystkie wersje mają ograniczenie do 125 km/h. | |
-| **Dacia Sandero** | TCe Essential | 0–100 (s) | 9,7 | 100 KM i 9,7 s, a Citroën C3 z tą samą mocą ma 10,6 s. | |
-| **Łada Niva** | 1.6 4x4 | Moc (KM) | 80 | Dla silnika 1.6 spotyka się wartości od 73 do 80 KM, zależnie od normy. | |
-| **Nissan Pulsar GTI-R** | 2.0 Turbo | 0–100 (s) | 5,4 | Dane z jednego źródła. | |
 
 **Masa na sucho czy z płynami?** Przy supersamochodach producenci podają raz jedną, raz drugą, a różnica to nawet 100–200 kg. Najlepiej wybrać jedną i trzymać się jej wszędzie. **Do tego czasu gra nie pyta o masę supersamochodów.** Pytania włączysz z powrotem w `src/gra/zasady.ts`, zmieniając `PYTAJ_O_MASE_SUPERSAMOCHODOW` na `true`.
 
@@ -35,7 +48,7 @@ Znalezione przez porównanie mocy z pojemnością, przyspieszenia z mocą i mas�
 | Mazda RX-8 | 1.3 Wankel | Moc (KM) | 231 | Bardzo dużo jak na 1,3 l, ale to silnik Wankla, więc pojemności nie da się porównać wprost. |
 | Ford Model T | 2.9 | Moc (KM) | 20 | Bardzo mało jak na 2,9 l, ale to auto z 1908 roku. |
 
-## 3. Pola oznaczone `do_sprawdzenia` (156 aut, 233 wartości)
+## 3. Pola oznaczone `do_sprawdzenia` (134 aut, 195 wartości)
 
 Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej wartości nie trzeba sprawdzać.
 
@@ -43,10 +56,7 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 
 | Auto | Wersja | Moc (KM) | 0–100 (s) | Prędkość (km/h) | Masa (kg) | Rok |
 |---|---|---|---|---|---|---|
-| **Fiat Grande Panda** | 1.2 Hybrid Pop |  | 10,0 | 160 |  |  |
 | **Fiat Seicento** | 1.1 | 54 | 13,8 |  |  |  |
-| **Fiat Cinquecento Sporting** | 1.1 |  | 13,8 |  |  |  |
-| **Fiat Multipla** | 1.6 16V |  | 12,6 | 170 |  |  |
 | **Dacia Spring** | Essential |  |  |  |  | 2020 |
 | **Dacia Logan I** | 1.4 MPI |  |  |  | 975 |  |
 | **Škoda Scala** | 1.0 TSI |  |  |  | 1192 |  |
@@ -55,64 +65,46 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **Škoda Superb IV** | 1.5 TSI mHEV |  |  |  | 1590 |  |
 | **Škoda Kodiaq II** | 1.5 TSI mHEV |  |  |  | 1682 |  |
 | **Škoda Octavia I RS** | 1.8 Turbo |  |  |  |  | 2000 |
-| **Škoda Kodiaq RS** | 2.0 TSI 4x4 |  |  | 231 | 1780 |  |
-| **Toyota Corolla** | 1.8 Hybrid Hatchback |  | 9,1 |  |  |  |
-| **Volkswagen Polo VI** | 1.0 MPI Pure |  |  |  | 1105 |  |
 | **Volkswagen up! GTI** | 1.0 TSI |  |  |  |  | 2018 |
 | **Citroën C3 IV** | Turbo YOU |  |  |  |  | 2023 |
 | **MG MG3** | 1.5 Standard |  |  |  | 1285 |  |
-| **Suzuki Swift** | 1.2 Mild Hybrid | 82 |  |  | 949 |  |
-| **Honda Jazz** | e:HEV Elegance |  | 9,4 |  | 1228 |  |
-| **Honda Civic XI** | 2.0 e:HEV Elegance |  | 7,8 |  | 1517 |  |
+| **Suzuki Swift** | 1.2 Mild Hybrid |  |  |  | 949 |  |
+| **Honda Jazz** | e:HEV Elegance |  |  |  | 1228 |  |
+| **Honda Civic XI** | 2.0 e:HEV Elegance |  |  |  | 1517 |  |
 | **Alfa Romeo Junior** | 1.2 Ibrida |  |  |  | 1305 |  |
 | **Mercedes-Benz Klasa C** | C 200 sedan po liftingu |  |  |  | 1650 |  |
-| **Ford Focus I** | 1.6 16V |  |  |  | 1077 |  |
-| **Daewoo Tico** | 0.8 |  | 17,0 | 143 | 640 | 1991 |
-| **Daewoo Lanos** | 1.5 8V |  | 12,5 |  | 1010 |  |
-| **Nissan Leaf I** | 24 kWh |  | 11,9 |  | 1521 |  |
-| **BMW i3** | 60 Ah |  |  |  | 1195 |  |
-| **Tesla Model S** | Plaid |  |  | 322 |  |  |
+| **Daewoo Lanos** | 1.5 8V |  |  |  | 1010 |  |
+| **Nissan Leaf I** | 24 kWh |  |  |  | 1521 |  |
 | **Polski Fiat 125p** | 1300 |  |  | 140 |  |  |
 | **FSO Polonez** | 1500 | 82 |  | 150 |  |  |
 | **FSO Syrena 105** | 0.8 dwusuw |  |  |  | 950 |  |
 | **Trabant 601** | 0.6 dwusuw | 26 |  | 100 |  |  |
 | **Wartburg 353 W** | 1.0 dwusuw |  |  |  |  | 1975 |
-| **Łada 2101** | 1.2 | 62 |  |  |  |  |
-| **Škoda 120 L** | 1.2 |  |  | 140 | 885 |  |
+| **Škoda 120 L** | 1.2 |  |  | 140 |  |  |
 | **Volkswagen Garbus** | 1200 Export |  |  |  |  | 1954 |
-| **Volkswagen Golf I GTI** | 1.6 |  | 9,2 | 182 |  |  |
 | **Citroën 2CV** | Type A |  |  |  | 495 |  |
 | **Citroën DS** | 19 |  |  |  | 1215 |  |
 | **Ford Model T** | 2.9 |  |  | 68 | 540 |  |
 | **Mercedes-Benz 300 SL** | Gullwing |  |  | 260 |  |  |
-| **Mercedes-Benz 190 E Evolution II** | 2.5-16 |  |  |  | 1340 |  |
 | **Lamborghini Miura** | P400 |  |  | 280 |  |  |
-| **Lamborghini Countach** | LP400 |  |  | 300 | 1065 |  |
-| **BMW M1** | 3.5 |  |  | 262 |  |  |
-| **Peugeot 205 GTI** | 1.9 |  | 7,8 |  |  |  |
+| **Lamborghini Countach** | LP400 |  |  | 300 |  |  |
 | **Ford Sierra RS Cosworth** | 2.0 Turbo |  | 6,5 |  |  |  |
-| **BMW M3 E30** | 2.3 |  | 6,7 |  |  |  |
 | **Opel Calibra Turbo** | 2.0 4x4 |  |  |  | 1400 |  |
 | **Volkswagen Golf VIII R** | 2.0 TSI po liftingu |  |  |  | 1548 |  |
-| **Volkswagen Golf IV R32** | 3.2 VR6 |  |  |  | 1477 |  |
 | **BMW M5 E60** | 5.0 V10 |  |  |  | 1755 |  |
 | **Mercedes-AMG A 45 S** | 4MATIC+ |  |  |  | 1635 |  |
 | **Audi RS 2 Avant** | 2.2 Turbo |  | 5,4 |  |  |  |
-| **Audi RS 5** | 2.9 V6 PHEV |  |  | 285 | 2355 |  |
+| **Audi RS 5** | 2.9 V6 PHEV |  |  | 285 |  |  |
 | **Audi RS 6 Avant** | C8, 4.0 V8 |  |  |  | 2075 |  |
 | **Honda Civic Type R EP3** | 2.0 |  |  |  | 1204 |  |
 | **Honda Civic Type R FK8** | 2.0 Turbo |  | 5,7 |  |  |  |
-| **Honda NSX** | 3.0 V6 |  | 5,9 |  |  |  |
 | **Nissan GT-R** | 3.8 V6 |  | 3,6 |  |  |  |
-| **Ford Focus RS** | Mk3 |  |  |  | 1524 |  |
 | **Ford Mustang GT** | 5.0 V8 Fastback, manual |  | 5,3 |  |  |  |
 | **Hyundai Ioniq 5 N** | AWD |  |  |  | 2200 |  |
 | **Kia Stinger GT** | 3.3 V6 |  | 4,9 |  |  |  |
 | **Cupra Formentor VZ5** | 2.5 TSI |  |  |  | 1683 |  |
 | **Alfa Romeo 4C** | 1.75 Turbo |  |  |  | 920 |  |
 | **Porsche Boxster** | 986, 2.5 |  |  |  | 1250 |  |
-| **Porsche Macan** | elektryczny, tylny napęd |  |  |  | 2220 |  |
-| **Porsche 959** | 2.8 biturbo |  |  | 315 |  |  |
 | **Lexus LFA** | 4.8 V10 |  |  |  | 1480 |  |
 | **Ferrari Testarossa** | 4.9 V12 |  |  |  | 1506 |  |
 | **Ferrari F355** | 3.5 V8 |  |  |  | 1350 |  |
@@ -127,14 +119,12 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **McLaren F1** | 6.1 V12 |  |  | 386 |  |  |
 | **Bugatti EB110 GT** | 3.5 V12 |  | 3,5 |  |  |  |
 | **Bugatti Chiron** | 8.0 W16 |  | 2,4 |  |  |  |
-| **Bugatti Tourbillon** | 8.3 V16 hybryda |  |  | 445 |  |  |
 | **Rimac Nevera** | elektryczna |  | 1,9 |  |  |  |
 | **Ferrari 296 GTB** | 3.0 V6 hybryda |  |  |  | 1470 |  |
 | **Ferrari 812 Superfast** | 6.5 V12 |  |  |  | 1744 |  |
 | **Maserati MC20** | 3.0 V6 |  |  |  | 1475 |  |
 | **Volkswagen Golf IV** | 1.9 TDI |  | 12,6 | 180 | 1190 |  |
-| **Volkswagen Passat B5** | 1.9 TDI po liftingu |  | 9,9 | 208 | 1395 |  |
-| **Audi A4 B6** | 1.9 TDI |  |  | 212 |  |  |
+| **Volkswagen Passat B5** | 1.9 TDI po liftingu |  |  |  | 1395 |  |
 | **Opel Astra G** | 1.6 16V |  | 11,5 | 188 | 1110 |  |
 | **Opel Corsa C** | 1.2 16V |  | 13,0 | 170 | 980 |  |
 | **Škoda Fabia I** | 1.4 16V |  | 13,0 |  |  |  |
@@ -155,7 +145,7 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **Toyota 2000GT** | 2.0 |  | 8,6 | 220 |  |  |
 | **Datsun 240Z** | 2.4 |  |  | 201 |  |  |
 | **Alpine A110** | 1600 S | 138 |  | 215 |  |  |
-| **DeLorean DMC-12** | 2.8 V6 |  |  | 200 |  |  |
+| **DeLorean DMC-12** | 2.8 V6 |  | 8,8 | 200 |  |  |
 | **Aston Martin DB5** | 4.0 |  | 8,0 |  |  |  |
 | **Fiat Nuova 500** | 0.5 |  |  | 85 |  |  |
 | **Land Rover Range Rover** | 3.5 V8 | 135 |  | 156 | 1724 |  |
@@ -218,4 +208,5 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **Opel Ascona 400** | 2.4 16V |  |  | 200 |  |  |
 | **Lancia Fulvia Coupé** | 1.6 HF |  |  | 180 | 850 |  |
 | **Mitsubishi Pajero Evolution** | 3.5 V6 | 280 |  |  |  |  |
+| **Nissan Pulsar GTI-R** | 2.0 Turbo |  | 5,4 |  |  |  |
 | **Hyundai i20 N** | 1.6 Turbo |  | 6,2 |  |  |  |

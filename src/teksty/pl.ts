@@ -35,7 +35,7 @@ export const pl = {
     tytul: 'Jak grać',
     zasady: [
       ['Zasady', 'Widzisz dwa auta, ale wartość tylko jednego z nich. Zgadnij, czy drugie ma więcej, czy mniej, np. koni mechanicznych.'],
-      ['Wyścig dnia', '15 par, te same dla wszystkich graczy i jedna próba dziennie. Przy każdej parze masz 3 sekundy na przeczytanie pytania, a od zielonego światła 10 sekund na odpowiedź. Możesz odpowiedzieć już wcześniej. Dobra odpowiedź to punkt, a dobra przed zielonym albo w mniej niż 3 sekundy po nim daje jeszcze ⚡ +1. Pomyłka nie kończy jazdy, zawsze dojeżdżasz do mety.'],
+      ['Wyścig dnia', '15 par, te same dla wszystkich graczy i jedna próba dziennie. Przy każdej parze masz 3 sekundy na przeczytanie pytania, a od zielonego światła 10 sekund na odpowiedź. Możesz odpowiedzieć już wcześniej. Dobra odpowiedź to punkt, a dobra przed zielonym albo w mniej niż sekundę po nim daje jeszcze ⚡ +1. Pomyłka nie kończy jazdy, zawsze dojeżdżasz do mety.'],
       ['Gra bez końca', 'Grasz do pierwszej pomyłki, a pary robią się coraz trudniejsze. Po 3 sekundach na przeczytanie pytania masz 10 sekund na odpowiedź, od 15 punktów 6, a od 30 punktów 5. Limit wyłączysz w Profilu („Tryb spokojny”). Masz trzy jokery, każdy na raz: Podpowiedź pokazuje przedział i dodaje 3 sekundy, Pomiń zmienia auto, a Druga szansa sama ratuje Cię po pomyłce.'],
       ['Na czas', 'Masz 60 sekund. Każda pomyłka zabiera 5 sekund.'],
     ] as [tytul: string, tekst: string][],

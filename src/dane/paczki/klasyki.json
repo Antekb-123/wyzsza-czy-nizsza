@@ -220,7 +220,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"delorean-dmc-12.webp","autor":"LSDSL","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Delorean_dmc12_front.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 48.1, "y": 42.2, "zoom": 1.09},
-      "do_sprawdzenia": ["vmax"],
+      "do_sprawdzenia": ["vmax", "przyspieszenie"],
       "ciekawostka": "Zagrał wehikuł czasu w filmie „Powrót do przyszłości”."
     },
     {

@@ -5,7 +5,7 @@ import { wczytajZawczasu } from '../efekty/zdjecia'
 import { malyRuch, zPrzejsciem } from '../efekty/ruch'
 import { zanotujAuta, zanotujOdpowiedz } from '../gra/statystyki'
 import type { Odpowiedz } from '../gra/typy'
-import { czyPremia, czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, type Przejazd, ujawnij, uzyjPodpowiedzi, wartosc, zaWolno } from '../gra/zasady'
+import { czyPremia, czyTrafi, dalej, type Gra, koniecCzasu, odpowiedz, pomin, przejazd, type Przejazd, ujawnij, uzyjPodpowiedzi, wartosc, zaWolno } from '../gra/zasady'
 import { CZYTANIE, limitCzasu, startPary, zapiszStart } from '../gra/limit'
 import { premieZ } from '../gra/dzien'
 import { szerokoscNapisu } from '../gra/litery'
@@ -176,7 +176,7 @@ export function EkranGry({ nowa, rekord, spokojny = false, wyscig, zIlu, onPierw
     zanotujOdpowiedz(prawe.id, dobrze)
     if (!zaczeta.current) onPierwsza?.()
     zaczeta.current = true
-    onOdpowiedz?.([...gra.przebieg, { wybor, dobrze, ...(czas !== null && { czas }) }])
+    onOdpowiedz?.([...gra.przebieg, przejazd(wybor, dobrze, czas)])
   }
   const koniecPary = () => {
     if (faza !== 'pytanie' || limit === null || odpowiedziana.current === prawe.id) return
