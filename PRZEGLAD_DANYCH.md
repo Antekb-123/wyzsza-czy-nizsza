@@ -18,8 +18,22 @@ Wartość jest potwierdzona, gdy każdy odczytany katalog podaje to samo (różn
 | **Volkswagen Polo VI** | Masa (kg) | 1105 | 1132 | auto-data (1132), Ultimate Specs (1133) |
 | **Volkswagen Golf I GTI** | 0–100 (s) | 9,2 | 9,1 | auto-data (9,0), Ultimate Specs (9,1) |
 | **Škoda Kodiaq RS** | Masa (kg) | 1780 | 1784 | auto-data |
+| **BMW M5 E60** | Masa (kg) | 1755 | 1780 | auto-data |
+| **Honda Civic Type R FK8** | 0–100 (s) | 5,7 | 5,8 | auto-data |
+| **Volkswagen Golf IV** | Masa (kg) | 1190 | 1200 | auto-data |
+| **Opel Astra G** | Masa (kg) | 1110 | 1115 | auto-data |
+| **Honda Civic VIII** | Prędkość (km/h) | 205 | 207 | auto-data |
+| **BMW 2002 Turbo** | 0–100 (s) | 7,0 | 6,9 | auto-data |
+| **Range Rover** | Prędkość (km/h) | 156 | 155 | Ultimate Specs |
+| **Ferrari 288 GTO** | 0–100 (s) | 5,0 | 4,9 | auto-data |
+| **BMW 507** | Prędkość (km/h) | 200 | 196 | Ultimate Specs |
+| **BMW 507** | 0–100 (s) | 11,0 | 11,1 | Ultimate Specs |
+| **Audi Sport quattro** | Prędkość (km/h) | 250 | 248 | auto-data |
+| **Ford RS200** | Prędkość (km/h) | 230 | 229 | Ultimate Specs |
+| **Škoda Favorit** | Prędkość (km/h) | 150 | 152 | auto-data |
+| **Łada 2107** | Masa (kg) | 1030 | 1035 | auto-data |
 
-W części 3 potwierdzonych jest razem 40 wartości. Gra już ich używa, więc zniknęły z tamtej listy.
+Potwierdzonych jest razem 117 wartości. Gra już ich używa, więc zniknęły z tamtej listy.
 
 ## 1. Podejrzane wartości, których gra **już używa**
 
@@ -48,7 +62,7 @@ Znalezione przez porównanie mocy z pojemnością, przyspieszenia z mocą i mas�
 | Mazda RX-8 | 1.3 Wankel | Moc (KM) | 231 | Bardzo dużo jak na 1,3 l, ale to silnik Wankla, więc pojemności nie da się porównać wprost. |
 | Ford Model T | 2.9 | Moc (KM) | 20 | Bardzo mało jak na 2,9 l, ale to auto z 1908 roku. |
 
-## 3. Pola oznaczone `do_sprawdzenia` (134 aut, 195 wartości)
+## 3. Pola oznaczone `do_sprawdzenia` (94 aut, 118 wartości)
 
 Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej wartości nie trzeba sprawdzać.
 
@@ -57,14 +71,12 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | Auto | Wersja | Moc (KM) | 0–100 (s) | Prędkość (km/h) | Masa (kg) | Rok |
 |---|---|---|---|---|---|---|
 | **Fiat Seicento** | 1.1 | 54 | 13,8 |  |  |  |
-| **Dacia Spring** | Essential |  |  |  |  | 2020 |
 | **Dacia Logan I** | 1.4 MPI |  |  |  | 975 |  |
 | **Škoda Scala** | 1.0 TSI |  |  |  | 1192 |  |
 | **Škoda Kamiq** | 1.0 TSI |  |  |  | 1216 |  |
 | **Škoda Karoq** | 1.0 TSI |  |  |  | 1315 |  |
 | **Škoda Superb IV** | 1.5 TSI mHEV |  |  |  | 1590 |  |
 | **Škoda Kodiaq II** | 1.5 TSI mHEV |  |  |  | 1682 |  |
-| **Škoda Octavia I RS** | 1.8 Turbo |  |  |  |  | 2000 |
 | **Volkswagen up! GTI** | 1.0 TSI |  |  |  |  | 2018 |
 | **Citroën C3 IV** | Turbo YOU |  |  |  |  | 2023 |
 | **MG MG3** | 1.5 Standard |  |  |  | 1285 |  |
@@ -78,80 +90,62 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **Polski Fiat 125p** | 1300 |  |  | 140 |  |  |
 | **FSO Polonez** | 1500 | 82 |  | 150 |  |  |
 | **FSO Syrena 105** | 0.8 dwusuw |  |  |  | 950 |  |
-| **Trabant 601** | 0.6 dwusuw | 26 |  | 100 |  |  |
+| **Trabant 601** | 0.6 dwusuw | 26 |  |  |  |  |
 | **Wartburg 353 W** | 1.0 dwusuw |  |  |  |  | 1975 |
 | **Škoda 120 L** | 1.2 |  |  | 140 |  |  |
 | **Volkswagen Garbus** | 1200 Export |  |  |  |  | 1954 |
 | **Citroën 2CV** | Type A |  |  |  | 495 |  |
 | **Citroën DS** | 19 |  |  |  | 1215 |  |
-| **Ford Model T** | 2.9 |  |  | 68 | 540 |  |
-| **Mercedes-Benz 300 SL** | Gullwing |  |  | 260 |  |  |
+| **Ford Model T** | 2.9 |  |  |  | 540 |  |
 | **Lamborghini Miura** | P400 |  |  | 280 |  |  |
 | **Lamborghini Countach** | LP400 |  |  | 300 |  |  |
 | **Ford Sierra RS Cosworth** | 2.0 Turbo |  | 6,5 |  |  |  |
 | **Opel Calibra Turbo** | 2.0 4x4 |  |  |  | 1400 |  |
 | **Volkswagen Golf VIII R** | 2.0 TSI po liftingu |  |  |  | 1548 |  |
-| **BMW M5 E60** | 5.0 V10 |  |  |  | 1755 |  |
 | **Mercedes-AMG A 45 S** | 4MATIC+ |  |  |  | 1635 |  |
-| **Audi RS 2 Avant** | 2.2 Turbo |  | 5,4 |  |  |  |
 | **Audi RS 5** | 2.9 V6 PHEV |  |  | 285 |  |  |
-| **Audi RS 6 Avant** | C8, 4.0 V8 |  |  |  | 2075 |  |
-| **Honda Civic Type R EP3** | 2.0 |  |  |  | 1204 |  |
-| **Honda Civic Type R FK8** | 2.0 Turbo |  | 5,7 |  |  |  |
 | **Nissan GT-R** | 3.8 V6 |  | 3,6 |  |  |  |
-| **Ford Mustang GT** | 5.0 V8 Fastback, manual |  | 5,3 |  |  |  |
 | **Hyundai Ioniq 5 N** | AWD |  |  |  | 2200 |  |
-| **Kia Stinger GT** | 3.3 V6 |  | 4,9 |  |  |  |
 | **Cupra Formentor VZ5** | 2.5 TSI |  |  |  | 1683 |  |
 | **Alfa Romeo 4C** | 1.75 Turbo |  |  |  | 920 |  |
-| **Porsche Boxster** | 986, 2.5 |  |  |  | 1250 |  |
 | **Lexus LFA** | 4.8 V10 |  |  |  | 1480 |  |
 | **Ferrari Testarossa** | 4.9 V12 |  |  |  | 1506 |  |
 | **Ferrari F355** | 3.5 V8 |  |  |  | 1350 |  |
 | **Ferrari F50** | 4.7 V12 |  |  |  | 1230 |  |
-| **Ferrari Enzo** | 6.0 V12 |  | 3,65 |  |  |  |
 | **Ferrari SF90 Stradale** | 4.0 V8 hybryda |  |  |  | 1570 |  |
 | **Lamborghini Diablo** | 5.7 V12 |  |  |  | 1576 |  |
 | **Lamborghini Gallardo** | 5.0 V10 |  |  |  | 1520 |  |
 | **Lamborghini Aventador** | 6.5 V12 |  |  |  | 1575 |  |
 | **Lamborghini Revuelto** | 6.5 V12 hybryda |  |  |  | 1772 |  |
 | **Lamborghini Temerario** | 4.0 V8 hybryda |  |  |  | 1690 |  |
-| **McLaren F1** | 6.1 V12 |  |  | 386 |  |  |
 | **Bugatti EB110 GT** | 3.5 V12 |  | 3,5 |  |  |  |
 | **Bugatti Chiron** | 8.0 W16 |  | 2,4 |  |  |  |
 | **Rimac Nevera** | elektryczna |  | 1,9 |  |  |  |
 | **Ferrari 296 GTB** | 3.0 V6 hybryda |  |  |  | 1470 |  |
 | **Ferrari 812 Superfast** | 6.5 V12 |  |  |  | 1744 |  |
 | **Maserati MC20** | 3.0 V6 |  |  |  | 1475 |  |
-| **Volkswagen Golf IV** | 1.9 TDI |  | 12,6 | 180 | 1190 |  |
+| **Volkswagen Golf IV** | 1.9 TDI |  | 12,6 |  |  |  |
 | **Volkswagen Passat B5** | 1.9 TDI po liftingu |  |  |  | 1395 |  |
-| **Opel Astra G** | 1.6 16V |  | 11,5 | 188 | 1110 |  |
-| **Opel Corsa C** | 1.2 16V |  | 13,0 | 170 | 980 |  |
+| **Opel Corsa C** | 1.2 16V |  |  |  | 980 |  |
 | **Škoda Fabia I** | 1.4 16V |  | 13,0 |  |  |  |
-| **Toyota Yaris I** | 1.0 VVT-i |  | 13,6 | 155 |  |  |
-| **Peugeot 206** | 1.4 |  | 13,2 | 170 |  |  |
-| **Honda Civic VIII** | 1.8 i-VTEC |  | 8,6 | 205 |  |  |
+| **Peugeot 206** | 1.4 |  | 13,2 |  |  |  |
+| **Honda Civic VIII** | 1.8 i-VTEC |  | 8,6 |  |  |  |
 
 ### Klasyki
 
 | Auto | Wersja | Moc (KM) | 0–100 (s) | Prędkość (km/h) | Masa (kg) | Rok |
 |---|---|---|---|---|---|---|
 | **Jaguar E-Type** | 3.8 |  | 7,1 |  |  |  |
-| **Ferrari 250 GTO** | 3.0 V12 |  |  | 280 | 880 |  |
-| **Dino 246 GT** | 2.4 V6 |  | 7,1 | 235 | 1080 |  |
-| **BMW 2002 turbo** | 2.0 |  | 7,0 |  | 1080 |  |
+| **Ferrari 250 GTO** | 3.0 V12 |  |  |  | 880 |  |
+| **Dino 246 GT** | 2.4 V6 |  | 7,1 |  | 1080 |  |
+| **BMW 2002 turbo** | 2.0 |  |  |  | 1080 |  |
 | **Porsche 356 A** | 1600 |  |  | 160 |  |  |
-| **Porsche 911 Turbo** | 3.0, seria 930 |  | 5,5 |  | 1140 |  |
 | **Toyota 2000GT** | 2.0 |  | 8,6 | 220 |  |  |
-| **Datsun 240Z** | 2.4 |  |  | 201 |  |  |
 | **Alpine A110** | 1600 S | 138 |  | 215 |  |  |
 | **DeLorean DMC-12** | 2.8 V6 |  | 8,8 | 200 |  |  |
 | **Aston Martin DB5** | 4.0 |  | 8,0 |  |  |  |
 | **Fiat Nuova 500** | 0.5 |  |  | 85 |  |  |
-| **Land Rover Range Rover** | 3.5 V8 | 135 |  | 156 | 1724 |  |
-| **Ferrari 288 GTO** | 2.9 V8 twin-turbo |  | 5,0 |  |  |  |
-| **BMW 507** | 3.2 V8 |  | 11,0 | 200 |  |  |
-| **Audi Sport quattro** | 2.1 Turbo |  | 4,8 | 250 |  |  |
+| **Land Rover Range Rover** | 3.5 V8 | 135 |  |  | 1724 |  |
 | **Volkswagen T1** | 1.1 |  |  | 80 | 975 |  |
 
 ### Auta z PRL
@@ -162,50 +156,30 @@ Gra ich **nie używa**, dopóki ich nie potwierdzisz. Puste pole znaczy, że tej
 | **FSO Syrena 104** | 0.8 dwusuw |  |  | 120 | 950 |  |
 | **FSO Warszawa 223** | 2.1 |  |  | 130 |  |  |
 | **Nysa 522** | 2.1 |  |  | 105 | 1490 | 1969 |
-| **FSC Żuk** | A-03, 2.1 | 50 |  | 95 | 1350 | 1958 |
+| **FSC Żuk** | A-03, 2.1 |  |  | 95 | 1350 | 1958 |
 | **Wartburg 311** | 0.9 dwusuw | 37 |  | 115 |  |  |
 | **Wartburg 1.3** | czterosuw |  |  | 143 |  |  |
 | **Škoda 1000 MB** | 1.0 |  |  |  | 755 |  |
 | **Škoda 100** | 1.0 | 48 |  | 125 | 805 |  |
 | **Škoda 105** | 1.0 |  |  | 130 | 855 |  |
-| **Škoda Favorit** | 1.3 |  |  | 150 |  |  |
 | **Zastava 750** | 0.8 | 25 |  | 110 | 640 |  |
 | **Zastava 1100** | 1.1 |  |  | 135 | 835 |  |
-| **Moskwicz 408** | 1.4 |  |  |  | 990 |  |
-| **Moskwicz 412** | 1.5 |  |  | 140 |  |  |
-| **Wołga 21** | 2.4 |  |  | 130 | 1460 |  |
-| **Wołga 24** | 2.4 | 95 |  | 145 | 1420 |  |
-| **Łada Samara** | 1.3 |  |  |  | 900 |  |
-| **Łada 2107** | 1.5 |  |  | 150 | 1030 |  |
 | **GAZ 69** | 2.1 4x4 |  |  |  | 1525 |  |
 
 ### Elektryki
 
 | Auto | Wersja | Moc (KM) | 0–100 (s) | Prędkość (km/h) | Masa (kg) | Rok |
 |---|---|---|---|---|---|---|
-| **Volkswagen ID. Buzz** | Pro, 77 kWh |  | 10,2 |  |  |  |
-| **Škoda Enyaq** | iV 80 |  | 8,6 |  | 2090 |  |
+| **Škoda Enyaq** | iV 80 |  |  |  | 2090 |  |
 | **Kia EV6 GT** | AWD, 77 kWh |  |  |  | 2185 |  |
-| **Renault Zoe** | mocniejsza, 52 kWh |  | 9,5 |  | 1502 |  |
-| **Renault 5 E-Tech** | 52 kWh |  | 8,0 |  |  |  |
-| **Renault Mégane E-Tech** | EV60 |  | 7,4 |  | 1636 |  |
-| **Peugeot e-208** | 50 kWh |  |  |  | 1455 |  |
-| **Audi RS e-tron GT** | przed liftingiem | 646 |  |  | 2347 |  |
 
 ### Legendy rajdów
 
 | Auto | Wersja | Moc (KM) | 0–100 (s) | Prędkość (km/h) | Masa (kg) | Rok |
 |---|---|---|---|---|---|---|
-| **Peugeot 205 Turbo 16** | 1.8 Turbo |  | 6,0 | 210 | 1145 |  |
-| **Lancia Rally 037** | 2.0 z kompresorem |  |  | 220 | 1170 |  |
-| **Lancia Delta S4** | 1.8, wersja drogowa |  | 6,0 | 225 |  |  |
-| **Ford RS200** | 1.8 Turbo |  | 6,1 | 230 | 1180 |  |
-| **MG Metro 6R4** | 3.0 V6 Clubman |  |  |  | 1040 | 1985 |
-| **Subaru Impreza WRX STI** | 2.0 Turbo |  | 5,5 | 244 | 1470 |  |
+| **Ford RS200** | 1.8 Turbo |  | 6,1 |  |  |  |
 | **Toyota Celica GT-Four** | 2.0 Turbo |  | 5,9 | 245 |  |  |
-| **Ford Escort RS Cosworth** | 2.0 Turbo |  | 6,1 | 232 |  |  |
 | **Fiat 131 Abarth Rally** | 2.0 16V |  |  | 190 | 980 |  |
-| **Opel Ascona 400** | 2.4 16V |  |  | 200 |  |  |
 | **Lancia Fulvia Coupé** | 1.6 HF |  |  | 180 | 850 |  |
 | **Mitsubishi Pajero Evolution** | 3.5 V6 | 280 |  |  |  |  |
 | **Nissan Pulsar GTI-R** | 2.0 Turbo |  | 5,4 |  |  |  |

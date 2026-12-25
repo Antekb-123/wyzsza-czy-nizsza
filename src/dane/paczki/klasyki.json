@@ -36,7 +36,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"ferrari-250-gto.webp","autor":"PSParrot from England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Goodwood_Revival_2012_-_Ferrari_250_GTO%60s_(7991993945).jpg","proporcje":1.562,"szerokosc":864,"do_wymiany":"mały plik (864 px), nieostre; do tego wyścig, drugie auto tuż obok i numery startowe"},
       "kadr": {"x": 37.5, "y": 65.5, "zoom": 1.37, "niepewny": true},
-      "do_sprawdzenia": ["vmax", "masa"],
+      "do_sprawdzenia": ["masa"],
       "ciekawostka": "Powstało tylko 36 sztuk i dziś to jedno z najdroższych aut świata."
     },
     {
@@ -55,7 +55,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"dino-246-gt.webp","autor":"No machine-readable author provided. Luc106 assumed (based on copyright claims).","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:Dino_246-GT_Front_(cropped).jpg","proporcje":1.839,"szerokosc":1600},
       "kadr": {"x": 50.5, "y": 49.4, "zoom": 0.97},
-      "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"],
+      "do_sprawdzenia": ["przyspieszenie", "masa"],
       "ciekawostka": "Nazwa upamiętnia Alfredo „Dino” Ferrariego, zmarłego młodo syna Enzo."
     },
     {
@@ -67,14 +67,14 @@
       "paczki": ["klasyki"],
       "rok": 1973,
       "moc": 170,
-      "przyspieszenie": 7.0,
+      "przyspieszenie": 6.9,
       "vmax": 211,
       "masa": 1080,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"bmw-2002-turbo.webp","autor":"Spurzem - Lothar Spurzem","licencja":"CC BY-SA 2.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:BMW_2002_Turbo_(2008-06-28)_ret.jpg","proporcje":1.501,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 51.1, "zoom": 1.04},
-      "do_sprawdzenia": ["przyspieszenie", "masa"]
+      "do_sprawdzenia": ["masa"]
     },
     {
       "id": "porsche-356-a",
@@ -110,7 +110,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"porsche-911-turbo-930.webp","autor":"Sicnag","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:1976_Porsche_911_Turbo_Carrera_(42871386680).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 52.9, "y": 49.7, "zoom": 1.21},
-      "do_sprawdzenia": ["przyspieszenie", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "toyota-2000gt",
@@ -147,7 +147,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"datsun-240z.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1972_Datsun_240Z_in_Pagoda_Red,_Front_Left,_06-17-2022.jpg","proporcje":1.93,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 55.4, "zoom": 0.97},
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": []
     },
     {
       "id": "renault-5-turbo",
@@ -288,13 +288,13 @@
       "rok": 1970,
       "moc": 135,
       "przyspieszenie": null,
-      "vmax": 156,
+      "vmax": 155,
       "masa": 1724,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"range-rover.webp","autor":"allen watkin from London, UK","licencja":"CC BY-SA 2.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Range_Rover_(1241369888).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 51.2, "y": 49.9, "zoom": 0.85},
-      "do_sprawdzenia": ["moc", "vmax", "masa"]
+      "do_sprawdzenia": ["moc", "masa"]
     },
     {
       "id": "ferrari-288-gto",
@@ -305,14 +305,14 @@
       "paczki": ["klasyki", "super"],
       "rok": 1984,
       "moc": 400,
-      "przyspieszenie": 5.0,
+      "przyspieszenie": 4.9,
       "vmax": 305,
       "masa": 1160,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"ferrari-288-gto.webp","autor":"Charles from Port Chester, New York","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Ferrari_288_GTO_(1985)_(52454701314).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 51.1, "y": 51.5, "zoom": 1.22},
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "bmw-507",
@@ -323,14 +323,14 @@
       "paczki": ["klasyki"],
       "rok": 1956,
       "moc": 150,
-      "przyspieszenie": 11.0,
-      "vmax": 200,
+      "przyspieszenie": 11.1,
+      "vmax": 196,
       "masa": 1330,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"bmw-507.webp","autor":"Chelsea Jay","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1958_BMW_507_3.3_Front.jpg","proporcje":1.747,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 49.9, "zoom": 1.03},
-      "do_sprawdzenia": ["vmax", "przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Takim autem jeździł Elvis Presley podczas służby wojskowej w Niemczech."
     },
     {
@@ -343,13 +343,13 @@
       "rok": 1984,
       "moc": 306,
       "przyspieszenie": 4.8,
-      "vmax": 250,
+      "vmax": 248,
       "masa": 1300,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"audi-sport-quattro.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Audi_Sport_Quattro_Classic-Days_2022_IMG_7075.jpg","proporcje":1.575,"szerokosc":1600},
       "kadr": {"x": 54.3, "y": 56.9, "zoom": 1.11},
-      "do_sprawdzenia": ["vmax", "przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "volkswagen-t1",

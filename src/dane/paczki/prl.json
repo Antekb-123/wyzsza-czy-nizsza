@@ -90,7 +90,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"fsc-zuk.webp","autor":"Jakub \"Flyz1\" Maciejewski","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:FSC_%C5%BBuk_A-03_-_Muzeum_w_Nieborowie.jpg","proporcje":1.502,"szerokosc":1600},
       "kadr": {"x": 49.5, "y": 54.5, "zoom": 1.1, "niepewny": true},
-      "do_sprawdzenia": ["vmax", "masa", "rok", "moc"]
+      "do_sprawdzenia": ["vmax", "masa", "rok"]
     },
     {
       "id": "mikrus-mr-300",
@@ -231,13 +231,13 @@
       "rok": 1987,
       "moc": 62,
       "przyspieszenie": null,
-      "vmax": 150,
+      "vmax": 152,
       "masa": 840,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"skoda-favorit.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1993_Skoda_Favorit_LXi_Plus_1.3_Front.jpg","proporcje":1.747,"szerokosc":1600},
       "kadr": {"x": 50.3, "y": 51.3, "zoom": 1.02},
-      "do_sprawdzenia": ["vmax"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Jej nadwozie narysowało włoskie studio Bertone."
     },
     {
@@ -313,7 +313,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"moskwicz-408.webp","autor":"Torsten Maue","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:OMMMA_2011_Impressionen_(6108847875).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 51, "zoom": 1.04},
-      "do_sprawdzenia": ["masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "moskwicz-412",
@@ -331,7 +331,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"moskwicz-412.webp","autor":"Dmitry Makeev","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Moskvitch-412_izh_in_Elektrostal._img_01.jpg","proporcje":1.455,"szerokosc":1200},
       "kadr": {"x": 49.8, "y": 51.8, "zoom": 0.89},
-      "do_sprawdzenia": ["vmax"]
+      "do_sprawdzenia": []
     },
     {
       "id": "zaporozec-968",
@@ -368,7 +368,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"wolga-21.webp","autor":"ilikewaffles11","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Gaz_M21_Volga_(17747592445).jpg","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 48.4, "y": 46.8, "zoom": 1.1},
-      "do_sprawdzenia": ["vmax", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "wolga-24",
@@ -386,7 +386,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"wolga-24.webp","autor":"Владислав 501","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:AB-DV-98.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 49.4, "y": 56.9, "zoom": 1.06},
-      "do_sprawdzenia": ["vmax", "masa", "moc"]
+      "do_sprawdzenia": []
     },
     {
       "id": "lada-niva",
@@ -422,7 +422,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"lada-samara.webp","autor":"MrMoskvichok","licencja":"CC BY 4.0","licencjaLink":"https://creativecommons.org/licenses/by/4.0","link":"https://commons.wikimedia.org/wiki/File:1987_VAZ-2108_Olympic_red_front.jpg","proporcje":1.333,"szerokosc":1600,"do_wymiany":"nieostre, choć plik jest duży"},
       "kadr": {"x": 53, "y": 51.6, "zoom": 1.11},
-      "do_sprawdzenia": ["masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "lada-2107",
@@ -435,12 +435,12 @@
       "moc": 75,
       "przyspieszenie": null,
       "vmax": 150,
-      "masa": 1030,
+      "masa": 1035,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"lada-2107.webp","autor":"Throwawayacc222","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:2012_VAZ_210740_silver_front.jpg","proporcje":1.595,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 49.1, "zoom": 0.93},
-      "do_sprawdzenia": ["vmax", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "tatra-613",
