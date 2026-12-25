@@ -593,7 +593,7 @@ export const pl = {
             'W wersji darmowej mogą pojawiać się reklamy. Zanim załaduje się pierwsza, gra pyta, czy zgadzasz się na cookies do dobierania reklam. Bez Twojej zgody reklamy nie są dobierane do Ciebie i nie używają cookies reklamowych.',
             'Twoją decyzję gra zapisuje w przeglądarce na rok. Zmienisz ją w Profilu przyciskiem „Cookies i reklamy”. Wersja Bez limitu nie ma reklam ani tego pytania.',
             '[Uzupełnij przed włączeniem reklam: nazwa dostawcy, lista jego partnerów, jakie cookies zapisują i na jak długo. Sprawdź, czy dostawca naprawdę potrafi działać bez cookies.]',
-            'Statystyki odwiedzin prowadzi Umami, bez cookies i bez rozpoznawania osób. Widać w nich np. liczbę wejść, skąd ktoś trafił na stronę, kraj, rodzaj urządzenia oraz to, czy wyścig został dojechany. [Usuń ten akapit, jeśli nie włączysz statystyk. Jeśli włączysz, dodaj link do polityki prywatności Umami i sprawdź podstawę prawną.]',
+            'Statystyki odwiedzin prowadzi Umami, bez cookies i bez rozpoznawania osób. Widać w nich np. liczbę wejść, skąd ktoś trafił na stronę, kraj, rodzaj urządzenia, to, czy wyścig został dojechany, oraz kliknięcia przycisków udostępniania. Umami używa adresu IP tylko na chwilę, m.in. do ustalenia kraju, i nie zapisuje go w statystykach, ale może się on znaleźć w technicznych dziennikach serwerów. Szczegóły: umami.is/privacy. [Sprawdź podstawę prawną.]',
             'Zgłoszenie błędu w danych trafia przez serwis Formspree: auto, wybrana kategoria i to, co wpiszesz. [Usuń, jeśli nie włączysz zgłoszeń. Jeśli włączysz, dodaj link do polityki prywatności Formspree i czas przechowywania.]',
           ],
         ],
