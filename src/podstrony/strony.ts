@@ -54,7 +54,7 @@ function szablon({ sciezka, tytul, opis, tresc }: Strona, adres: string) {
 <main>
 ${tresc}
 </main>
-<footer><a href="${korzen}">${t.zagrajOgolnie}</a> <a href="${korzen}auto/">${t.wszystkie}</a> <a href="${korzen}jak-grac/">${T.pomoc.tytul}</a><p>${t.zastrzezenie}</p></footer>
+<footer><a href="${korzen}">${t.zagrajOgolnie}</a> <a href="${korzen}auto/">${t.wszystkie}</a> <a href="${korzen}jak-grac/">${T.pomoc.tytul}</a> <a href="${korzen}?strona=prywatnosc">${T.profil.prywatnosc}</a><p>${t.zastrzezenie}</p></footer>
 </body>
 </html>
 `

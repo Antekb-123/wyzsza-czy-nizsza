@@ -505,107 +505,100 @@ export const pl = {
     szkic: 'To szkic, który jeszcze nie obowiązuje.',
     szkicOpis: 'Wymaga sprawdzenia przez właściciela gry. Żółte miejsca trzeba uzupełnić.',
   },
-  // SZKICE. Miejsca w [nawiasach] uzupełnia właściciel gry, najlepiej z prawnikiem.
-  dokumenty: (cena: string, gry: string): Record<'regulamin' | 'prywatnosc', { tytul: string; punkty: [naglowek: string, akapity: string[]][] }> => ({
+  // Tekst opisuje to, co gra robi teraz: bez reklam, płatności, limitów i formularza Formspree. Zmień go, ZANIM coś z tego włączysz
+  // (reklamy.json, sprzedaz.json, uslugi.json). Miejsce do uzupełnienia wpisz w [nawiasie], a strona pokaże ostrzeżenie, że to szkic.
+  dokumenty: {
     regulamin: {
       tytul: 'Regulamin',
       punkty: [
         [
           '1. Kto prowadzi grę',
-          [
-            'Grę „Wyższa czy niższa” prowadzi [imię i nazwisko albo nazwa firmy], [adres do kontaktu], e-mail: [adres e-mail].',
-            'Regulamin obowiązuje od [data].',
-          ],
+          ['Grę „Wyższa czy niższa” na stronie https://wyzszaczynizsza.pl prowadzi Antoni Bobola, e-mail: antek.comics@gmail.com.', 'Regulamin obowiązuje od 25 grudnia 2026.'],
         ],
         [
           '2. Czego potrzebujesz',
-          ['Wystarczy aktualna przeglądarka z włączonym JavaScriptem i internet. Konto nie jest potrzebne.', 'Nie wolno używać gry do działań niezgodnych z prawem ani zakłócać jej działania.'],
-        ],
-        [
-          '3. Wersja darmowa',
-          [`Za darmo dostajesz codzienny Wyścig dnia, ${gry} dziennie w trybach Gra bez końca i Na czas oraz wybrane paczki aut. W tej wersji mogą pojawiać się reklamy.`],
-        ],
-        [
-          '4. Wersja Bez limitu',
           [
-            `Wersja Bez limitu kosztuje ${cena} [potwierdź cenę i czy zawiera podatek]. Płacisz raz, to nie jest subskrypcja.`,
-            'Zdejmuje dzienny limit gier i reklamy oraz otwiera wszystkie paczki i całe archiwum. Dostęp trwa [jak długo, np. dopóki gra jest prowadzona].',
-            'Sprzedaż i płatność obsługuje [nazwa operatora płatności]. [Sprawdź: jeśli operator działa jako merchant of record, to on jest sprzedawcą i wystawia rachunek.]',
+            'Wystarczy aktualna przeglądarka z włączonym JavaScriptem i internet. Konto nie jest potrzebne.',
+            'Zaczynasz korzystać z gry, gdy ją otworzysz, a kończysz, kiedy chcesz: wystarczy zamknąć stronę.',
+            'Nie wolno używać gry do działań niezgodnych z prawem ani zakłócać jej działania.',
+          ],
+        ],
+        ['3. Ile to kosztuje', ['Nic. Cała gra jest darmowa, nie ma w niej reklam ani płatności.']],
+        [
+          '4. Gdy coś nie działa',
+          [
+            'Napisz na antek.comics@gmail.com. Opisz problem i podaj urządzenie oraz przeglądarkę. Odpowiemy w ciągu 14 dni.',
+            'Staramy się, żeby gra działała zawsze, ale czasem może mieć przerwę albo błąd. Wyniki są tylko w Twojej przeglądarce, więc warto zapisać ich kopię w Profilu.',
+            'Ten regulamin nie ogranicza praw, które masz z mocy ustawy.',
           ],
         ],
         [
-          '5. Kod licencyjny',
-          [
-            'Po zakupie dostajesz kod. Wpisujesz go raz na każdym swoim urządzeniu, a gra zapamiętuje go w przeglądarce.',
-            'Kod jest dla Ciebie i nie wolno go odsprzedawać ani publikować. [Ustal, na ilu urządzeniach może działać.] Jeśli go zgubisz, napisz na [adres e-mail].',
-          ],
-        ],
-        [
-          '6. Odstąpienie od umowy',
-          [
-            'Konsument może co do zasady odstąpić od umowy zawartej przez internet w ciągu 14 dni bez podania przyczyny.',
-            '[Do sprawdzenia: przy treściach cyfrowych to prawo może wygasnąć po ich dostarczeniu, ale tylko gdy kupujący wcześniej wyraźnie się na to zgodził i dostał potwierdzenie. Zdecyduj, czy zbierasz taką zgodę, czy po prostu zwracasz pieniądze przez 14 dni.]',
-          ],
-        ],
-        [
-          '7. Reklamacje',
-          [
-            'Jeśli coś nie działa, napisz na [adres e-mail]. Opisz problem i podaj urządzenie oraz przeglądarkę. Odpowiemy w ciągu 14 dni.',
-            'Ten regulamin nie ogranicza praw, które konsument ma z mocy ustawy. [Dopisz informację o pozasądowym rozwiązywaniu sporów.]',
-          ],
-        ],
-        [
-          '8. Dane aut i zdjęcia',
+          '5. Dane aut i zdjęcia',
           [
             'Dane aut służą do zabawy i mogą zawierać błędy. Nie kieruj się nimi przy zakupie auta.',
             'Nazwy marek i modeli należą do ich właścicieli, a gra nie jest z nimi związana. Autorów i licencje zdjęć znajdziesz w Profilu, w części „Źródła zdjęć”.',
           ],
         ],
-        ['9. Zmiany', ['Regulamin może się zmienić, np. gdy dojdą nowe funkcje. Zmiany nie odbiorą Ci tego, co już zostało kupione. [Opisz, jak poinformujesz o zmianach.]']],
+        ['6. Zmiany', ['Regulamin może się zmienić, np. gdy dojdą nowe funkcje. Nowa wersja pojawi się na tej stronie z nową datą.']],
       ],
     },
     prywatnosc: {
       tytul: 'Prywatność',
       punkty: [
-        ['1. Kto odpowiada za dane', ['Administratorem danych jest [imię i nazwisko albo nazwa firmy], [adres do kontaktu], e-mail: [adres e-mail].']],
         [
-          '2. Co zapisuje gra',
+          '1. Kto odpowiada za dane',
+          ['Administratorem danych jest Antoni Bobola, e-mail: antek.comics@gmail.com. Pisz tam w każdej sprawie dotyczącej prywatności.', 'Ta wersja obowiązuje od 25 grudnia 2026.'],
+        ],
+        [
+          '2. W skrócie',
+          ['Gra nie ma kont, reklam ani cookies. Nie prosi o imię, e-mail ani wiek. Liczymy tylko odwiedziny i kilka kliknięć, bez sprawdzania, kim jesteś.'],
+        ],
+        [
+          '3. Co zostaje w Twojej przeglądarce',
           [
-            'Gra zapisuje w Twojej przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia, ustawienia, dzienny limit gier, decyzję o cookies i kod licencyjny. Tych zapisów nie wysyła na żaden serwer.',
-            'Postępy możesz skasować w Profilu. Kod i ustawienia znikną, gdy wyczyścisz dane strony w przeglądarce.',
+            'Gra zapisuje w przeglądarce wyniki, rekordy, serię dni, garaż, osiągnięcia i ustawienia, a także pliki gry, żeby działała bez internetu. Tych zapisów nie wysyła na żaden serwer.',
+            'Postępy możesz skasować w Profilu. Wszystko zniknie, gdy wyczyścisz dane strony w przeglądarce.',
             'Plik z postępami powstaje na Twoim urządzeniu i tylko Ty decydujesz, komu go dasz.',
           ],
         ],
         [
-          '3. Hosting',
-          ['Strona gry działa na GitHub Pages. Firma GitHub może zapisywać adres IP osób, które ją otwierają, ze względów bezpieczeństwa. [Dodaj link do polityki prywatności GitHuba i sprawdź podstawę prawną.]'],
-        ],
-        [
-          '4. Zakup',
+          '4. Hosting: GitHub',
           [
-            'Dane do płatności podajesz tylko operatorowi: [nazwa operatora i link do jego polityki prywatności]. Gra nie widzi numeru karty ani kodu BLIK.',
-            'Od operatora dostajemy [lista danych, np. e-mail i numer zamówienia], żeby wysłać kod i obsłużyć reklamacje. Przechowujemy je przez [okres].',
+            'Strona gry działa na GitHub Pages. Gdy ją otwierasz, GitHub zapisuje Twój adres IP ze względów bezpieczeństwa. My go nie widzimy.',
+            'Jak GitHub traktuje dane i jak długo je trzyma: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
           ],
         ],
         [
-          '5. Reklamy, cookies, statystyki i zgłoszenia',
+          '5. Statystyki: Umami',
           [
-            'W wersji darmowej mogą pojawiać się reklamy. Zanim załaduje się pierwsza, gra pyta, czy zgadzasz się na cookies do dobierania reklam. Bez Twojej zgody reklamy nie są dobierane do Ciebie i nie używają cookies reklamowych.',
-            'Twoją decyzję gra zapisuje w przeglądarce na rok. Zmienisz ją w Profilu przyciskiem „Cookies i reklamy”. Wersja Bez limitu nie ma reklam ani tego pytania.',
-            '[Uzupełnij przed włączeniem reklam: nazwa dostawcy, lista jego partnerów, jakie cookies zapisują i na jak długo. Sprawdź, czy dostawca naprawdę potrafi działać bez cookies.]',
-            'Statystyki odwiedzin prowadzi Umami, bez cookies i bez rozpoznawania osób. Widać w nich np. liczbę wejść, skąd ktoś trafił na stronę, kraj, rodzaj urządzenia, to, czy wyścig został dojechany, oraz kliknięcia przycisków udostępniania. Umami używa adresu IP tylko na chwilę, m.in. do ustalenia kraju, i nie zapisuje go w statystykach, ale może się on znaleźć w technicznych dziennikach serwerów. Szczegóły: umami.is/privacy. [Sprawdź podstawę prawną.]',
-            'Zgłoszenie błędu w danych trafia przez serwis Formspree: auto, wybrana kategoria i to, co wpiszesz. [Usuń, jeśli nie włączysz zgłoszeń. Jeśli włączysz, dodaj link do polityki prywatności Formspree i czas przechowywania.]',
+            'Statystyki prowadzi dla nas firma Umami Software z USA, bez cookies. Widzimy w nich np. liczbę wejść, skąd ktoś trafił na stronę, przybliżone miejsce (np. kraj), przeglądarkę i rodzaj urządzenia, a także to, czy ktoś zaczął grę, dojechał wyścig i z jakim wynikiem oraz czy kliknął udostępnianie. Nie widzimy, kim jesteś.',
+            'Umami używa adresu IP tylko na chwilę, żeby policzyć wejście i ustalić przybliżone miejsce. Nie zapisuje go w statystykach, ale może się on znaleźć w technicznych dziennikach serwerów. Szczegóły: https://umami.is/privacy',
+            'W statystykach widzimy ostatnie 6 miesięcy.',
+            'Nie chcesz być w statystykach? Włącz w przeglądarce opcję „Nie śledź” (Do Not Track), jeśli ją ma, albo zablokuj adres cloud.umami.is. Gra będzie działać tak samo.',
           ],
         ],
         [
-          '6. Twoje prawa',
+          '6. Gdy do nas napiszesz',
+          ['Zobaczymy Twój adres e-mail i treść wiadomości. Użyjemy ich tylko do odpowiedzi i skasujemy najpóźniej rok po zakończeniu sprawy. Pocztę obsługuje Gmail, czyli firma Google: https://policies.google.com/privacy'],
+        ],
+        [
+          '7. Podstawa prawna i dane poza Unią',
           [
-            'Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie, ograniczenie przetwarzania albo przeniesienie, a także sprzeciwić się przetwarzaniu. Napisz na [adres e-mail].',
-            'Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.',
+            'Dane przetwarzamy na podstawie prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO). Chodzi o to, żeby strona działała bezpiecznie, żeby wiedzieć, czy ktoś gra i co poprawić, oraz żeby odpisywać na wiadomości.',
+            'GitHub, Umami i Google mogą przetwarzać dane w USA. Dla danych z Unii GitHub i Umami stosują standardowe klauzule umowne zatwierdzone przez Komisję Europejską. Umowa Umami: https://umami.is/umami-dpa.pdf',
+            'Podanie danych jest dobrowolne. Nie podejmujemy na ich podstawie żadnych automatycznych decyzji o Tobie.',
           ],
         ],
-        ['7. Dzieci', ['[Zdecyduj, od jakiego wieku można kupować i zgadzać się na reklamy personalizowane. W Polsce zgodę za osobę poniżej 16 lat daje rodzic.]']],
+        [
+          '8. Twoje prawa',
+          [
+            'Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie albo ograniczenie przetwarzania. Możesz też sprzeciwić się przetwarzaniu. Napisz na antek.comics@gmail.com.',
+            'W statystykach nie umiemy rozpoznać konkretnej osoby, więc możemy nie znaleźć Twojego wejścia.',
+            'Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych: https://uodo.gov.pl',
+          ],
+        ],
+        ['9. Zmiany', ['Jeśli w grze pojawi się coś nowego, co używa danych, najpierw opiszemy to tutaj i zmienimy datę.']],
       ],
     },
-  }),
+  } satisfies Record<'regulamin' | 'prywatnosc', { tytul: string; punkty: [naglowek: string, akapity: string[]][] }>,
 }

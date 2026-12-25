@@ -201,15 +201,13 @@ export function Profil({ onReset, onZrodla, onOferta, onDokument, onCookies, onZ
       </section>
       {test && <PanelTestowy onZmiana={onZmiana} />}
 
-      {test && (
-        <p className="-mb-6 flex flex-wrap justify-center gap-x-2">
-          {(['regulamin', 'prywatnosc'] as const).map((d) => (
-            <button key={d} type="button" onClick={() => onDokument(d)} className="min-h-12 cursor-pointer px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
-              {d === 'regulamin' ? T.profil.regulamin : T.profil.prywatnosc}
-            </button>
-          ))}
-        </p>
-      )}
+      <p className="-mb-6 flex flex-wrap justify-center gap-x-2">
+        {(['regulamin', 'prywatnosc'] as const).map((d) => (
+          <button key={d} type="button" onClick={() => onDokument(d)} className="min-h-12 cursor-pointer px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
+            {d === 'regulamin' ? T.profil.regulamin : T.profil.prywatnosc}
+          </button>
+        ))}
+      </p>
       <button type="button" onClick={onZrodla} className="min-h-12 cursor-pointer self-center px-4 text-xl font-semibold text-przygaszony underline underline-offset-4 hover:text-tekst">
         {T.profil.zrodlaZdjec}
       </button>
