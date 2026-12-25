@@ -202,7 +202,7 @@
       "cena_zrodlo": "otomoto.pl, ranking najtańszych aut 2026",
       "zdjecie": {"zrodlo":"commons","plik":"dacia-spring.webp","autor":"Ubi-testet","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2021_Dacia_Spring_Electric_(France)_front_view_02.png","proporcje":1.5,"szerokosc":1600},
       "kadr": {"x": 50.7, "y": 49.4, "zoom": 0.95},
-      "do_sprawdzenia": ["rok"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Do Europy przypływa z fabryki w Chinach."
     },
     {
@@ -386,7 +386,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"skoda-octavia-i-rs.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2005_Skoda_Octavia_VRS_1.8_Front.jpg","proporcje":2.228,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 50.6, "zoom": 1.02},
-      "do_sprawdzenia": ["rok"]
+      "do_sprawdzenia": []
     },
     {
       "id": "skoda-kodiaq-rs",
@@ -907,7 +907,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"trabant-601.webp","autor":"Mick from England","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Trabant._East_German_2_Stroke_-_Flickr_-_mick_-_Lumix.jpg","proporcje":1.497,"szerokosc":1600},
       "kadr": {"x": 52.8, "y": 47.3, "zoom": 0.98, "niepewny": true},
-      "do_sprawdzenia": ["moc", "vmax"],
+      "do_sprawdzenia": ["moc"],
       "ciekawostka": "Panele nadwozia zrobiono z duroplastu, czyli żywicy wzmacnianej odpadami bawełny."
     },
     {
@@ -1078,7 +1078,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"ford-model-t.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Ford_Model_T_Touring_(1909)_Classic-Gala_2021_1X7A0211.jpg","proporcje":1.498,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 56.4, "zoom": 1.01},
-      "do_sprawdzenia": ["vmax", "masa"],
+      "do_sprawdzenia": ["masa"],
       "ciekawostka": "Powstało ponad 15 milionów sztuk tego modelu."
     },
     {
@@ -1097,7 +1097,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"mercedes-benz-300-sl.webp","autor":"Charles01","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Mercedes_Benz_300SL_gullwing_1954_2993cc.jpg","proporcje":1.843,"szerokosc":1600},
       "kadr": {"x": 48.7, "y": 48.8, "zoom": 1.05},
-      "do_sprawdzenia": ["vmax"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Drzwi otwierają się do góry, bo przez wysoką ramę zwykłe by się nie zmieściły."
     },
     {
@@ -1541,12 +1541,12 @@
       "moc": 507,
       "przyspieszenie": 4.7,
       "vmax": 250,
-      "masa": 1755,
+      "masa": 1780,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"bmw-m5-e60.webp","autor":"Bull-Doser","licencja":"Public domain","licencjaLink":null,"link":"https://commons.wikimedia.org/wiki/File:2007_BMW_M5.JPG","proporcje":1.388,"szerokosc":1600},
       "kadr": {"x": 50.6, "y": 47.1, "zoom": 0.84},
-      "do_sprawdzenia": ["masa"],
+      "do_sprawdzenia": [],
       "ciekawostka": "To jedyna generacja M5 z silnikiem V10."
     },
     {
@@ -1736,7 +1736,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"audi-rs-2-avant.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1994_Audi_RS2_Avant_in_Silver,_front_left.jpg","proporcje":1.527,"szerokosc":1600},
       "kadr": {"x": 50.5, "y": 51.4, "zoom": 1.02},
-      "do_sprawdzenia": ["przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Powstało we współpracy z Porsche i było składane w fabryce tej firmy."
     },
     {
@@ -1773,7 +1773,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"audi-rs-6-avant.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Audi_RS6_Avant_C8_1X7A0305.jpg","proporcje":1.9,"szerokosc":1600},
       "kadr": {"x": 49.8, "y": 52.3, "zoom": 1.01},
-      "do_sprawdzenia": ["masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "audi-r8",
@@ -1810,7 +1810,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"honda-civic-type-r-ep3.webp","autor":"FotoSleuth","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Honda_Civic_Type_R_(41363493012).jpg","proporcje":1.835,"szerokosc":1600},
       "kadr": {"x": 50.7, "y": 57.7, "zoom": 1.46, "niepewny": true},
-      "do_sprawdzenia": ["masa"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Produkowano go w Anglii, w fabryce Hondy w Swindon."
     },
     {
@@ -1822,14 +1822,14 @@
       "paczki": [],
       "rok": 2017,
       "moc": 320,
-      "przyspieszenie": 5.7,
+      "przyspieszenie": 5.8,
       "vmax": 272,
       "masa": 1380,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"honda-civic-type-r-fk8.webp","autor":"Elise240SX","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_Type-R,_Front_Right,_09-19-2021.jpg","proporcje":1.923,"szerokosc":1600},
       "kadr": {"x": 49.7, "y": 51.9, "zoom": 1},
-      "do_sprawdzenia": ["przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "W 2017 roku pobił rekord Nürburgringu dla aut z napędem na przód."
     },
     {
@@ -2019,7 +2019,7 @@
       "cena_zrodlo": "auto-swiat.pl, start sprzedaży",
       "zdjecie": {"zrodlo":"commons","plik":"ford-mustang-gt.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_GT_DSC_0731.jpg","proporcje":2.13,"szerokosc":1600},
       "kadr": {"x": 50.1, "y": 52.7, "zoom": 1},
-      "do_sprawdzenia": ["przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Pierwszego Mustanga pokazano w 1964 roku na wystawie światowej w Nowym Jorku."
     },
     {
@@ -2076,7 +2076,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"kia-stinger-gt.webp","autor":"Kevauto","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2018_Kia_Stinger_GT2_3.3L_AWD_in_Hichroma_red_front_5.23.18.jpg","proporcje":2.018,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 49.5, "zoom": 1},
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "cupra-formentor-vz5",
@@ -2188,7 +2188,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"porsche-boxster.webp","autor":"Calreyn88","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Porsche_986_(66677).jpg","proporcje":1.494,"szerokosc":1600},
       "kadr": {"x": 49.4, "y": 52.7, "zoom": 0.98},
-      "do_sprawdzenia": ["masa"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Nazwa to połączenie słów „boxer” i „roadster”."
     },
     {
@@ -2490,7 +2490,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"ferrari-enzo.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:2003_Enzo_Ferrari_at_Greenwich_2018,_front_right.jpg","proporcje":1.688,"szerokosc":1600},
       "kadr": {"x": 48.2, "y": 48.8, "zoom": 1.07},
-      "do_sprawdzenia": ["przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Nazwano je imieniem założyciela firmy, Enzo Ferrariego."
     },
     {
@@ -2754,7 +2754,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"mclaren-f1.webp","autor":"Mr.choppers","licencja":"CC BY-SA 3.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:1995_McLaren_F1_in_Orange_Kandy,_front_right.jpg","proporcje":1.814,"szerokosc":1600},
       "kadr": {"x": 49.3, "y": 55.6, "zoom": 1},
-      "do_sprawdzenia": ["vmax"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Kierowca siedzi na środku, a pasażerowie po obu jego stronach."
     },
     {
@@ -2954,12 +2954,12 @@
       "moc": 90,
       "przyspieszenie": 12.6,
       "vmax": 180,
-      "masa": 1190,
+      "masa": 1200,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"volkswagen-golf-iv.webp","autor":"DieselFordMondeo","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:1998_Volkswagen_Golf_S_1.4_(Front).jpg","proporcje":1.69,"szerokosc":1600},
       "kadr": {"x": 50.4, "y": 54.3, "zoom": 1.06},
-      "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
+      "do_sprawdzenia": ["przyspieszenie"]
     },
     {
       "id": "volkswagen-passat-b5",
@@ -3026,12 +3026,12 @@
       "moc": 101,
       "przyspieszenie": 11.5,
       "vmax": 188,
-      "masa": 1110,
+      "masa": 1115,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"opel-astra-g.webp","autor":"Mr.choppers","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2002_Opel_Astra_1.6_Comfort_5-door_in_Star_Silver,_front_right.jpg","proporcje":1.752,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 55.3, "zoom": 1},
-      "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "opel-corsa-c",
@@ -3049,7 +3049,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"opel-corsa-c.webp","autor":"StockyPics","licencja":"CC0","licencjaLink":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Man_driving_a_car_(22627037394).jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 47.1, "y": 55, "zoom": 1.38},
-      "do_sprawdzenia": ["vmax", "przyspieszenie", "masa"]
+      "do_sprawdzenia": ["masa"]
     },
     {
       "id": "skoda-fabia-i",
@@ -3085,7 +3085,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"toyota-yaris-i.webp","autor":"Mic from Reading - Berkshire, United Kingdom","licencja":"CC BY 2.0","licencjaLink":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Dublin,_Co._Dublin_-_Ireland_(9707706953).jpg","proporcje":1.331,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 51.9, "zoom": 0.89},
-      "do_sprawdzenia": ["vmax", "przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "peugeot-206",
@@ -3103,7 +3103,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"peugeot-206.webp","autor":"Vauxford","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2000_Peugeot_206_LX_1.4_Front.jpg","proporcje":1.966,"szerokosc":1600},
       "kadr": {"x": 50, "y": 51.1, "zoom": 1.02},
-      "do_sprawdzenia": ["vmax", "przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"]
     },
     {
       "id": "honda-civic-viii",
@@ -3115,13 +3115,13 @@
       "rok": 2005,
       "moc": 140,
       "przyspieszenie": 8.6,
-      "vmax": 205,
+      "vmax": 207,
       "masa": 1250,
       "cena": null,
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"honda-civic-viii.webp","autor":"M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Honda_Civic_(VIII)_%E2%80%93_Frontansicht,_13._Juni_2011,_Wuppertal.jpg","proporcje":1.932,"szerokosc":1600},
       "kadr": {"x": 50.2, "y": 52.2, "zoom": 1.05},
-      "do_sprawdzenia": ["vmax", "przyspieszenie"]
+      "do_sprawdzenia": ["przyspieszenie"]
     }
   ]
 }

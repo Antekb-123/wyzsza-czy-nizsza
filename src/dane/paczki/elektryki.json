@@ -54,7 +54,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"volkswagen-id-buzz.webp","autor":"AutobildEs","licencja":"CC BY 3.0","licencjaLink":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:2022_Volkswagen_ID._Buzz_front_view.jpg","proporcje":1.667,"szerokosc":1600},
       "kadr": {"x": 49.7, "y": 49.2, "zoom": 1.03},
-      "do_sprawdzenia": ["przyspieszenie"],
+      "do_sprawdzenia": [],
       "ciekawostka": "Jego wygląd nawiązuje do kultowego Volkswagena T1 z lat 50."
     },
     {
@@ -73,7 +73,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"skoda-enyaq.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Skoda_Enyaq_IMG_4131.jpg","proporcje":1.812,"szerokosc":1600},
       "kadr": {"x": 50.7, "y": 51.3, "zoom": 0.98},
-      "do_sprawdzenia": ["przyspieszenie", "masa"]
+      "do_sprawdzenia": ["masa"]
     },
     {
       "id": "hyundai-kona-electric",
@@ -181,7 +181,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"renault-zoe.webp","autor":"© M 93","licencja":"CC BY-SA 3.0 de","licencjaLink":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","link":"https://commons.wikimedia.org/wiki/File:Renault_Zoe_R110_Z.E._50_Experience_(Facelift)_%E2%80%93_f_22112020.jpg","proporcje":1.665,"szerokosc":1600},
       "kadr": {"x": 51, "y": 51.8, "zoom": 1.02},
-      "do_sprawdzenia": ["przyspieszenie", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "renault-5-e-tech",
@@ -199,7 +199,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"renault-5-e-tech.webp","autor":"Alexander-93","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_Auto_Zuerich_2024_DSC_6431.jpg","proporcje":1.497,"szerokosc":1600},
       "kadr": {"x": 50, "y": 51.3, "zoom": 0.92},
-      "do_sprawdzenia": ["przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "renault-megane-e-tech",
@@ -217,7 +217,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"renault-megane-e-tech.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Renault_Megane_E-Tech_IAA_2021_1X7A0073.jpg","proporcje":1.73,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 51.6, "zoom": 1.01},
-      "do_sprawdzenia": ["masa", "przyspieszenie"]
+      "do_sprawdzenia": []
     },
     {
       "id": "peugeot-e-208",
@@ -235,7 +235,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"peugeot-e-208.webp","autor":"Alexander Migl","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Peugeot_e-208_Allure_Genf_2019_1Y7A5132.jpg","proporcje":1.497,"szerokosc":1600},
       "kadr": {"x": 49.9, "y": 55.3, "zoom": 1.06},
-      "do_sprawdzenia": ["masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "fiat-500e",
@@ -399,7 +399,7 @@
       "cena_zrodlo": null,
       "zdjecie": {"zrodlo":"commons","plik":"audi-rs-e-tron-gt.webp","autor":"Ssu","licencja":"CC BY-SA 4.0","licencjaLink":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:2021_Audi_e-tron_GT_RS_-_front_left.jpg","proporcje":1.333,"szerokosc":1600},
       "kadr": {"x": 48.4, "y": 51.4, "zoom": 0.94},
-      "do_sprawdzenia": ["moc", "masa"]
+      "do_sprawdzenia": []
     },
     {
       "id": "jaguar-i-pace",
